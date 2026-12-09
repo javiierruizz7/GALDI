@@ -98,6 +98,38 @@ void main() {
     });
   });
 
+  group('artículo o "to" que forman parte de la respuesta', () {
+    test('si la respuesta correcta lleva artículo, no se puede omitir', () {
+      expect(matchTyped('little', ['a little']).kind, MatchKind.none);
+      expect(matchTyped('few', ['a few']).kind, MatchKind.none);
+    });
+
+    test('escribirla completa sí acierta', () {
+      expect(matchTyped('a little', ['a little']).kind, MatchKind.exact);
+      expect(matchTyped('A little!', ['a little']).kind, MatchKind.exact);
+    });
+
+    test('añadir un artículo que la respuesta no lleva sigue valiendo', () {
+      expect(matchTyped('the dog', ['dog']).kind, MatchKind.exact);
+      expect(matchTyped('to run', ['run']).kind, MatchKind.exact);
+    });
+
+    test('por voz se aplica la misma regla', () {
+      expect(matchSpoken(['little'], ['a little']).kind, MatchKind.none);
+      expect(matchSpoken(['a little'], ['a little']).kind, MatchKind.exact);
+    });
+  });
+
+  group('umbral de errata sin contar espacios', () {
+    test('frase corta con espacio no admite errata', () {
+      expect(matchTyped('go in', ['go on']).kind, MatchKind.none);
+    });
+
+    test('frase larga con una errata sí es typo', () {
+      expect(matchTyped('a litle', ['a little']).kind, MatchKind.typo);
+    });
+  });
+
   group('matchSpoken', () {
     test('acierta si cualquier alternativa del reconocedor coincide', () {
       expect(

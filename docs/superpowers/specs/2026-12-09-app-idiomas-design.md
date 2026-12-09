@@ -120,6 +120,11 @@ matcher, scheduler) y `presentation/`. Las actividades implementan una interfaz 
 2. IA (API de Claude, por lotes): traducción(es) al español, sinónimos/variantes aceptadas en inglés,
    pista de desambiguación, tópico(s), frase de ejemplo ES/EN cuando no haya en Tatoeba.
 3. Validación automática (duplicados, campos vacíos) + revisión manual por muestreo, más exhaustiva en A1–A2.
+   Reglas de las respuestas aceptadas (las exige el corrector):
+   - Verbos sin «to» (*run*, no *to run*): el usuario puede añadir «to» o un artículo y vale igual, pero si la
+     respuesta guardada lo lleva, es obligatorio escribirlo.
+   - Artículo solo cuando forma parte de la expresión (*a little*, *a few*).
+   - Números: además de la palabra (*two*), la forma en cifras (*2*), porque el reconocedor de voz suele devolver cifras.
 4. Salida versionada en el repo (JSON/CSV) → seed SQL idempotente para Supabase.
 
 ### Operación
