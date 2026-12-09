@@ -1,6 +1,6 @@
 # GALDI — normas de trabajo
 
-App Flutter (Android primero) para aprender idiomas, con backend Supabase.
+App Flutter web (móvil primero; Android/iOS en el futuro) para aprender idiomas, con backend Supabase.
 Diseño: `docs/superpowers/specs/2026-12-09-app-idiomas-design.md` · Planes: `docs/superpowers/plans/`.
 
 ## Comandos
@@ -8,7 +8,7 @@ Diseño: `docs/superpowers/specs/2026-12-09-app-idiomas-design.md` · Planes: `d
 - Tests app: `flutter test`
 - Tests base de datos: `npx supabase test db` (requiere `npx supabase start`, con Docker)
 - Linter: `flutter analyze`
-- Build: `flutter build apk --debug`
+- Build: `flutter build web`
 
 ## Verificación (OBLIGATORIO)
 
@@ -16,7 +16,7 @@ Diseño: `docs/superpowers/specs/2026-12-09-app-idiomas-design.md` · Planes: `d
   Antes de decir "hecho", ejecuta y muestra la salida de:
   - los tests (`flutter test` y, si se toca `supabase/`, `npx supabase test db`)
   - el linter (`flutter analyze`)
-  - la compilación/build (`flutter build apk --debug`)
+  - la compilación/build (`flutter build web`)
 - Si algo falla, arréglalo o informa del fallo explícitamente. No lo ocultes
   ni lo des por bueno.
 - Para funcionalidad nueva o bugs, sigue TDD:
