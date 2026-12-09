@@ -53,7 +53,7 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
 - [ ] **Step 2:** Escribir `test/smoke_test.dart`: `testWidgets('arranca y muestra GALDI', ...)` → `expect(find.text('GALDI'), findsOneWidget)`.
 - [ ] **Step 3:** `dart pub add fsrs` y `flutter pub add --dev very_good_analysis`; `analysis_options.yaml` incluye `package:very_good_analysis/analysis_options.yaml` y desactiva `public_member_api_docs`.
 - [ ] **Step 4:** Ejecutar `flutter analyze && flutter test && flutter build web`. Esperado: `No issues found!`, `All tests passed!` y `✓ Built build/web`.
-- [ ] **Step 5:** `npm init -y && npm i -D supabase` y `npx supabase init`; en `supabase/config.toml`, sección `[auth]`, poner `enable_signup = false` (acceso solo por invitación). Comprobar `npx supabase --version`.
+- [ ] **Step 5:** `npm init -y && npm i -D supabase` y `npx supabase init`; en `supabase/config.jsonc`, dentro de `auth`, poner `"enable_signup": false` (acceso solo por invitación). Comprobar `npx supabase --version`.
 - [ ] **Step 6:** `.github/workflows/ci.yml` en `push` y `pull_request`: job `flutter` (`subosito/flutter-action@v2`, canal stable → `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build web`) y job `db` (`supabase/setup-cli@v1` → `supabase db start` → `supabase test db`).
 - [ ] **Step 7:** `README.md` con los requisitos (Flutter, Docker, Node) y los comandos `flutter test` y `npx supabase start / test db`.
 - [ ] **Step 8:** Commit `chore: esqueleto Flutter, Supabase CLI y CI` (incluye `docs/`).

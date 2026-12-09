@@ -124,7 +124,7 @@ matcher, scheduler) y `presentation/`. Las actividades implementan una interfaz 
 
 ### Operación
 - **Acceso solo por invitación:** registro libre desactivado en Supabase Auth («Allow new users to sign up»
-  = off, también en `supabase/config.toml` con `enable_signup = false`). El autor invita por email desde el
+  = off, también en `supabase/config.jsonc` con `"enable_signup": false`). El autor invita por email desde el
   panel. La app no tiene pantalla de registro: solo «Iniciar sesión», «Establecer contraseña» (enlace de
   invitación) y «He olvidado mi contraseña». Abrir el registro en el futuro = activar el interruptor + pantalla.
 - El correo integrado de Supabase permite muy pocos envíos por hora: suficiente para invitar a unas pocas

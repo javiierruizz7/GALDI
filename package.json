@@ -1,0 +1,8 @@
+{
+  "name": "galdi",
+  "private": true,
+  "description": "Herramientas de desarrollo de GALDI (CLI de Supabase).",
+  "devDependencies": {
+    "supabase": "^3.5.0"
+  }
+}
