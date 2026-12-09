@@ -15,7 +15,7 @@ Debe ser ampliable en tres ejes: idioma a aprender, idioma base y tipos de activ
 y la app no da por mal respuestas correctas.
 
 ## Objetivos (v1)
-- Registro e inicio de sesión (email + contraseña), perfil y eliminación de cuenta.
+- Acceso **solo por invitación** (email + contraseña; ver Operación), perfil y eliminación de cuenta.
 - Configurar sesión: nº de tarjetas, filtros por nivel (A1–C1), tópico y tipo de palabra; modo voz o texto.
 - Tarjeta: se muestra la palabra en español (+ pista de contexto si es ambigua); el usuario responde en inglés.
   - **Voz**: reconocimiento de voz del navegador (Web Speech API) en inglés; tras 2 intentos fallidos
@@ -123,6 +123,12 @@ matcher, scheduler) y `presentation/`. Las actividades implementan una interfaz 
 4. Salida versionada en el repo (JSON/CSV) → seed SQL idempotente para Supabase.
 
 ### Operación
+- **Acceso solo por invitación:** registro libre desactivado en Supabase Auth («Allow new users to sign up»
+  = off, también en `supabase/config.toml` con `enable_signup = false`). El autor invita por email desde el
+  panel. La app no tiene pantalla de registro: solo «Iniciar sesión», «Establecer contraseña» (enlace de
+  invitación) y «He olvidado mi contraseña». Abrir el registro en el futuro = activar el interruptor + pantalla.
+- El correo integrado de Supabase permite muy pocos envíos por hora: suficiente para invitar a unas pocas
+  personas. Si se queda corto, configurar un SMTP gratuito.
 - Supabase CLI con migraciones en `supabase/migrations/` y entorno local para pruebas.
 - Keep-alive: GitHub Actions con cron cada 3 días que hace una consulta ligera.
 - Hosting: GitHub Pages (`javiierruizz7.github.io/GALDI`), build con `--base-href /GALDI/` y despliegue

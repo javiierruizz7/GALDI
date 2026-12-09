@@ -53,7 +53,7 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
 - [ ] **Step 2:** Escribir `test/smoke_test.dart`: `testWidgets('arranca y muestra GALDI', ...)` → `expect(find.text('GALDI'), findsOneWidget)`.
 - [ ] **Step 3:** `dart pub add fsrs` y `flutter pub add --dev very_good_analysis`; `analysis_options.yaml` incluye `package:very_good_analysis/analysis_options.yaml` y desactiva `public_member_api_docs`.
 - [ ] **Step 4:** Ejecutar `flutter analyze && flutter test && flutter build web`. Esperado: `No issues found!`, `All tests passed!` y `✓ Built build/web`.
-- [ ] **Step 5:** `npm init -y && npm i -D supabase` y `npx supabase init`. Comprobar `npx supabase --version`.
+- [ ] **Step 5:** `npm init -y && npm i -D supabase` y `npx supabase init`; en `supabase/config.toml`, sección `[auth]`, poner `enable_signup = false` (acceso solo por invitación). Comprobar `npx supabase --version`.
 - [ ] **Step 6:** `.github/workflows/ci.yml` en `push` y `pull_request`: job `flutter` (`subosito/flutter-action@v2`, canal stable → `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build web`) y job `db` (`supabase/setup-cli@v1` → `supabase db start` → `supabase test db`).
 - [ ] **Step 7:** `README.md` con los requisitos (Flutter, Docker, Node) y los comandos `flutter test` y `npx supabase start / test db`.
 - [ ] **Step 8:** Commit `chore: esqueleto Flutter, Supabase CLI y CI` (incluye `docs/`).
@@ -74,7 +74,7 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
   - `examples(id bigint identity pk, concept_id fk, lang fk, text not null, group_id uuid not null)`, único `(group_id, lang)`
   - Fila inicial: `languages` con `('es','Español'), ('en','English')`
 
-- [ ] **Step 1:** Test pgTAP con `plan(...)`: `has_table` para las 9 tablas; `throws_ok` al insertar un segundo `is_primary = true` para el mismo `(concept_id, lang)`; `throws_ok` con `cefr = 'D1'`; como rol `authenticated`, `select` de `lexemes` funciona e `insert` lanza `42501`; `results_eq` con `languages` = `es, en`.
+- [ ] **Step 1:** Test pgTAP con `plan(...)`: `has_table` para las 9 tablas; `throws_ok` al insertar un segundo `is_primary = true` para el mismo `(concept_id, lang)`; `throws_ok` con `cefr = 'D1'`; como rol `authenticated`, `select` de `lexemes` funciona e `insert` lanza `42501`; como rol `anon`, `select count(*)` de `lexemes` devuelve 0; `results_eq` con `languages` = `es, en`.
 - [ ] **Step 2:** `npx supabase start && npx supabase test db`. Esperado: FAIL (las tablas no existen).
 - [ ] **Step 3:** Escribir la migración con las tablas, los índices de `lexemes(concept_id, lang)` y `concept_lang_meta(lang, cefr, freq_rank)`, y las políticas RLS.
 - [ ] **Step 4:** `npx supabase db reset && npx supabase test db`. Esperado: PASS.
