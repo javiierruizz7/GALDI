@@ -1,5 +1,5 @@
 begin;
-select plan(16);
+select plan(18);
 
 select has_table('public', 'profiles', 'existe profiles');
 select has_table('public', 'user_courses', 'existe user_courses');
@@ -69,6 +69,16 @@ select throws_ok(
   null,
   'B no puede escribir progreso a nombre de A'
 );
+
+-- El contenido no puede borrarse si hay progreso que depende de él
+select tests.as_postgres();
+select throws_ok(
+  $$delete from public.concepts where id = 900101$$,
+  '23503',
+  null,
+  'no se puede borrar un concepto con progreso de usuarios'
+);
+select has_index('public', 'review_logs', 'review_logs_concept', 'índice de review_logs por concepto');
 
 -- A borra su cuenta: desaparece todo lo suyo
 select tests.as_user('aaaaaaaa-0000-0000-0000-000000000001');

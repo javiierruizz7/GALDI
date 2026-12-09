@@ -44,8 +44,10 @@ begin
 end;
 $$;
 
-grant usage on schema tests to anon, authenticated;
-grant execute on all functions in schema tests to anon, authenticated;
+-- Solo para usuarios autenticados de prueba; nunca para anon.
+grant usage on schema tests to authenticated;
+revoke execute on all functions in schema tests from public, anon;
+grant execute on all functions in schema tests to authenticated;
 
 select plan(1);
 select has_function('tests', 'as_user', array['uuid'], 'helpers instalados');
