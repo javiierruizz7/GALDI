@@ -1,5 +1,5 @@
 begin;
-select plan(20);
+select plan(26);
 
 -- ---------------------------------------------------------------------------
 -- Fixture aislado: idiomas ficticios xa (base) -> xb (a aprender), para no
@@ -153,13 +153,18 @@ select results_eq(
   $$values (10, 10)$$,
   '12 vencidas con N=10: 10 filas, todas due'
 );
+select results_eq(
+  $$select concept_id from public.build_session('xa', 'xb', 10)$$,
+  $$select (910000 + i)::bigint from generate_series(12, 3, -1) as i$$,
+  '12 vencidas con N=10: salen las 10 más atrasadas, de más a menos'
+);
 
 -- 5 falladas y N=10: como mucho ceil(0.2 * 10) = 2
 select tests.as_postgres();
 delete from public.card_states where user_id = 'cccccccc-0000-0000-0000-000000000003';
 insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating, lapses)
 select 'cccccccc-0000-0000-0000-000000000003'::uuid, 910000 + i, 'xa', 'xb',
-       now() + interval '3 days', 'review', 3, i
+       now() + interval '3 days', 'review', 2, i
 from generate_series(1, 5) as i
 where i >= 3
 union all
@@ -178,6 +183,61 @@ select results_eq(
   $$select concept_id from public.build_session('xa', 'xb', 10) where kind = 'leech'$$,
   $$values (910005::bigint), (910004)$$,
   'las falladas salen por más lapsos primero'
+);
+
+-- Muchos lapsos pero último repaso acertado: no es fallada (no debe salir en cada sesión)
+select tests.as_postgres();
+delete from public.card_states where user_id = 'cccccccc-0000-0000-0000-000000000003';
+insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating, lapses)
+values ('cccccccc-0000-0000-0000-000000000003', 910001, 'xa', 'xb', now() + interval '60 days', 'review', 3, 5);
+select tests.as_user('cccccccc-0000-0000-0000-000000000003');
+select results_eq(
+  $$select count(*)::int from public.build_session('xa', 'xb', 10) where kind = 'leech'$$,
+  array[0],
+  'con 5 lapsos pero último repaso good no sale como fallada'
+);
+
+-- 9 vencidas + 2 falladas con N=10: 9 due y 1 leech
+select tests.as_postgres();
+delete from public.card_states where user_id = 'cccccccc-0000-0000-0000-000000000003';
+insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating, lapses)
+select 'cccccccc-0000-0000-0000-000000000003'::uuid, 910000 + i, 'xa', 'xb', now() - make_interval(hours => i), 'review', 3, 0
+from generate_series(1, 9) as i
+union all
+select 'cccccccc-0000-0000-0000-000000000003'::uuid, 910000 + i, 'xa', 'xb', now() + interval '2 days', 'relearning', 1, 1
+from generate_series(10, 11) as i;
+select tests.as_user('cccccccc-0000-0000-0000-000000000003');
+select results_eq(
+  $$select count(*) filter (where kind = 'due')::int, count(*) filter (where kind = 'leech')::int, count(*)::int
+    from public.build_session('xa', 'xb', 10)$$,
+  $$values (9, 1, 10)$$,
+  '9 vencidas + 2 falladas con N=10: 9 due, 1 leech'
+);
+
+-- Los filtros también se aplican a las falladas (910010/910011 son A1)
+select results_eq(
+  $$select count(*)::int from public.build_session('xa', 'xb', 10, array['B1']) where kind = 'leech'$$,
+  array[0],
+  'el filtro de nivel también se aplica a las falladas'
+);
+
+-- Arrays vacíos = sin filtro
+select results_eq(
+  $$select count(*)::int from public.build_session('xa', 'xb', 5, '{}'::text[], '{}'::text[], '{}'::text[])$$,
+  array[5],
+  'filtros vacíos equivalen a no filtrar'
+);
+
+-- El progreso de otro par de idiomas no cuenta
+select tests.as_postgres();
+delete from public.card_states where user_id = 'cccccccc-0000-0000-0000-000000000003';
+insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating)
+values ('cccccccc-0000-0000-0000-000000000003', 910001, 'xb', 'xa', now() - interval '1 day', 'review', 3);
+select tests.as_user('cccccccc-0000-0000-0000-000000000003');
+select results_eq(
+  $$select kind from public.build_session('xa', 'xb', 1)$$,
+  $$values ('new'::text)$$,
+  'una tarjeta vencida en xb->xa no cuenta como vencida en xa->xb'
 );
 
 -- Errores y permisos
