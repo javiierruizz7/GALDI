@@ -97,13 +97,16 @@ select results_eq(
 
 -- ---------------------------------------------------------------------------
 -- Con progreso: vencidas -> falladas -> nuevas
+-- (los estados se preparan como postgres; en la app los escribe record_review)
 -- ---------------------------------------------------------------------------
+select tests.as_postgres();
 insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating, lapses)
 values
   ('cccccccc-0000-0000-0000-000000000003', 910010, 'xa', 'xb', now() - interval '2 days', 'review', 3, 0),
   ('cccccccc-0000-0000-0000-000000000003', 910011, 'xa', 'xb', now() - interval '1 day',  'review', 3, 0),
   ('cccccccc-0000-0000-0000-000000000003', 910012, 'xa', 'xb', now() + interval '5 days', 'relearning', 1, 1),
   ('cccccccc-0000-0000-0000-000000000003', 910013, 'xa', 'xb', now() + interval '9 days', 'review', 3, 0);
+select tests.as_user('cccccccc-0000-0000-0000-000000000003');
 
 select results_eq(
   $$select kind from public.build_session('xa', 'xb', 10)$$,
@@ -136,11 +139,13 @@ select results_eq(
 );
 
 -- 12 vencidas y N=10: solo vencidas
+select tests.as_postgres();
 delete from public.card_states where user_id = 'cccccccc-0000-0000-0000-000000000003';
 insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating)
 select 'cccccccc-0000-0000-0000-000000000003'::uuid, 910000 + i, 'xa', 'xb',
        now() - make_interval(hours => i), 'review', 3
 from generate_series(1, 12) as i;
+select tests.as_user('cccccccc-0000-0000-0000-000000000003');
 
 select results_eq(
   $$select count(*)::int, count(*) filter (where kind = 'due')::int
@@ -150,6 +155,7 @@ select results_eq(
 );
 
 -- 5 falladas y N=10: como mucho ceil(0.2 * 10) = 2
+select tests.as_postgres();
 delete from public.card_states where user_id = 'cccccccc-0000-0000-0000-000000000003';
 insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase, last_rating, lapses)
 select 'cccccccc-0000-0000-0000-000000000003'::uuid, 910000 + i, 'xa', 'xb',
@@ -160,6 +166,7 @@ union all
 select 'cccccccc-0000-0000-0000-000000000003'::uuid, 910000 + i, 'xa', 'xb',
        now() + interval '3 days', 'relearning', 1, 0
 from generate_series(1, 2) as i;
+select tests.as_user('cccccccc-0000-0000-0000-000000000003');
 
 select results_eq(
   $$select count(*) filter (where kind = 'leech')::int, count(*)::int

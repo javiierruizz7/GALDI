@@ -1,5 +1,5 @@
 begin;
-select plan(18);
+select plan(19);
 
 select has_table('public', 'profiles', 'existe profiles');
 select has_table('public', 'user_courses', 'existe user_courses');
@@ -20,23 +20,29 @@ select results_eq(
   'al crear usuario se crea su perfil con es / 20 / Europe/Madrid'
 );
 
--- A guarda progreso propio
+-- Progreso de A (lo escribe record_review; aquí se prepara como postgres)
+insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase)
+values ('aaaaaaaa-0000-0000-0000-000000000001', 900101, 'es', 'en', now(), 'learning');
+insert into public.review_logs (id, user_id, concept_id, source_lang, target_lang, mode, rating, answer, correct, ms_elapsed)
+values (gen_random_uuid(), 'aaaaaaaa-0000-0000-0000-000000000001', 900101, 'es', 'en', 'text', 3, 'dog', true, 1200);
+
 select tests.as_user('aaaaaaaa-0000-0000-0000-000000000001');
-select lives_ok(
-  $$insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase)
-    values ('aaaaaaaa-0000-0000-0000-000000000001', 900101, 'es', 'en', now(), 'learning')$$,
-  'A puede guardar su progreso'
+select results_eq(
+  'select count(*)::int from public.card_states',
+  array[1],
+  'A ve su propio progreso'
 );
-select lives_ok(
-  $$insert into public.review_logs (id, user_id, concept_id, source_lang, target_lang, mode, rating, answer, correct, ms_elapsed)
-    values (gen_random_uuid(), 'aaaaaaaa-0000-0000-0000-000000000001', 900101, 'es', 'en', 'text', 3, 'dog', true, 1200)$$,
-  'A puede guardar un repaso'
+select results_eq(
+  'select count(*)::int from public.review_logs',
+  array[1],
+  'A ve su propio repaso'
 );
 select lives_ok(
   $$insert into public.user_courses (user_id, source_lang, target_lang, start_level)
     values ('aaaaaaaa-0000-0000-0000-000000000001', 'es', 'en', 'A1')$$,
   'A puede apuntarse a un curso'
 );
+select tests.as_postgres();
 select throws_ok(
   $$insert into public.card_states (user_id, concept_id, source_lang, target_lang, due, phase)
     values ('aaaaaaaa-0000-0000-0000-000000000001', 900101, 'es', 'en', now(), 'banana')$$,
@@ -68,6 +74,15 @@ select throws_ok(
   '42501',
   null,
   'B no puede escribir progreso a nombre de A'
+);
+
+select tests.as_user('bbbbbbbb-0000-0000-0000-000000000002');
+update public.profiles set daily_goal = 99 where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
+select tests.as_postgres();
+select results_eq(
+  $$select daily_goal from public.profiles where user_id = 'aaaaaaaa-0000-0000-0000-000000000001'$$,
+  array[20],
+  'B no puede modificar el perfil de A'
 );
 
 -- El contenido no puede borrarse si hay progreso que depende de él
