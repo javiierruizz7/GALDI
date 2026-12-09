@@ -1,0 +1,8 @@
+# Secretos: nunca se suben
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+supabase/.temp/
