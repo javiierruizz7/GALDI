@@ -12,9 +12,7 @@ class GaldiApp extends StatelessWidget {
     return MaterialApp(
       title: 'GALDI',
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      home: const Scaffold(
-        body: Center(child: Text('GALDI')),
-      ),
+      home: const Scaffold(body: Center(child: Text('GALDI'))),
     );
   }
 }
