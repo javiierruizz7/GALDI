@@ -15,7 +15,7 @@
 El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce software que se puede probar por separado:
 1. **Plan 1 — Fundación** (este): esquema, RPCs y lógica de dominio.
 2. **Plan 2 — Contenido**: pipeline Python en `tools/content/` → dataset A1–C1 → seed idempotente. Se escribe al terminar el Plan 1.
-3. **Plan 3 — App**: auth, onboarding, configurar sesión, tarjeta en modo texto y voz, TTS, estadísticas, racha, recordatorios, keep-alive y APK. Se escribe al terminar el Plan 1 (puede ir en paralelo con el Plan 2 usando datos de prueba).
+3. **Plan 3 — App**: auth, onboarding, configurar sesión, tarjeta en modo texto y voz, TTS, estadísticas, racha, PWA, keep-alive y despliegue en GitHub Pages. (Recordatorios y apps nativas: futuro.) Se escribe al terminar el Plan 1 (puede ir en paralelo con el Plan 2 usando datos de prueba).
 
 ## Global Constraints
 
@@ -27,7 +27,7 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
 - Calificación: texto exacto → Good; errata (Levenshtein 1, palabra ≥ 5 letras) → Hard; voz acierto 1er intento → Good, 2º → Hard; fallo → Again; «Me ha entendido mal» → Good en 1er intento, Hard en 2º.
 - Racha = días consecutivos con `daily_goal` cumplido en la zona horaria del perfil.
 - RLS activado en todas las tablas: contenido solo lectura para `authenticated`; tablas de usuario solo filas propias.
-- Paquete Dart: `galdi`; org `dev.galdi`; plataformas `android, ios`.
+- Paquete Dart: `galdi`; org `dev.galdi`; plataforma `web` (Android/iOS se añadirán en el futuro con `flutter create --platforms android,ios .`).
 
 ## Review Focus
 
@@ -42,19 +42,19 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
 ### Task 1: Esqueleto del proyecto y CI
 
 **Files:**
-- Create: proyecto Flutter en la raíz (`pubspec.yaml`, `lib/main.dart`, `android/`, `ios/`, `test/`)
+- Create: proyecto Flutter en la raíz (`pubspec.yaml`, `lib/main.dart`, `web/`, `test/`)
 - Create: `analysis_options.yaml`, `package.json`, `.github/workflows/ci.yml`, `README.md`
 - Test: `test/smoke_test.dart`
 
 **Interfaces:**
 - Produces: paquete Dart `galdi`; `npx supabase` disponible por `package.json` (devDependency `supabase`); workflow CI con jobs `flutter` y `db`.
 
-- [ ] **Step 1:** `flutter create --project-name galdi --org dev.galdi --platforms android,ios .` en la raíz del repositorio. Borrar el contador de ejemplo y dejar `main.dart` con un `MaterialApp` cuyo `home` muestre el texto `GALDI`.
+- [ ] **Step 1:** `flutter create --project-name galdi --org dev.galdi --platforms web .` en la raíz del repositorio. Borrar el contador de ejemplo y dejar `main.dart` con un `MaterialApp` cuyo `home` muestre el texto `GALDI`.
 - [ ] **Step 2:** Escribir `test/smoke_test.dart`: `testWidgets('arranca y muestra GALDI', ...)` → `expect(find.text('GALDI'), findsOneWidget)`.
 - [ ] **Step 3:** `dart pub add fsrs` y `flutter pub add --dev very_good_analysis`; `analysis_options.yaml` incluye `package:very_good_analysis/analysis_options.yaml` y desactiva `public_member_api_docs`.
-- [ ] **Step 4:** Ejecutar `flutter analyze && flutter test`. Esperado: `No issues found!` y `All tests passed!`.
-- [ ] **Step 5:** `npm init -y && npm i -D supabase` y `npx supabase init`. Comprobar `npx supabase --version`.
-- [ ] **Step 6:** `.github/workflows/ci.yml` en `push` y `pull_request`: job `flutter` (`subosito/flutter-action@v2`, canal stable → `flutter pub get`, `flutter analyze`, `flutter test`) y job `db` (`supabase/setup-cli@v1` → `supabase db start` → `supabase test db`).
+- [ ] **Step 4:** Ejecutar `flutter analyze && flutter test && flutter build web`. Esperado: `No issues found!`, `All tests passed!` y `✓ Built build/web`.
+- [ ] **Step 5:** `npm init -y && npm i -D supabase` y `npx supabase init`; en `supabase/config.jsonc`, dentro de `auth`, poner `"enable_signup": false` (acceso solo por invitación). Comprobar `npx supabase --version`.
+- [ ] **Step 6:** `.github/workflows/ci.yml` en `push` y `pull_request`: job `flutter` (`subosito/flutter-action@v2`, canal stable → `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build web`) y job `db` (`supabase/setup-cli@v1` → `supabase db start` → `supabase test db`).
 - [ ] **Step 7:** `README.md` con los requisitos (Flutter, Docker, Node) y los comandos `flutter test` y `npx supabase start / test db`.
 - [ ] **Step 8:** Commit `chore: esqueleto Flutter, Supabase CLI y CI` (incluye `docs/`).
 
@@ -74,7 +74,7 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
   - `examples(id bigint identity pk, concept_id fk, lang fk, text not null, group_id uuid not null)`, único `(group_id, lang)`
   - Fila inicial: `languages` con `('es','Español'), ('en','English')`
 
-- [ ] **Step 1:** Test pgTAP con `plan(...)`: `has_table` para las 9 tablas; `throws_ok` al insertar un segundo `is_primary = true` para el mismo `(concept_id, lang)`; `throws_ok` con `cefr = 'D1'`; como rol `authenticated`, `select` de `lexemes` funciona e `insert` lanza `42501`; `results_eq` con `languages` = `es, en`.
+- [ ] **Step 1:** Test pgTAP con `plan(...)`: `has_table` para las 9 tablas; `throws_ok` al insertar un segundo `is_primary = true` para el mismo `(concept_id, lang)`; `throws_ok` con `cefr = 'D1'`; como rol `authenticated`, `select` de `lexemes` funciona e `insert` lanza `42501`; como rol `anon`, `select count(*)` de `lexemes` devuelve 0; `results_eq` con `languages` = `es, en`.
 - [ ] **Step 2:** `npx supabase start && npx supabase test db`. Esperado: FAIL (las tablas no existen).
 - [ ] **Step 3:** Escribir la migración con las tablas, los índices de `lexemes(concept_id, lang)` y `concept_lang_meta(lang, cefr, freq_rank)`, y las políticas RLS.
 - [ ] **Step 4:** `npx supabase db reset && npx supabase test db`. Esperado: PASS.
@@ -241,5 +241,5 @@ El diseño cubre tres subsistemas; cada uno tiene su propio plan y produce softw
 ## Verificación final del Plan 1
 
 - `npx supabase db reset && npx supabase test db` → todos los tests pgTAP en PASS.
-- `flutter analyze && flutter test` → sin problemas y todos en verde.
+- `flutter analyze && flutter test && flutter build web` → sin problemas, todos en verde y build correcto.
 - CI en verde tras hacer push (si se configura el remoto en GitHub).

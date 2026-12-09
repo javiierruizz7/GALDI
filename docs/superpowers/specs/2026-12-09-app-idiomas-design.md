@@ -1,12 +1,11 @@
 # Diseño: App de idiomas en Flutter (GALDI) — v1 inglés desde español
 
-> Tras aprobarse, este diseño se guardará en `docs/superpowers/specs/2026-12-09-app-idiomas-design.md`
-> (en la raíz del repositorio) y se pasará a la skill `writing-plans`
-> para generar el plan de implementación paso a paso.
+> **Cambio 2026-12-09:** la v1 pasa a ser **web móvil** (Flutter web, PWA en GitHub Pages).
+> Android e iOS nativos quedan para el futuro con el mismo código. Los recordatorios salen de la v1.
 
 ## Contexto e intención
 
-App móvil para aprender idiomas para el autor y gente cercana (público pequeño, sin roles de profesor),
+App web pensada para móvil, para aprender idiomas, dirigida al autor y gente cercana (público pequeño, sin roles de profesor),
 pero preparada para escalar. La primera versión enseña **inglés (A1–C1) a hispanohablantes**
 con una actividad de **tarjetas español→inglés**, respondiendo por **voz o texto**,
 con **repetición espaciada** que prioriza lo que más se falla y va introduciendo palabras nuevas.
@@ -16,22 +15,25 @@ Debe ser ampliable en tres ejes: idioma a aprender, idioma base y tipos de activ
 y la app no da por mal respuestas correctas.
 
 ## Objetivos (v1)
-- Registro e inicio de sesión (email + contraseña), perfil y eliminación de cuenta.
+- Acceso **solo por invitación** (email + contraseña; ver Operación), perfil y eliminación de cuenta.
 - Configurar sesión: nº de tarjetas, filtros por nivel (A1–C1), tópico y tipo de palabra; modo voz o texto.
 - Tarjeta: se muestra la palabra en español (+ pista de contexto si es ambigua); el usuario responde en inglés.
-  - **Voz**: reconocimiento del móvil en inglés; tras 2 intentos fallidos de reconocimiento ofrece escribir.
+  - **Voz**: reconocimiento de voz del navegador (Web Speech API) en inglés; tras 2 intentos fallidos
+    de reconocimiento ofrece escribir. Si el navegador no lo soporta (p. ej. Firefox), la sesión
+    arranca en modo texto y se avisa.
   - **Texto**: campo de texto con normalización y tolerancia a erratas.
   - Tras responder, **siempre** se pronuncia la palabra en inglés (TTS) y se muestra la respuesta + ejemplo.
 - Recomendación con FSRS: repasos vencidos → tarjetas muy falladas → nuevas por frecuencia.
 - Progreso guardado en la nube por usuario.
-- Estadísticas (palabras aprendidas por nivel/tópico, % aciertos, historial), racha y objetivo diario,
-  recordatorio diario por notificación.
+- Estadísticas (palabras aprendidas por nivel/tópico, % aciertos, historial), racha y objetivo diario.
+- Diseño optimizado para pantalla de móvil (vertical) e instalable como PWA en la pantalla de inicio.
 - Banco de vocabulario A1–C1 grande (objetivo ~6–8k conceptos) con tópicos, niveles y ejemplos.
 
 ## No-objetivos (v1)
-Modo offline · distribución iOS (el código sí será multiplataforma) · nivel C2 · otras actividades ·
+Modo offline · apps nativas Android/iOS (el código sí será multiplataforma) · recordatorios/notificaciones
+push · diseño específico de escritorio (se ve, pero centrado en ancho de móvil) · nivel C2 · otras actividades ·
 otros idiomas (solo el modelo preparado) · puntuación fina de pronunciación · roles profesor/grupo ·
-monetización · web/escritorio · test de nivel (el usuario elige su nivel).
+monetización · test de nivel (el usuario elige su nivel).
 
 ## Anti-objetivos (fracaso aunque “funcione”)
 - Marcar mal respuestas válidas (sinónimos, variantes UK/US, artículos, erratas leves).
@@ -40,9 +42,11 @@ monetización · web/escritorio · test de nivel (el usuario elige su nivel).
 - Que el proyecto gratuito de Supabase se pause y la app deje de funcionar.
 
 ## Restricciones
-- Coste cero en operación (plan gratuito de Supabase; Android por APK o Play, 25 € único si se publica).
-- Solo con conexión (salvo guardar en local la sesión en curso para no perderla si cae la red).
-- Android primero.
+- Coste cero en operación (plan gratuito de Supabase; hosting en GitHub Pages).
+- Solo con conexión (salvo guardar en el navegador la sesión en curso para no perderla si cae la red).
+- Web móvil primero: navegadores objetivo Chrome Android y Safari iOS (voz incluida); resto, modo texto.
+- Repositorio público: nada de secretos ni datos personales en el código. La URL y la clave pública
+  (`anon key`) de Supabase pueden ir en el build web (son públicas por diseño; la seguridad la da RLS).
 
 ## Enfoques considerados (backend)
 | Opción | Pros | Contras |
@@ -55,14 +59,14 @@ Elegido por el autor: **Supabase**.
 
 ## Decisiones del autor
 Público: él y gente cercana · Tarjeta solo español→inglés · Vocabulario: fuentes abiertas + IA, hasta C1 ·
-Solo online · Android primero · Extras v1: estadísticas, racha+objetivo, recordatorios, audio de la palabra
-siempre (acierte o no) · Backend: Supabase.
+Solo online · Web móvil primero, nativas más adelante · Extras v1: estadísticas, racha+objetivo, audio de
+la palabra siempre (acierte o no); recordatorios aplazados · Backend: Supabase.
 
 ## Diseño técnico (decisiones mías, corregibles)
 
 ### Stack
 Flutter (Dart) · Riverpod (estado) · go_router · `supabase_flutter` · `fsrs` (paquete Dart) ·
-`speech_to_text` · `flutter_tts` · `flutter_local_notifications` · UI en español con intl/ARB
+`speech_to_text` (usa Web Speech API en web) · `flutter_tts` (usa `speechSynthesis` en web) · UI en español con intl/ARB
 (preparada para más idiomas base). Inglés de referencia en-US; variantes británicas aceptadas como sinónimos.
 
 ### Modelo de datos (Postgres, independiente del idioma)
@@ -97,11 +101,12 @@ Barajado ligero dentro de la sesión. Si las vencidas superan N, solo vencidas.
   (protege del anti-objetivo).
 - Siempre: TTS de la palabra en inglés + respuesta correcta + ejemplo.
 
-### Racha, objetivo, estadísticas, recordatorios
+### Racha, objetivo, estadísticas
 - Objetivo diario = nº de tarjetas (por defecto 20). Racha = días consecutivos con objetivo cumplido
   (zona horaria del perfil). Calculado con vistas SQL sobre `review_logs`.
 - Estadísticas: aprendidas (state=review) por nivel y tópico, % aciertos 7/30 días, historial diario.
-- Recordatorio: notificación local diaria a la hora elegida (sin servidor).
+- (Futuro) Recordatorio diario: notificación local en nativo o web push en la PWA; `profiles.reminder_time`
+  se mantiene en el esquema para entonces.
 
 ### Arquitectura Flutter
 `lib/core` (cliente Supabase, router, tema, errores) · `lib/features/{auth, onboarding, session_setup,
@@ -115,32 +120,46 @@ matcher, scheduler) y `presentation/`. Las actividades implementan una interfaz 
 2. IA (API de Claude, por lotes): traducción(es) al español, sinónimos/variantes aceptadas en inglés,
    pista de desambiguación, tópico(s), frase de ejemplo ES/EN cuando no haya en Tatoeba.
 3. Validación automática (duplicados, campos vacíos) + revisión manual por muestreo, más exhaustiva en A1–A2.
+   Reglas de las respuestas aceptadas (las exige el corrector):
+   - Verbos sin «to» (*run*, no *to run*): el usuario puede añadir «to» o un artículo y vale igual, pero si la
+     respuesta guardada lo lleva, es obligatorio escribirlo.
+   - Artículo solo cuando forma parte de la expresión (*a little*, *a few*).
+   - Números: además de la palabra (*two*), la forma en cifras (*2*), porque el reconocedor de voz suele devolver cifras.
 4. Salida versionada en el repo (JSON/CSV) → seed SQL idempotente para Supabase.
 
 ### Operación
+- **Acceso solo por invitación:** registro libre desactivado en Supabase Auth («Allow new users to sign up»
+  = off, también en `supabase/config.jsonc` con `"enable_signup": false`). El autor invita por email desde el
+  panel. La app no tiene pantalla de registro: solo «Iniciar sesión», «Establecer contraseña» (enlace de
+  invitación) y «He olvidado mi contraseña». Abrir el registro en el futuro = activar el interruptor + pantalla.
+- El correo integrado de Supabase permite muy pocos envíos por hora: suficiente para invitar a unas pocas
+  personas. Si se queda corto, configurar un SMTP gratuito.
 - Supabase CLI con migraciones en `supabase/migrations/` y entorno local para pruebas.
 - Keep-alive: GitHub Actions con cron cada 3 días que hace una consulta ligera.
-- Play exige política de privacidad (micrófono) y opción de borrar cuenta: incluidas.
+- Hosting: GitHub Pages (`javiierruizz7.github.io/GALDI`), build con `--base-href /GALDI/` y despliegue
+  automático desde `main` con GitHub Actions. Las URLs de redirección de Supabase Auth apuntan a ese dominio.
+- Política de privacidad (micrófono) y opción de borrar cuenta incluidas (necesarias también para las
+  futuras tiendas).
 
 ## Hoja de ruta (fases; el plan detallado lo produce `writing-plans`)
-0. Repo, proyecto Flutter, proyecto Supabase, migraciones base, CI (analyze + test).
+0. Repo, proyecto Flutter web, proyecto Supabase, migraciones base, CI (analyze + test + build web).
 1. Pipeline de contenido → dataset A1–C1 cargado.
 2. Auth, perfil, onboarding (idiomas, nivel inicial, objetivo), borrar cuenta.
 3. Configuración de sesión + RPC `build_session`.
 4. Tarjeta en modo texto: matcher, FSRS, guardado de progreso, TTS, resumen de sesión.
-5. Modo voz.
+5. Modo voz (con detección de soporte del navegador).
 6. Estadísticas, racha y objetivo diario.
-7. Recordatorios.
-8. Pulido, créditos/privacidad, keep-alive, APK / Play pruebas internas.
+7. Pulido, PWA instalable, créditos/privacidad, keep-alive, despliegue en GitHub Pages.
+8. (Futuro) Recordatorios y apps nativas Android/iOS.
 
 ## Verificación
 - Tests unitarios Dart: matcher (sinónimos, artículos, erratas), adaptador FSRS, cálculo de racha.
 - Tests SQL contra Supabase local: `build_session` respeta filtros, orden y N; RLS impide leer
   progreso ajeno.
 - Tests de widget del flujo de tarjeta (texto) con repositorios simulados.
-- Prueba manual en Android físico: registro → sesión de voz y de texto → resumen → estadísticas →
-  notificación al día siguiente.
-- `flutter analyze` y `flutter test` en verde en CI.
+- Prueba manual en el móvil (Chrome Android y Safari iOS) con la web desplegada: registro → sesión de
+  voz y de texto → resumen → estadísticas; en Firefox, comprobar que arranca en modo texto.
+- `flutter analyze`, `flutter test` y `flutter build web` en verde en CI.
 
 ## Lo que queda al implementador
 Diseño visual concreto, textos de la UI, paleta, iconos, nombre final de la app y prompts exactos
