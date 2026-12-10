@@ -208,7 +208,7 @@ sin bonus de objetivo diario; el logro de objetivo diario se sustituye por «pri
   Pasos manuales del autor: crear el proyecto Supabase (cuenta GitHub `javiierruizz7`), desactivar el
   registro abierto, configurar la URL de redirección de invitaciones y añadir los secretos.
 
-## Cambios a lo ya hecho (requieren permiso explícito al implementar)
+## Cambios a lo ya hecho (permiso del autor concedido el 2026-12-10)
 - Tests de racha del Plan 1 (`05_streak.test.sql`, y los de `daily_goal_history`) se **reescriben**
   para la nueva regla: el comportamiento que prueban desaparece por decisión del autor.
 - Test de dominio «acierto al 2.º intento → hard» (`grading_test.dart`) se **sustituye** por la nueva
