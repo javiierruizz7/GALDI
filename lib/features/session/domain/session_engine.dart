@@ -65,7 +65,11 @@ class SessionEngine {
   }
 
   final String sessionId;
-  final AnswerMode mode;
+
+  /// Modo con el que se responde ahora; «Escribir» lo cambia a texto.
+  /// `submitText` y `submitSpoken` fijan el modo de cada respuesta.
+  AnswerMode mode;
+  AnswerMode _answerMode = AnswerMode.text;
   final SessionRepository _repo;
   final Map<int, CardProgress> _states;
   final FsrsScheduler _scheduler;
@@ -115,6 +119,7 @@ class SessionEngine {
     final c = _requireOpen();
     final m = matchTyped(text, c.accepted);
     _answer = text;
+    _answerMode = AnswerMode.text;
     return _feedback = m.kind == MatchKind.none
         ? Wrong(c, heard: text.trim())
         : Correct(c, m.kind);
@@ -128,6 +133,7 @@ class SessionEngine {
     ];
     if (heard.isEmpty) return NothingHeard(c);
     final m = matchSpoken(heard, c.accepted);
+    _answerMode = AnswerMode.voice;
     _answer = m.kind == MatchKind.none
         ? heard.first
         : (m.matched ?? heard.first);
@@ -139,13 +145,25 @@ class SessionEngine {
   AnswerFeedback dontKnow() {
     final c = _requireOpen();
     _answer = '';
+    _answerMode = mode;
     return _feedback = Wrong(c);
   }
+
+  /// Tras un fallo reconocido por voz se puede marcar como correcto.
+  bool get canOverride {
+    final f = _feedback;
+    return f is Wrong &&
+        f.heard != null &&
+        _answerMode == AnswerMode.voice &&
+        !_override;
+  }
+
+  bool get overridden => _override;
 
   /// «Me ha entendido mal»: solo tras un fallo reconocido por voz.
   void overrideCorrect() {
     final f = _feedback;
-    if (f is! Wrong || f.heard == null || mode != AnswerMode.voice) {
+    if (f is! Wrong || f.heard == null || _answerMode != AnswerMode.voice) {
       throw StateError('solo tras un fallo en voz');
     }
     _override = true;
@@ -170,7 +188,7 @@ class SessionEngine {
       final record = ReviewRecord(
         reviewId: _pendingId ??= const Uuid().v4(),
         conceptId: c.conceptId,
-        mode: mode,
+        mode: _answerMode,
         rating: rating,
         answer: _answer,
         correct: correct,

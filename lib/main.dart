@@ -13,6 +13,9 @@ import 'package:galdi/features/auth/presentation/login_screen.dart';
 import 'package:galdi/features/auth/presentation/set_password_screen.dart';
 import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
+import 'package:galdi/features/session/domain/session_card.dart';
+import 'package:galdi/features/session/presentation/session_screen.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -62,6 +65,10 @@ Future<void> main() async {
       forgotPassword: (_) => const ForgotPasswordScreen(),
       setPassword: (_) => const SetPasswordScreen(),
       map: (_) => const MapScreen(),
+      // Sin petición (p. ej. al recargar en /session) se vuelve al mapa.
+      session: (_, extra) => extra is SessionRequest
+          ? SessionScreen(request: extra)
+          : const _BackToMap(),
     ),
   );
   runApp(
@@ -94,4 +101,24 @@ class _ConfigError extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _BackToMap extends StatefulWidget {
+  const new();
+
+  @override
+  State<_BackToMap> createState() => _BackToMapState();
+}
+
+class _BackToMapState extends State<_BackToMap> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) GoRouter.of(context).go('/map');
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const Scaffold();
 }

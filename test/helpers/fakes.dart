@@ -10,6 +10,8 @@ import 'package:galdi/features/map/domain/world_map.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
+import 'package:galdi/features/session/data/speaker.dart';
+import 'package:galdi/features/session/data/speech_input.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:galdi/features/session/domain/session_summary.dart';
 import 'package:go_router/go_router.dart';
@@ -230,4 +232,36 @@ class FakeSessionRepository implements SessionRepository {
     finished = s;
     calls.add('finish');
   }
+}
+
+class FakeSpeechInput implements SpeechInput {
+  new({this.isAvailable = true, List<SpeechResult>? results})
+    : results = results ?? [];
+
+  bool isAvailable;
+  final List<SpeechResult> results;
+  int listens = 0;
+
+  @override
+  Future<bool> get available async => isAvailable;
+
+  @override
+  Future<SpeechResult> listenOnce({
+    String localeId = 'en-US',
+    Duration timeout = const Duration(seconds: 6),
+  }) async {
+    listens++;
+    return results.isEmpty ? const SpeechSilence() : results.removeAt(0);
+  }
+
+  @override
+  Future<void> stop() async {}
+}
+
+class FakeSpeaker implements Speaker {
+  final spoken = <String>[];
+
+  @override
+  Future<void> speak(String text, {String lang = 'en-US'}) async =>
+      spoken.add(text);
 }

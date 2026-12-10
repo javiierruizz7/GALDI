@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:galdi/core/prefs.dart';
+import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/session/data/session_repository.dart';
+import 'package:galdi/features/session/data/speaker.dart';
+import 'package:galdi/features/session/data/speech_input.dart';
+import 'package:galdi/features/session/domain/session_card.dart';
+import 'package:galdi/features/session/domain/session_summary.dart';
+import 'package:galdi/features/session/presentation/session_screen.dart';
+
+import '../../../helpers/fakes.dart';
+
+void main() {
+  late FakeSessionRepository repo;
+  late FakeSpeechInput speech;
+  late FakeSpeaker speaker;
+
+  setUp(() {
+    repo = FakeSessionRepository(
+      cards: [
+        card(1, prompt: 'la manzana', accepted: ['apple']),
+        for (var i = 2; i <= 5; i++) card(i, prompt: 'palabra $i'),
+      ],
+    );
+    speech = FakeSpeechInput();
+    speaker = FakeSpeaker();
+  });
+
+  Future<Navigations> pump(
+    WidgetTester tester, {
+    AnswerMode mode = AnswerMode.text,
+  }) async => await pumpRouted(
+    tester,
+    SessionScreen(request: ReviewRequest(count: 20, mode: mode)),
+    overrides: [
+      sessionRepositoryProvider.overrideWithValue(repo),
+      speechInputProvider.overrideWithValue(speech),
+      speakerProvider.overrideWithValue(speaker),
+      mapRepositoryProvider.overrideWithValue(FakeMapRepository()),
+      prefsProvider.overrideWithValue(await fakePrefs()),
+    ],
+  );
+
+  Future<void> type(WidgetTester tester, String text) async {
+    await tester.enterText(find.byKey(const Key('answer-field')), text);
+    await tester.tap(find.text('Comprobar'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> next(WidgetTester tester) async {
+    await tester.tap(find.text('Siguiente'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('empieza la sesión y muestra la postal con el contador', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(repo.calls.first, 'review:20:null');
+    expect(repo.calls, contains('start:review:null'));
+    expect(find.text('la manzana'), findsOneWidget);
+    expect(find.text('Dilo en inglés'), findsOneWidget);
+    expect(find.text('0 / 5'), findsOneWidget);
+  });
+
+  testWidgets('acierto por texto: sello y pronuncia la palabra', (
+    tester,
+  ) async {
+    await pump(tester);
+    await type(tester, 'apple');
+    expect(find.text('¡BIEN!'), findsOneWidget);
+    expect(speaker.spoken, ['apple']);
+    expect(find.text('/wɜːd/'), findsOneWidget);
+    expect(find.text('A sentence.'), findsOneWidget);
+    expect(find.text('Siguiente'), findsOneWidget);
+  });
+
+  testWidgets('fallo por voz: «Has dicho» y «Me ha entendido mal»', (
+    tester,
+  ) async {
+    speech.results.add(const SpeechHeard(['bank']));
+    await pump(tester, mode: AnswerMode.voice);
+    await tester.tap(find.text('Pulsa y habla'));
+    await tester.pumpAndSettle();
+    expect(find.text('Has dicho “bank”'), findsOneWidget);
+    expect(find.text('apple'), findsOneWidget);
+    await tester.tap(find.text('Me ha entendido mal (era correcto)'));
+    await tester.pumpAndSettle();
+    await next(tester);
+    expect(repo.records.single.correct, isTrue);
+  });
+
+  testWidgets('sin oír nada: aviso y no avanza ni registra', (tester) async {
+    speech.results.add(const SpeechSilence());
+    await pump(tester, mode: AnswerMode.voice);
+    await tester.tap(find.text('Pulsa y habla'));
+    await tester.pumpAndSettle();
+    expect(find.text('No te he oído, prueba otra vez'), findsOneWidget);
+    expect(find.text('Siguiente'), findsNothing);
+    expect(find.text('la manzana'), findsOneWidget);
+    expect(repo.records, isEmpty);
+  });
+
+  testWidgets('voz no disponible: campo de texto y aviso', (tester) async {
+    speech.isAvailable = false;
+    await pump(tester, mode: AnswerMode.voice);
+    expect(find.byKey(const Key('answer-field')), findsOneWidget);
+    expect(find.text('Pulsa y habla'), findsNothing);
+    expect(
+      find.text('Tu navegador no permite hablar: responde escribiendo'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('«Escribir» cambia de voz a texto', (tester) async {
+    await pump(tester, mode: AnswerMode.voice);
+    await tester.tap(find.text('Escribir'));
+    await tester.pumpAndSettle();
+    await type(tester, 'apple');
+    expect(find.text('¡BIEN!'), findsOneWidget);
+  });
+
+  testWidgets('«No lo sé» revela la respuesta', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('No lo sé'));
+    await tester.pumpAndSettle();
+    expect(find.text('No pasa nada'), findsOneWidget);
+    expect(find.text('apple'), findsOneWidget);
+    expect(speaker.spoken, ['apple']);
+  });
+
+  testWidgets('la fallada vuelve 3 tarjetas después', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('No lo sé'));
+    await tester.pumpAndSettle();
+    await next(tester);
+    for (var i = 2; i <= 4; i++) {
+      expect(find.text('palabra $i'), findsOneWidget);
+      await type(tester, 'word$i');
+      await next(tester);
+    }
+    expect(find.text('la manzana'), findsOneWidget);
+    expect(find.text('Segunda oportunidad'), findsOneWidget);
+  });
+
+  testWidgets('✕ pide confirmación antes de salir', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byTooltip('Salir'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Salir? Lo respondido se guarda'), findsOneWidget);
+    await tester.tap(find.text('Seguir'));
+    await tester.pumpAndSettle();
+    expect(find.text('la manzana'), findsOneWidget);
+  });
+
+  testWidgets('sin red al guardar: aviso y reintento', (tester) async {
+    await pump(tester);
+    await type(tester, 'apple');
+    repo.failRecords = 2;
+    await next(tester);
+    expect(find.text('Sin conexión, reintentar'), findsOneWidget);
+    expect(find.text('la manzana'), findsOneWidget);
+    await tester.tap(find.text('Sin conexión, reintentar'));
+    await tester.pumpAndSettle();
+    expect(find.text('palabra 2'), findsOneWidget);
+  });
+
+  testWidgets('al terminar va al diario con el resumen', (tester) async {
+    repo.cards = [
+      card(1, prompt: 'la manzana', accepted: ['apple']),
+    ];
+    final nav = await pump(tester);
+    await type(tester, 'apple');
+    await next(tester);
+    final (path, extra) = nav.pushed.single;
+    expect(path, '/journal');
+    final done = extra! as FinishedSession;
+    expect(done.summary.firstTryCorrect, 1);
+    expect(done.mode, AnswerMode.text);
+    expect(done.sessionId, repo.records.single.sessionId);
+  });
+
+  testWidgets('sesión vacía: «Nada que repasar ahora»', (tester) async {
+    repo.cards = [];
+    final nav = await pump(tester);
+    expect(find.text('Nada que repasar ahora'), findsOneWidget);
+    expect(repo.calls.where((c) => c.startsWith('start')), isEmpty);
+    await tester.tap(find.text('Volver al mapa'));
+    await tester.pumpAndSettle();
+    expect(nav.pushed.single.$1, '/map');
+  });
+}
