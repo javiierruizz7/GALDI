@@ -1,0 +1,156 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:galdi/core/prefs.dart';
+import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/map/domain/island.dart';
+import 'package:galdi/features/map/domain/world_map.dart';
+import 'package:galdi/features/profile/data/profile_repository.dart';
+import 'package:galdi/features/profile/domain/vehicle.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Island island({
+  required int id,
+  String cefr = 'A1',
+  String topic = 'food',
+  String? name,
+  int ord = 1,
+  int total = 20,
+  int seen = 0,
+  int learned = 0,
+  int mastered = 0,
+  int due = 0,
+  bool next = false,
+  bool last = false,
+}) => Island(
+  lessonId: id,
+  cefr: cefr,
+  topicSlug: topic,
+  topicName: name ?? topic,
+  topicIcon: topic,
+  topicOrder: 1,
+  lessonOrd: ord,
+  total: total,
+  seen: seen,
+  learned: learned,
+  mastered: mastered,
+  due: due,
+  isNext: next,
+  isLastPracticed: last,
+);
+
+class FakeMapRepository implements MapRepository {
+  new([List<Island>? islands]) : islands = islands ?? [];
+
+  List<Island> islands;
+  Exception? error;
+  int loads = 0;
+  StreakInfo streakInfo = const StreakInfo(current: 3, practicedToday: false);
+  List<DateTime> days = [];
+
+  @override
+  Future<WorldMap> load() async {
+    loads++;
+    if (error != null) throw error!;
+    return WorldMap.fromIslands(islands);
+  }
+
+  @override
+  Future<StreakInfo> streak() async => streakInfo;
+
+  @override
+  Future<List<DateTime>> practiceDays(DateTime from, DateTime to) async =>
+      days.where((d) => !d.isBefore(from) && !d.isAfter(to)).toList();
+}
+
+class FakeProfileRepository implements ProfileRepository {
+  Profile profile = const Profile(
+    nickname: 'marinera',
+    vehicle: Vehicle.boat,
+    color: VehicleColor.orange,
+    startLevel: 'A1',
+  );
+  NicknameStatus checkResult = NicknameStatus.ok;
+  NicknameStatus saveResult = NicknameStatus.ok;
+  final calls = <String>[];
+
+  @override
+  Future<Profile> load() async => profile;
+
+  @override
+  Future<NicknameStatus> checkNickname(String nick) async {
+    calls.add('check:$nick');
+    return checkResult;
+  }
+
+  @override
+  Future<NicknameStatus> saveIdentity({
+    required String nickname,
+    required Vehicle vehicle,
+    required VehicleColor color,
+  }) async {
+    calls.add('identity:$nickname:${vehicle.name}:${color.name}');
+    if (saveResult == NicknameStatus.ok) {
+      profile = profile.copyWith(
+        nickname: nickname,
+        vehicle: vehicle,
+        color: color,
+      );
+    }
+    return saveResult;
+  }
+
+  @override
+  Future<void> saveStartLevel(String cefr) async {
+    calls.add('level:$cefr');
+    profile = profile.copyWith(startLevel: cefr);
+  }
+
+  @override
+  Future<void> deleteAccount() async => calls.add('delete');
+}
+
+Future<Prefs> fakePrefs([Map<String, Object> values = const {}]) async {
+  SharedPreferences.setMockInitialValues(values);
+  return Prefs(await SharedPreferences.getInstance());
+}
+
+/// Rutas registradas por [pumpRouted]: cada push se guarda con su `extra`.
+class Navigations {
+  final pushed = <(String, Object?)>[];
+}
+
+/// Monta [home] en `/` con rutas de destino que registran la navegación.
+Future<Navigations> pumpRouted(
+  WidgetTester tester,
+  Widget home, {
+  List<Override> overrides = const [],
+  Size size = const Size(420, 900),
+}) async {
+  tester.view.physicalSize = size * tester.view.devicePixelRatio;
+  addTearDown(tester.view.resetPhysicalSize);
+  final nav = Navigations();
+  Widget sink(String path, GoRouterState s) {
+    nav.pushed.add((path, s.extra));
+    return Scaffold(body: Text('ruta $path'));
+  }
+
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => home),
+      for (final p in ['/session', '/journal', '/map', '/login'])
+        GoRoute(path: p, builder: (_, s) => sink(p, s)),
+    ],
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      retry: (_, _) => null,
+      overrides: overrides,
+      child: MaterialApp.router(routerConfig: router),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return nav;
+}

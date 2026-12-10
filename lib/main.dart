@@ -11,6 +11,7 @@ import 'package:galdi/features/auth/domain/auth_status.dart';
 import 'package:galdi/features/auth/presentation/forgot_password_screen.dart';
 import 'package:galdi/features/auth/presentation/login_screen.dart';
 import 'package:galdi/features/auth/presentation/set_password_screen.dart';
+import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -60,6 +61,7 @@ Future<void> main() async {
       login: (_) => const LoginScreen(),
       forgotPassword: (_) => const ForgotPasswordScreen(),
       setPassword: (_) => const SetPasswordScreen(),
+      map: (_) => const MapScreen(),
     ),
   );
   runApp(

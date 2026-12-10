@@ -110,3 +110,9 @@ class SupabaseProfileRepository implements ProfileRepository {
     await _db.auth.signOut();
   }
 }
+
+/// Perfil del usuario actual (se invalida al cambiar nick o vehículo).
+final FutureProvider<Profile> currentProfileProvider =
+    FutureProvider.autoDispose<Profile>(
+      (ref) => ref.watch(profileRepositoryProvider).load(),
+    );
