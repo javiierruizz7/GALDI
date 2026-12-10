@@ -68,6 +68,10 @@ sonidos silenciables) — en 3b.
 - **Mar = nivel** (A1…C1), cada uno con su paisaje: A1 tropical, A2 costa, B1 bosque, B2 nieve, C1 volcán.
 - **Archipiélago = tema** dentro de un mar (p. ej. «Comida» del mar A2).
 - **Isla = lección de ~20 palabras** del tema y nivel, de más a menos frecuente.
+- **Los mares no son del mismo tamaño** (decisión del autor): cada nivel tiene distinta cantidad de
+  palabras (A1 pocas, C1 muchas), así que unos mares tienen muchos más archipiélagos e islas que otros.
+  El tamaño sale del vocabulario: ni el nº de archipiélagos por mar ni el de islas por archipiélago es
+  fijo, un tema puede no existir en algún mar, y el último trozo de un tema puede tener menos de 20 palabras.
 - Todo abierto; el mapa marca **«tu siguiente destino»**. Desplazamiento vertical.
 - Cada isla muestra un aro de progreso, un número naranja con palabras por repasar y estrella si está
   completa. **Sus construcciones crecen con tu progreso en ella:** hoguera → cabañas → casas → edificios → ciudad.
@@ -141,6 +145,12 @@ sin bonus de objetivo diario; el logro de objetivo diario se sustituye por «pri
 - «Repasar las falladas» lanza una sesión nueva con esas tarjetas (ya cargadas en el cliente);
   sus respuestas sí se registran (es otra sesión).
 - Navegación en 3a: **Mapa · Progreso · Perfil**; 3b añade **Ranking** y **Logros**.
+- **Moverse por un mapa largo** (mares de tamaños muy distintos): al abrir, el mapa se centra en tu
+  siguiente destino; un botón de **brújula** abre la lista de mares (A1…C1, con su % y nº de islas) para
+  saltar a cualquiera, y vuelve a tu destino. Cada mar muestra en su cabecera su progreso
+  (p. ej. «Mar A2 · 140 / 900 palabras · 45 islas»). El mapa se construye por mar bajo demanda, no entero.
+- **Rango de lección:** islas de 20 palabras; si el último trozo de un tema queda con menos de 8, se
+  une a la isla anterior (islas de 8 a 27 palabras).
 - Sonidos de juego, combo y XP visibles: 3b. En 3a solo el audio de la palabra (TTS).
 
 ### Base de datos (migraciones nuevas, con pgTAP)
@@ -162,7 +172,7 @@ sin bonus de objetivo diario; el logro de objetivo diario se sustituye por «pri
 - **Lecciones (islas):** `topics.sort_order int` y `topics.icon text`; tabla `lessons(id, topic_id, target_lang, cefr, ord)`
   y `lesson_concepts(lesson_id, concept_id, ord)`, contenido de solo lectura. Las genera una función de
   mantenimiento (no ejecutable por clientes) que trocea cada tema × nivel en grupos de 20 por
-  `freq_rank` y **solo añade** islas nuevas al final para palabras que no estuvieran ya asignadas
+  `freq_rank` (con la regla de rango de lección) y **solo añade** islas nuevas al final para palabras que no estuvieran ya asignadas
   (las islas existentes no se reordenan).
 - **Fonética:** `lexemes.ipa text` nulo (lo rellenará el Plan 2); la app lo muestra si existe.
 - **Lectura del mapa:** RPC `get_map(p_source, p_target)` que devuelve por isla: mar, tema (nombre
