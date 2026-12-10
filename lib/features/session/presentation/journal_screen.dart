@@ -1,0 +1,310 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:galdi/core/theme/palette.dart';
+import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/session/data/session_repository.dart';
+import 'package:galdi/features/session/domain/session_card.dart';
+import 'package:galdi/features/session/domain/session_summary.dart';
+import 'package:go_router/go_router.dart';
+
+const _months = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
+
+String formatDuration(Duration d) {
+  final m = d.inMinutes;
+  final s = (d.inSeconds % 60).toString().padLeft(2, '0');
+  return m == 0 ? '$s s' : '$m min $s s';
+}
+
+/// Resumen al terminar: «Diario de viaje». Cierra la sesión en la BD
+/// (una sola vez) y muestra la racha ya actualizada.
+class JournalScreen extends ConsumerStatefulWidget {
+  const new({required this.done, super.key});
+
+  final FinishedSession done;
+
+  @override
+  ConsumerState<JournalScreen> createState() => _JournalScreenState();
+}
+
+class _JournalScreenState extends ConsumerState<JournalScreen> {
+  StreakInfo? _streak;
+  bool _dayAdded = false;
+  bool _saveFailed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_close());
+  }
+
+  Future<void> _close() async {
+    final maps = ref.read(mapRepositoryProvider);
+    final repo = ref.read(sessionRepositoryProvider);
+    StreakInfo? before;
+    try {
+      before = await maps.streak();
+    } on Exception {
+      before = null;
+    }
+    var saved = false;
+    for (var i = 0; i < 2 && !saved; i++) {
+      try {
+        await repo.finish(widget.done.sessionId, widget.done.summary);
+        saved = true;
+      } on Exception {
+        // Se reintenta una vez; después, aviso sin bloquear.
+      }
+    }
+    StreakInfo? after;
+    try {
+      after = await maps.streak();
+    } on Exception {
+      after = null;
+    }
+    // El mapa y la racha cambian al terminar: que se vuelvan a pedir.
+    ref
+      ..invalidate(worldMapProvider)
+      ..invalidate(streakProvider);
+    if (!mounted) return;
+    setState(() {
+      _saveFailed = !saved;
+      _streak = after;
+      _dayAdded =
+          before != null &&
+          !before.practicedToday &&
+          (after?.practicedToday ?? false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.done.summary;
+    final today = DateTime.now();
+    return Scaffold(
+      backgroundColor: Palette.ocean,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
+                decoration: BoxDecoration(
+                  color: Palette.paper,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: CustomPaint(
+                  painter: _NotebookLines(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Text(
+                        'Diario de viaje',
+                        style: TextStyle(
+                          color: Palette.oceanDark,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        '${today.day} de ${_months[today.month - 1]} '
+                        'de ${today.year}',
+                        style: const TextStyle(color: Palette.muted),
+                      ),
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final c in s.stamped)
+                            _MiniPostcard(card: c, stamped: true),
+                          for (final c in s.failedCards)
+                            _MiniPostcard(card: c, stamped: false),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      _Figure('Aciertos a la primera', s.firstTryCorrect),
+                      _Figure('Recuperadas', s.recovered),
+                      _Figure('Falladas', s.failed),
+                      _Row('Tiempo', formatDuration(s.duration)),
+                      const SizedBox(height: 14),
+                      if (_streak != null)
+                        Text(
+                          '🔥 ${_streak!.current} '
+                          '${_streak!.current == 1 ? 'día' : 'días'}',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                            color: Palette.orangeStrong,
+                          ),
+                        ),
+                      if (_dayAdded)
+                        const Text(
+                          '¡Día sumado a tu racha!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Palette.stampGreen,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      if (_saveFailed)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 8),
+                          child: Text(
+                            'No se ha podido guardar el final de la sesión',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Palette.orangeStrong),
+                          ),
+                        ),
+                      const SizedBox(height: 18),
+                      if (s.failedCards.isNotEmpty) ...[
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Palette.sun,
+                            foregroundColor: Palette.oceanDark,
+                          ),
+                          onPressed: () => context.pushReplacement(
+                            '/session',
+                            extra: RetryRequest(
+                              s.failedCards,
+                              mode: widget.done.mode,
+                            ),
+                          ),
+                          child: const Text('Repasar las falladas'),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      OutlinedButton(
+                        onPressed: () => context.go('/map'),
+                        child: const Text('Volver al mapa'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MiniPostcard extends StatelessWidget {
+  const new({required this.card, required this.stamped});
+
+  final SessionCard card;
+  final bool stamped;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 96,
+    padding: const EdgeInsets.all(8),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: const Color(0xFFE6DCC4)),
+    ),
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              card.prompt,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+            ),
+            Text(
+              card.answer,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Palette.muted, fontSize: 11),
+            ),
+          ],
+        ),
+        if (stamped)
+          Positioned(
+            right: -4,
+            top: -6,
+            child: Icon(
+              Icons.verified,
+              key: Key('stamp-${card.conceptId}'),
+              size: 20,
+              color: Palette.stampGreen,
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+class _Figure extends StatelessWidget {
+  const new(this.label, this.value);
+
+  final String label;
+  final int value;
+
+  @override
+  Widget build(BuildContext context) => _Row(label, '$value');
+}
+
+class _Row extends StatelessWidget {
+  const new(this.label, this.value);
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Expanded(child: Text(label)),
+        Text(
+          value,
+          style: const TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 16,
+            color: Palette.oceanDark,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Renglones suaves de cuaderno.
+class _NotebookLines extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = const Color(0x14000000)
+      ..strokeWidth = 1;
+    for (var y = 28.0; y < size.height; y += 28) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_NotebookLines oldDelegate) => false;
+}

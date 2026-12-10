@@ -14,6 +14,8 @@ import 'package:galdi/features/auth/presentation/set_password_screen.dart';
 import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
+import 'package:galdi/features/session/domain/session_summary.dart';
+import 'package:galdi/features/session/presentation/journal_screen.dart';
 import 'package:galdi/features/session/presentation/session_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -68,6 +70,9 @@ Future<void> main() async {
       // Sin petición (p. ej. al recargar en /session) se vuelve al mapa.
       session: (_, extra) => extra is SessionRequest
           ? SessionScreen(request: extra)
+          : const _BackToMap(),
+      journal: (_, extra) => extra is FinishedSession
+          ? JournalScreen(done: extra)
           : const _BackToMap(),
     ),
   );

@@ -192,6 +192,8 @@ class FakeSessionRepository implements SessionRepository {
   /// Nº de llamadas a `record` que fallarán antes de funcionar.
   int failRecords = 0;
   int finishFailures = 0;
+  int finishCalls = 0;
+  void Function()? onFinish;
 
   @override
   Future<List<SessionCard>> buildLesson(int lessonId) async {
@@ -225,12 +227,14 @@ class FakeSessionRepository implements SessionRepository {
 
   @override
   Future<void> finish(String sessionId, SessionSummary s) async {
+    finishCalls++;
     if (finishFailures > 0) {
       finishFailures--;
       throw Exception('sin red');
     }
     finished = s;
-    calls.add('finish');
+    calls.add('finish:$sessionId');
+    onFinish?.call();
   }
 }
 
