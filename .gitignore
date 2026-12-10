@@ -29,3 +29,6 @@ node_modules/
 
 # Bocetos del brainstorming
 .superpowers/
+
+# Configuración local (claves de Supabase)
+config/local.json
