@@ -121,6 +121,10 @@ class _State extends ConsumerState<PracticeSettingsSheet> {
                 await prefs.setLastMode(_mode);
                 if (!context.mounted) return;
                 Navigator.of(context).pop();
+                final filtered =
+                    _levels.isNotEmpty ||
+                    _topics.isNotEmpty ||
+                    _posSel.isNotEmpty;
                 widget.onStart(
                   ReviewRequest(
                     count: _count,
@@ -128,7 +132,9 @@ class _State extends ConsumerState<PracticeSettingsSheet> {
                     levels: _levels.toList(),
                     topics: _topics.toList(),
                     pos: _posSel.toList(),
-                    newLessonId: widget.map.next?.lessonId,
+                    // Con filtros, las nuevas salen de ellos (por frecuencia):
+                    // la isla sugerida puede ser de otro tema o nivel.
+                    newLessonId: filtered ? null : widget.map.next?.lessonId,
                   ),
                 );
               },

@@ -144,6 +144,9 @@ void main() {
     expect(r.mode, AnswerMode.text);
     expect(r.topics, ['food']);
     expect(r.kind, 'custom');
+    // Con filtros, las nuevas salen de los filtros, no de la isla sugerida
+    // (que puede ser de otro tema y dejaría la sesión sin palabras nuevas).
+    expect(r.newLessonId, isNull);
     expect(prefs.lastCount, 10);
     expect(prefs.lastMode, AnswerMode.text);
   });
