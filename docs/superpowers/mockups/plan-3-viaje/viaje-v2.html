@@ -1,0 +1,180 @@
+<h2>«El viaje» — segunda tanda</h2>
+<p class="subtitle">Isla grande con sus lugares, micrófono rectangular, y las pantallas nuevas: elegir @nickname y vehículo, ranking y perfil.</p>
+
+<style>
+  .ph{width:270px;height:560px;border-radius:32px;border:9px solid #0a1f33;margin:0 auto;overflow:hidden;position:relative;font-family:system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#eaf3fa;color:#0a2c4a}
+  .chip{background:rgba(255,255,255,.95);color:#0a2c4a;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+  .nav{position:absolute;bottom:0;left:0;right:0;height:48px;background:#fff;display:flex;justify-content:space-around;align-items:center;font-size:9px;font-weight:700;color:#7d93a8;z-index:3;border-top:1px solid #dde7f0}
+  .nav div{text-align:center}.nav .on{color:#0f4c81}
+  .nav i{display:block;width:16px;height:16px;border-radius:5px;background:currentColor;margin:0 auto 2px;opacity:.85}
+  .btnY{background:#ffc93c;color:#0a2c4a;border-radius:14px;padding:11px;text-align:center;font-weight:900;box-shadow:0 4px 0 #d99a12}
+  .btnB{background:#0f4c81;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:900;box-shadow:0 4px 0 #082f52;display:flex;align-items:center;justify-content:center;gap:8px}
+  .bo{border:2.5px solid #0f4c81;color:#0f4c81;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:13px;box-shadow:0 3px 0 #b9cde0}
+  .bg{border:2.5px solid #c3ced8;color:#4e6275;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:13px;box-shadow:0 3px 0 #dde4ea}
+  .pin{position:absolute;background:#fff;border-radius:999px;padding:3px 7px 3px 3px;font-size:10px;font-weight:800;display:flex;align-items:center;gap:4px;box-shadow:0 2px 0 rgba(10,44,74,.25);z-index:2}
+  .ring{width:16px;height:16px;border-radius:50%}
+  .veh{width:62px;height:62px;border-radius:16px;background:#fff;border:2.5px solid #dde7f0;display:flex;align-items:center;justify-content:center;position:relative}
+  .veh.sel{border-color:#0f4c81;box-shadow:0 3px 0 #0f4c81;background:#fff8e1}
+  .veh.lock{opacity:.45}
+  .lockb{position:absolute;right:-4px;top:-4px;background:#4e6275;color:#fff;border-radius:999px;font-size:8px;padding:2px 4px;font-weight:800}
+  .row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:7px 9px;margin:0 12px 6px;font-size:12px;font-weight:800}
+  .row .n{width:16px;color:#7d93a8;font-size:11px}
+</style>
+
+<!-- svg de vehículos -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="v-barco"><path d="M2 15h24l-4 7H6z" fill="#ff8a3d"/><path d="M13 2v12H5z" fill="#ffc93c"/><path d="M15 4v10h7z" fill="#fff" stroke="#0a2c4a" stroke-width=".8"/></g>
+    <g id="v-avion"><ellipse cx="14" cy="12" rx="12" ry="3.5" fill="#fff" stroke="#0a2c4a" stroke-width=".8"/><polygon points="11,12 17,12 13,22 9.5,22" fill="#2bb3c0"/><polygon points="11,12 17,12 13,3 9.5,3" fill="#2bb3c0"/><polygon points="2,12 3.5,6 6.5,12" fill="#ff8a3d"/><circle cx="22" cy="11.5" r="1.3" fill="#0f4c81"/></g>
+    <g id="v-globo"><circle cx="14" cy="9" r="8.5" fill="#ffc93c"/><path d="M14 .5c-4 3-4 14 0 17c4-3 4-14 0-17z" fill="#ff8a3d"/><line x1="8" y1="15" x2="11" y2="20" stroke="#0a2c4a" stroke-width=".8"/><line x1="20" y1="15" x2="17" y2="20" stroke="#0a2c4a" stroke-width=".8"/><rect x="10.5" y="20" width="7" height="4" fill="#8a5a2b"/></g>
+    <g id="v-sub"><ellipse cx="14" cy="15" rx="12" ry="6" fill="#ffc93c"/><rect x="11" y="6" width="7" height="6" rx="1.5" fill="#ffc93c"/><rect x="15" y="2" width="1.6" height="5" fill="#0a2c4a"/><circle cx="9" cy="15" r="2" fill="#2bb3c0"/><circle cx="15" cy="15" r="2" fill="#2bb3c0"/><circle cx="21" cy="15" r="2" fill="#2bb3c0"/></g>
+    <g id="v-tren"><rect x="3" y="7" width="15" height="11" rx="2" fill="#e8590c"/><rect x="18" y="11" width="7" height="7" fill="#ff8a3d"/><rect x="6" y="9" width="5" height="4" fill="#fff"/><rect x="20" y="5" width="3" height="6" fill="#0a2c4a"/><circle cx="8" cy="20" r="2.5" fill="#0a2c4a"/><circle cx="16" cy="20" r="2.5" fill="#0a2c4a"/><circle cx="22" cy="20" r="2" fill="#0a2c4a"/></g>
+  </defs>
+</svg>
+
+<div class="cards">
+
+<!-- 1 · MAPA ISLA GRANDE -->
+<div class="card" data-choice="isla" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph" style="background:#0f4c81">
+  <svg viewBox="0 0 252 542" width="252" height="542" style="position:absolute;inset:0">
+    <rect width="252" height="542" fill="#0f4c81"/>
+    <!-- B1 asomando arriba -->
+    <path d="M40 0 Q 120 70 230 0z" fill="#f6e7c1"/><path d="M60 0 Q 120 45 210 0z" fill="#dff0d0"/>
+    <polygon points="130,4 140,28 150,4" fill="#1f9486"/>
+    <g stroke="#2a6fa8" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 130q8-6 16 0t16 0"/><path d="M200 110q8-6 16 0t16 0"/><path d="M190 440q8-6 16 0t16 0"/></g>
+    <!-- isla A2 grande -->
+    <path d="M18 300 C 10 200, 90 150, 150 165 S 250 210, 240 300 S 200 420, 120 425 S 25 380, 18 300z" fill="#e0c98d"/>
+    <path d="M30 295 C 25 210, 95 168, 150 180 S 232 220, 226 295 S 190 405, 120 408 S 36 370, 30 295z" fill="#ffe9a8"/>
+    <!-- caminos -->
+    <path d="M70 360 Q 110 300 90 245 M90 245 Q 140 230 175 255 M175 255 Q 190 320 150 370" stroke="#e8cf86" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- muelle + barco -->
+    <rect x="30" y="378" width="34" height="6" fill="#8a5a2b"/>
+    <g transform="translate(10 384)"><use href="#v-barco"/></g>
+    <!-- mercado -->
+    <rect x="72" y="225" width="36" height="24" fill="#2bb3c0" stroke="#fff" stroke-width="2"/><polygon points="68,227 90,210 112,227" fill="#ffc93c"/>
+    <!-- casa familia -->
+    <rect x="165" y="240" width="28" height="22" fill="#fff"/><polygon points="161,242 179,226 197,242" fill="#ff8a3d"/><rect x="175" y="250" width="7" height="12" fill="#0f4c81"/>
+    <!-- escuela -->
+    <rect x="132" y="352" width="40" height="26" fill="#ff8a3d"/><polygon points="128,354 152,338 176,354" fill="#e8590c"/><rect x="149" y="330" width="2" height="10" fill="#0a2c4a"/><polygon points="151,330 160,333 151,336" fill="#ffc93c"/>
+    <!-- parque árboles -->
+    <circle cx="200" cy="320" r="11" fill="#2bb3a3"/><circle cx="214" cy="305" r="9" fill="#1f9486"/><circle cx="58" cy="300" r="10" fill="#2bb3a3"/>
+    <!-- ropa / tienda -->
+    <rect x="98" y="288" width="26" height="20" fill="#fff" stroke="#c9a84d" stroke-width="2"/><polygon points="96,290 111,278 126,290" fill="#0f4c81"/>
+  </svg>
+  <div style="position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;z-index:3">
+    <span class="chip"><svg width="16" height="14" viewBox="0 0 28 24"><use href="#v-barco"/></svg>@marinera</span><span style="flex:1"></span><span class="chip" style="color:#e8590c">▲ 12</span><span class="chip">Nv 7</span>
+  </div>
+  <div style="position:absolute;top:44px;left:0;right:0;text-align:center;z-index:3"><span class="chip" style="background:#ffc93c">↑ B1 · siguiente destino</span></div>
+  <div style="position:absolute;top:138px;left:0;right:0;text-align:center;z-index:2;color:#fff;font-weight:900;font-size:13px;letter-spacing:.5px">ISLA A2 · 64 %</div>
+  <div class="pin" style="left:58px;top:192px"><span class="ring" style="background:conic-gradient(#ffc93c 45%,#eadfc6 0)"></span>Mercado <b style="color:#e8590c">6</b></div>
+  <div class="pin" style="left:150px;top:206px"><span class="ring" style="background:conic-gradient(#ffc93c 80%,#eadfc6 0)"></span>Familia</div>
+  <div class="pin" style="left:84px;top:256px"><span class="ring" style="background:conic-gradient(#ffc93c 20%,#eadfc6 0)"></span>Ropa <b style="color:#e8590c">2</b></div>
+  <div class="pin" style="left:178px;top:282px"><span class="ring" style="background:conic-gradient(#1f9486 100%,#eadfc6 0)"></span>Parque ✓</div>
+  <div class="pin" style="left:118px;top:384px"><span class="ring" style="background:conic-gradient(#ffc93c 55%,#eadfc6 0)"></span>Escuela</div>
+  <div style="position:absolute;left:20px;right:20px;bottom:60px;z-index:3" class="btnY">Practicar <span style="font-weight:700;font-size:10px;opacity:.75">· repaso del día · 20 · voz</span></div>
+  <div class="nav"><div class="on"><i></i>Mapa</div><div><i></i>Ranking</div><div><i></i>Logros</div><div><i></i>Progreso</div><div><i></i>Perfil</div></div>
+</div></div>
+<div class="card-body"><h3>1 · Isla grande</h3><p>Tu isla ocupa la pantalla; cada lugar es un tema con su aro de progreso y un número naranja si tiene palabras por repasar. Deslizas hacia arriba para ir a B1, B2, C1. Tu barco en el muelle.</p></div>
+</div>
+
+<!-- 2 · POSTAL CON MIC RECTANGULAR -->
+<div class="card" data-choice="postal" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph">
+  <div style="display:flex;align-items:center;gap:8px;padding:12px 12px 4px;font-size:12px;font-weight:800">
+    <span>✕</span><div style="flex:1;height:10px;border-radius:999px;background:#cfe0ee;overflow:hidden"><div style="width:35%;height:100%;background:#0f4c81"></div></div>
+    <span style="background:#ffe8b0;color:#c25e00;border-radius:999px;padding:3px 8px">x3</span>
+  </div>
+  <div style="text-align:right;padding:0 14px;font-size:11px;color:#5c7185;font-weight:700">7 / 20 · 140 XP</div>
+  <div style="margin:12px 16px 0;background:#fffaf0;border-radius:6px;box-shadow:0 4px 14px rgba(10,44,74,.18);transform:rotate(-1.5deg);overflow:hidden;border:6px solid #fff">
+    <svg viewBox="0 0 220 80" width="100%" style="display:block"><rect width="220" height="80" fill="#2bb3c0"/><circle cx="185" cy="22" r="12" fill="#ffc93c"/><rect x="0" y="58" width="220" height="22" fill="#ffe9a8"/><rect x="30" y="34" width="40" height="26" fill="#fff"/><polygon points="26,36 50,20 74,36" fill="#ff8a3d"/><rect x="95" y="38" width="34" height="22" fill="#0f4c81"/><polygon points="91,40 112,26 133,40" fill="#ffc93c"/></svg>
+    <div style="display:flex;padding:12px 12px 14px">
+      <div style="flex:1"><div style="font-size:9px;font-weight:800;color:#c27a00;letter-spacing:.6px">A2 · EL MERCADO · SUSTANTIVO</div><div style="font-size:23px;font-weight:900;margin:6px 0 2px;white-space:nowrap">la manzana</div><div style="font-size:11px;color:#5c7185">Dilo en inglés</div></div>
+      <div style="width:32px;height:40px;flex:none;border:2px dashed #c3ced8;border-radius:4px;font-size:8px;color:#9aabba;display:flex;align-items:center;justify-content:center">sello</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:22px">
+    <div class="btnB" style="padding:18px;font-size:17px"><svg width="20" height="26" viewBox="0 0 30 40"><rect x="8" y="2" width="14" height="24" rx="7" fill="#ffc93c"/><path d="M3 18a12 12 0 0 0 24 0" stroke="#fff" stroke-width="3" fill="none"/><rect x="13.5" y="30" width="3" height="7" fill="#fff"/></svg>Pulsa y habla</div>
+    <div style="text-align:center;font-size:11px;color:#5c7185;margin:6px 0 12px">Te escucho en inglés</div>
+    <div style="display:flex;gap:10px"><div class="bo" style="flex:1">Escribir</div><div class="bg" style="flex:1">No lo sé</div></div>
+  </div>
+</div></div>
+<div class="card-body"><h3>2 · Micrófono rectangular</h3><p>El micro es ahora un botón grande rectangular redondeado (azul, con relieve) como los demás; encima de «Escribir» y «No lo sé». Al escuchar se vuelve amarillo y pone «Escuchando…».</p></div>
+</div>
+
+<!-- 3 · ELEGIR NICK Y VEHÍCULO -->
+<div class="card" data-choice="nick" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph" style="background:#fffaf0">
+  <div style="padding:18px 16px 0">
+    <div style="font-size:10px;font-weight:800;color:#c27a00;letter-spacing:.6px">ANTES DE ZARPAR · 1 DE 3</div>
+    <div style="font-size:21px;font-weight:900;margin:4px 0 14px">¿Cómo te llamarán en el viaje?</div>
+    <div style="font-size:11px;font-weight:800;margin-bottom:4px">Tu nickname</div>
+    <div style="display:flex;align-items:center;background:#fff;border:2.5px solid #1f9486;border-radius:12px;padding:10px;font-size:15px;font-weight:800"><span style="color:#7d93a8">@</span>marinera<span style="flex:1"></span><span style="color:#1f9486;font-size:12px">✓ libre</span></div>
+    <div style="font-size:10px;color:#5c7185;margin:5px 0 16px">3–20 caracteres: letras, números y _. Lo verán los demás en el ranking. Puedes cambiarlo luego.</div>
+    <div style="font-size:11px;font-weight:800;margin-bottom:8px">Tu vehículo</div>
+    <div style="display:grid;grid-template-columns:repeat(3,62px);gap:12px;justify-content:center">
+      <div class="veh sel"><svg width="40" height="34" viewBox="0 0 28 24"><use href="#v-barco"/></svg></div>
+      <div class="veh"><svg width="40" height="34" viewBox="0 0 28 24"><use href="#v-avion"/></svg></div>
+      <div class="veh"><svg width="40" height="34" viewBox="0 0 28 24"><use href="#v-globo"/></svg></div>
+      <div class="veh lock"><svg width="40" height="34" viewBox="0 0 28 24"><use href="#v-sub"/></svg><span class="lockb">logro</span></div>
+      <div class="veh lock"><svg width="40" height="34" viewBox="0 0 28 24"><use href="#v-tren"/></svg><span class="lockb">Nv 10</span></div>
+      <div class="veh" style="flex-direction:column;font-size:9px;font-weight:800;gap:3px"><div style="display:flex;gap:3px"><span class="ring" style="background:#ff8a3d;width:12px;height:12px"></span><span class="ring" style="background:#2bb3c0;width:12px;height:12px"></span></div><div style="display:flex;gap:3px"><span class="ring" style="background:#e85a8a;width:12px;height:12px"></span><span class="ring" style="background:#7d5ce8;width:12px;height:12px"></span></div>color</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:20px" class="btnY">Siguiente</div>
+</div></div>
+<div class="card-body"><h3>3 · Elegir @nick y vehículo</h3><p>Lo primero tras aceptar la invitación. Se comprueba al momento si el nick está libre. Barco, avión y globo libres; submarino y tren se ganan. Pasos 2 y 3: tu nivel de inicio y objetivo diario.</p></div>
+</div>
+
+<!-- 4 · RANKING -->
+<div class="card" data-choice="ranking" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph">
+  <div style="background:#0f4c81;color:#fff;padding:16px 14px 50px">
+    <div style="font-size:18px;font-weight:900">Ranking semanal</div>
+    <div style="font-size:11px;opacity:.8">Termina el domingo · quedan 3 días</div>
+  </div>
+  <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:-40px 12px 10px">
+    <div style="text-align:center;width:70px"><div style="background:#fff;border-radius:50%;width:40px;height:40px;margin:0 auto;display:flex;align-items:center;justify-content:center"><svg width="28" height="24" viewBox="0 0 28 24"><use href="#v-globo"/></svg></div><div style="font-size:10px;font-weight:800;margin-top:3px">@pablo_</div><div style="background:#cfe0ee;height:34px;border-radius:8px 8px 0 0;font-weight:900;padding-top:6px">2</div></div>
+    <div style="text-align:center;width:76px"><div style="background:#fff;border-radius:50%;width:48px;height:48px;margin:0 auto;display:flex;align-items:center;justify-content:center;border:3px solid #ffc93c"><svg width="32" height="28" viewBox="0 0 28 24"><use href="#v-avion"/></svg></div><div style="font-size:10px;font-weight:800;margin-top:3px">@lucia</div><div style="background:#ffc93c;height:50px;border-radius:8px 8px 0 0;font-weight:900;padding-top:8px">1</div></div>
+    <div style="text-align:center;width:70px"><div style="background:#fff;border-radius:50%;width:40px;height:40px;margin:0 auto;display:flex;align-items:center;justify-content:center"><svg width="28" height="24" viewBox="0 0 28 24"><use href="#v-barco"/></svg></div><div style="font-size:10px;font-weight:800;margin-top:3px">@marinera</div><div style="background:#ffd9b8;height:26px;border-radius:8px 8px 0 0;font-weight:900;padding-top:4px">3</div></div>
+  </div>
+  <div class="row"><span class="n">1</span><svg width="22" height="19" viewBox="0 0 28 24"><use href="#v-avion"/></svg>@lucia<span style="flex:1"></span>1.240 XP</div>
+  <div class="row"><span class="n">2</span><svg width="22" height="19" viewBox="0 0 28 24"><use href="#v-globo"/></svg>@pablo_<span style="flex:1"></span>980 XP</div>
+  <div class="row" style="background:#fff8e1;border:2px solid #ffc93c"><span class="n">3</span><svg width="22" height="19" viewBox="0 0 28 24"><use href="#v-barco"/></svg>@marinera (tú)<span style="flex:1"></span>870 XP</div>
+  <div class="row"><span class="n">4</span><svg width="22" height="19" viewBox="0 0 28 24"><use href="#v-sub"/></svg>@tito99<span style="flex:1"></span>410 XP</div>
+  <div class="row"><span class="n">5</span><svg width="22" height="19" viewBox="0 0 28 24"><use href="#v-barco"/></svg>@mama_ana<span style="flex:1"></span>120 XP</div>
+  <div class="nav"><div><i></i>Mapa</div><div class="on"><i></i>Ranking</div><div><i></i>Logros</div><div><i></i>Progreso</div><div><i></i>Perfil</div></div>
+</div></div>
+<div class="card-body"><h3>4 · Ranking</h3><p>Podio con los vehículos y los @nicks; tú resaltado en amarillo. Cuenta los XP de la semana (lunes a domingo, hora de cada uno).</p></div>
+</div>
+
+<!-- 5 · PERFIL -->
+<div class="card" data-choice="perfil" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph">
+  <div style="background:linear-gradient(#2bb3c0 0 70%,#ffe9a8 70%);height:130px;position:relative">
+    <div style="position:absolute;left:50%;top:26px;transform:translateX(-50%);background:#fff;border-radius:22px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(10,44,74,.2)"><svg width="62" height="54" viewBox="0 0 28 24"><use href="#v-barco"/></svg></div>
+  </div>
+  <div style="text-align:center;margin-top:8px"><span style="font-size:19px;font-weight:900">@marinera</span> <span style="font-size:12px;color:#0f4c81;font-weight:800">✎</span></div>
+  <div style="text-align:center;font-size:11px;color:#5c7185">Nivel 7 · navegando en A2</div>
+  <div style="margin:8px 30px 0;height:8px;border-radius:999px;background:#cfe0ee;overflow:hidden"><div style="width:60%;height:100%;background:#ffc93c"></div></div>
+  <div style="text-align:center;font-size:10px;color:#5c7185;margin-top:3px">720 / 1.200 XP al nivel 8</div>
+  <div style="display:flex;gap:8px;margin:12px 12px">
+    <div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:17px;font-weight:900;color:#e8590c">12</div><div style="font-size:9px;color:#5c7185">días de racha</div></div>
+    <div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:17px;font-weight:900;color:#0f4c81">312</div><div style="font-size:9px;color:#5c7185">palabras</div></div>
+    <div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:17px;font-weight:900;color:#1f9486">9</div><div style="font-size:9px;color:#5c7185">sellos de oro</div></div>
+  </div>
+  <div class="row">Cambiar vehículo<span style="flex:1"></span>›</div>
+  <div class="row">Objetivo diario · 20 tarjetas<span style="flex:1"></span>›</div>
+  <div class="row">Sonidos · tema · ranking<span style="flex:1"></span>›</div>
+  <div class="row" style="color:#c2410c">Cerrar sesión</div>
+  <div class="nav"><div><i></i>Mapa</div><div><i></i>Ranking</div><div><i></i>Logros</div><div><i></i>Progreso</div><div class="on"><i></i>Perfil</div></div>
+</div></div>
+<div class="card-body"><h3>5 · Perfil</h3><p>Tu vehículo grande, @nick con lápiz para cambiarlo, nivel y XP, resumen y ajustes (vehículo, objetivo, sonidos, tema, ocultarte del ranking, borrar cuenta).</p></div>
+</div>
+
+</div>

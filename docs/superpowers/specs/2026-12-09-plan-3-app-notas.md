@@ -1,3 +1,6 @@
+> **SUSTITUIDO (2026-12-10)** por `2026-12-10-plan-3-app-design.md`: el autor descartó el estilo «cebolla».
+> Solo siguen vigentes de aquí las reglas de XP, niveles, logros y resumen (con los cambios que indica el nuevo diseño).
+
 # Plan 3 (la app) — notas de diseño en curso
 
 > **Estado (2026-12-09):** brainstorming a medias. Decidido el aspecto y la experiencia principal.
