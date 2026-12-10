@@ -8,7 +8,11 @@ Diseño: `docs/superpowers/specs/2026-12-09-app-idiomas-design.md` · Planes: `d
 - Tests app: `flutter test`
 - Tests base de datos: `npx supabase test db` (requiere `npx supabase start`, con Docker)
 - Linter: `flutter analyze`
-- Build: `flutter build web`
+- Build: `flutter build web --dart-define-from-file=config/local.example.json`
+- Ejecutar en local: `npx supabase start`, copiar `config/local.example.json` a
+  `config/local.json` con la `PUBLISHABLE_KEY` de `npx supabase status` y
+  `flutter run -d chrome --dart-define-from-file=config/local.json`
+- Despliegue: `docs/despliegue.md`
 
 ## Verificación (OBLIGATORIO)
 
