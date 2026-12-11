@@ -64,6 +64,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   Future<List<SessionCard>> _cards() => switch (widget.request) {
     LessonRequest(:final island) => _repo.buildLesson(island.lessonId),
     final ReviewRequest r => _repo.buildReview(r),
+    final PracticeRequest r => _repo.buildPractice(r),
     RetryRequest(:final cards) => Future.value(cards),
   };
 

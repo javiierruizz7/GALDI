@@ -6,6 +6,7 @@ import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/data/speech_input.dart';
@@ -37,9 +38,10 @@ void main() {
     WidgetTester tester, {
     AnswerMode mode = AnswerMode.text,
     bool soundOn = true,
+    SessionRequest? request,
   }) async => await pumpRouted(
     tester,
-    SessionScreen(request: ReviewRequest(count: 20, mode: mode)),
+    SessionScreen(request: request ?? ReviewRequest(count: 20, mode: mode)),
     overrides: [
       sessionRepositoryProvider.overrideWithValue(repo),
       speechInputProvider.overrideWithValue(speech),
@@ -257,5 +259,21 @@ void main() {
       await type(tester, 'word1');
       expect(sounds.played, isEmpty);
     });
+  });
+
+  testWidgets('práctica libre: pide sus tarjetas y empieza «practice»', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      request: const PracticeRequest(
+        count: 10,
+        mode: AnswerMode.text,
+        filter: PracticeFilter(levels: {'A1'}, topics: {'home'}),
+      ),
+    );
+    expect(repo.calls.first, 'practice:10:A1:home:');
+    expect(repo.calls, contains('start:practice:null'));
+    expect(find.text('la manzana'), findsOneWidget);
   });
 }

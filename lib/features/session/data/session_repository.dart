@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/supabase_providers.dart';
 import 'package:galdi/features/flashcards/domain/card_progress.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:galdi/features/session/domain/session_summary.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -37,6 +38,7 @@ class ReviewRecord {
 
 abstract interface class SessionRepository {
   Future<List<SessionCard>> buildLesson(int lessonId);
+  Future<List<SessionCard>> buildPractice(PracticeRequest r);
   Future<List<SessionCard>> buildReview(ReviewRequest r);
   Future<Map<int, CardProgress>> loadStates(List<int> conceptIds);
   Future<void> start(String sessionId, String kind, int? lessonId);
@@ -83,6 +85,21 @@ class SupabaseSessionRepository implements SessionRepository {
         'p_topics': r.topics.isEmpty ? null : r.topics,
         'p_pos': r.pos.isEmpty ? null : r.pos,
         'p_new_lesson_id': r.newLessonId,
+      },
+    ),
+  );
+
+  @override
+  Future<List<SessionCard>> buildPractice(PracticeRequest r) async => _cards(
+    await _db.rpc<List<dynamic>>(
+      'build_practice',
+      params: {
+        'p_source': kSourceLang,
+        'p_target': kTargetLang,
+        'p_count': r.count,
+        'p_levels': PracticeFilter.param(r.filter.levels),
+        'p_topics': PracticeFilter.param(r.filter.topics),
+        'p_pos': PracticeFilter.param(r.filter.pos),
       },
     ),
   );

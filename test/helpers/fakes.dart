@@ -11,6 +11,8 @@ import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/map/domain/island.dart';
 import 'package:galdi/features/map/domain/world_map.dart';
+import 'package:galdi/features/practice/data/practice_repository.dart';
+import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
@@ -215,6 +217,16 @@ class FakeSessionRepository implements SessionRepository {
   }
 
   @override
+  Future<List<SessionCard>> buildPractice(PracticeRequest r) async {
+    final f = r.filter;
+    calls.add(
+      'practice:${r.count}:${f.levels.join(',')}:${f.topics.join(',')}:'
+      '${f.pos.join(',')}',
+    );
+    return cards;
+  }
+
+  @override
   Future<Map<int, CardProgress>> loadStates(List<int> conceptIds) async =>
       states;
 
@@ -314,4 +326,27 @@ class FakeGameRepository implements GameRepository {
   @override
   Future<void> setHidden({required bool hidden}) async =>
       hiddenCalls.add(hidden);
+}
+
+/// Práctica libre y diccionario en memoria.
+class FakePracticeRepository implements PracticeRepository {
+  List<FilterOption> options = [];
+  List<VocabEntry> words = [];
+  final searches = <String>[];
+
+  @override
+  Future<List<FilterOption>> filters() async => options;
+
+  @override
+  Future<VocabPage> search(
+    String query,
+    PracticeFilter filter, {
+    int offset = 0,
+  }) async {
+    searches.add('$query@$offset');
+    return VocabPage(
+      items: words.skip(offset).take(vocabPageSize).toList(),
+      total: words.length,
+    );
+  }
 }

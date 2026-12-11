@@ -3,6 +3,7 @@ library;
 
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/map/domain/island.dart';
+import 'package:galdi/features/practice/domain/practice_filter.dart';
 
 class SessionCard {
   const new({
@@ -42,7 +43,7 @@ class SessionCard {
   final String? exampleTarget;
   final String cefr;
 
-  /// 'due' | 'leech' | 'new'.
+  /// 'due' | 'leech' | 'new' | 'seen' (ya vista, en práctica libre).
   final String kind;
   final String? ipa;
   final int? lessonId;
@@ -93,6 +94,17 @@ class ReviewRequest extends SessionRequest {
 
   @override
   String get kind => isCustom ? 'custom' : 'review';
+}
+
+/// Práctica libre (pestaña «Practicar»): cualquier palabra del filtro.
+class PracticeRequest extends SessionRequest {
+  const new({required this.count, required super.mode, required this.filter});
+
+  final int count;
+  final PracticeFilter filter;
+
+  @override
+  String get kind => 'practice';
 }
 
 /// «Repasar las falladas» al terminar una sesión.
