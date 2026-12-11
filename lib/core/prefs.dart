@@ -20,6 +20,10 @@ class Prefs {
       _sp.getString('last_mode') == 'text' ? AnswerMode.text : AnswerMode.voice;
   Future<void> setLastMode(AnswerMode m) => _sp.setString('last_mode', m.name);
 
+  /// Sonidos de juego (activados por defecto).
+  bool get soundOn => _sp.getBool('sound_on') ?? true;
+  Future<void> setSoundOn({required bool on}) => _sp.setBool('sound_on', on);
+
   ThemeMode get themeMode => switch (_sp.getString('theme_mode')) {
     'light' => ThemeMode.light,
     'dark' => ThemeMode.dark,
