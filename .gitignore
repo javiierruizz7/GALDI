@@ -26,3 +26,9 @@ node_modules/
 
 # SO
 .DS_Store
+
+# Bocetos del brainstorming
+.superpowers/
+
+# Configuración local (claves de Supabase)
+config/local.json

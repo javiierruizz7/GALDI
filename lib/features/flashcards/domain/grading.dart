@@ -17,22 +17,20 @@ enum ReviewRating {
 
 enum AnswerMode { text, voice }
 
-/// Convierte el resultado de la corrección en nota FSRS.
+/// Convierte el resultado de la corrección del **primer intento** en nota FSRS.
 ///
-/// - Acierto al primer intento -> good; con errata o al 2º intento -> hard.
-/// - Fallo -> again.
-/// - [userOverride] ("Me ha entendido mal") cuenta como acierto.
+/// - Acierto exacto -> good; con errata -> hard; fallo o «No lo sé» -> again.
+/// - [userOverride] («Me ha entendido mal») cuenta como acierto -> good.
+///
+/// El reintento dentro de la sesión no se califica: no llega a FSRS.
 ReviewRating gradeAnswer({
   required MatchKind match,
-  required AnswerMode mode,
-  required int attempt,
   bool userOverride = false,
 }) {
-  if (attempt < 1) {
-    throw ArgumentError.value(attempt, 'attempt', 'debe ser al menos 1');
-  }
-  final correct = userOverride || match != MatchKind.none;
-  if (!correct) return ReviewRating.again;
-  if (match == MatchKind.typo || attempt > 1) return ReviewRating.hard;
-  return ReviewRating.good;
+  if (userOverride) return ReviewRating.good;
+  return switch (match) {
+    MatchKind.exact => ReviewRating.good,
+    MatchKind.typo => ReviewRating.hard,
+    MatchKind.none => ReviewRating.again,
+  };
 }

@@ -17,7 +17,7 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web
+      - run: flutter build web --dart-define-from-file=config/local.example.json
 
   db:
     runs-on: ubuntu-latest
@@ -26,4 +26,6 @@ jobs:
       # Sin version: setup-cli v3 la toma de package-lock.json
       - uses: supabase/setup-cli@v3
       - run: supabase db start
+      # Aplica migraciones y el vocabulario de muestra (supabase/seed.sql)
+      - run: supabase db reset
       - run: supabase test db
