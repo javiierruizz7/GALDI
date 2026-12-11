@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/card_progress.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/map/domain/island.dart';
@@ -288,4 +289,29 @@ class FakeSoundPlayer implements SoundPlayer {
 
   @override
   Future<void> play(String asset) async => played.add(asset);
+}
+
+/// Datos de juego en memoria.
+class FakeGameRepository implements GameRepository {
+  PlayerInfo playerInfo = const PlayerInfo(
+    xpTotal: 0,
+    xpWeek: 0,
+    achievements: {},
+  );
+  List<RankingRow> rows = [];
+  List<GoldStamp> stamps = [];
+  final hiddenCalls = <bool>[];
+
+  @override
+  Future<PlayerInfo> player() async => playerInfo;
+
+  @override
+  Future<List<RankingRow>> ranking() async => rows;
+
+  @override
+  Future<List<GoldStamp>> goldStamps() async => stamps;
+
+  @override
+  Future<void> setHidden({required bool hidden}) async =>
+      hiddenCalls.add(hidden);
 }

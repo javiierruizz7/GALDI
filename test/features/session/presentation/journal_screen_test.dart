@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
+import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
@@ -12,8 +15,12 @@ import '../../../helpers/fakes.dart';
 void main() {
   late FakeSessionRepository repo;
   late FakeMapRepository map;
+  late FakeGameRepository game;
+  late FakeSoundPlayer sounds;
 
   setUp(() {
+    game = FakeGameRepository();
+    sounds = FakeSoundPlayer();
     repo = FakeSessionRepository();
     map = FakeMapRepository()
       ..streakInfo = const StreakInfo(current: 3, practicedToday: false);
@@ -21,7 +28,12 @@ void main() {
         map.streakInfo = const StreakInfo(current: 4, practicedToday: true);
   });
 
-  FinishedSession done({int failed = 1}) => FinishedSession(
+  FinishedSession done({
+    int failed = 1,
+    int xp = 0,
+    int bestCombo = 0,
+    List<SessionCard> gold = const [],
+  }) => FinishedSession(
     sessionId: 'sesion-9',
     mode: AnswerMode.voice,
     summary: SessionSummary(
@@ -40,6 +52,9 @@ void main() {
         card(3, prompt: 'la hija'),
         card(4, prompt: 'el hijo'),
       ],
+      xp: xp,
+      bestCombo: bestCombo,
+      goldStamps: gold,
     ),
   );
 
@@ -50,6 +65,9 @@ void main() {
         overrides: [
           sessionRepositoryProvider.overrideWithValue(repo),
           mapRepositoryProvider.overrideWithValue(map),
+          gameRepositoryProvider.overrideWithValue(game),
+          soundPlayerProvider.overrideWithValue(sounds),
+          prefsProvider.overrideWithValue(await fakePrefs()),
         ],
       );
 
@@ -127,5 +145,53 @@ void main() {
     await tester.tap(find.text('Volver al mapa'));
     await tester.pumpAndSettle();
     expect(nav.pushed.single.$1, '/map');
+  });
+
+  group('capa de juego', () {
+    testWidgets('XP ganados y mejor combo', (tester) async {
+      await pump(tester, done(xp: 140, bestCombo: 7));
+      expect(find.text('XP ganados'), findsOneWidget);
+      expect(find.text('+140'), findsOneWidget);
+      expect(find.text('Mejor combo'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
+    });
+
+    testWidgets('logro nuevo → sello en el pasaporte', (tester) async {
+      repo.newAchievements = ['combo_10'];
+      await pump(tester, done());
+      expect(find.text('¡Nuevo sello en tu pasaporte!'), findsOneWidget);
+      expect(find.text('Racha de aciertos'), findsOneWidget);
+    });
+
+    testWidgets('subida de nivel: aviso y sonido', (tester) async {
+      game.playerInfo = const PlayerInfo(
+        xpTotal: 90,
+        xpWeek: 90,
+        achievements: {},
+      );
+      repo.onFinish = () => game.playerInfo = const PlayerInfo(
+        xpTotal: 140,
+        xpWeek: 140,
+        achievements: {},
+      );
+      await pump(tester, done(xp: 50));
+      expect(find.text('¡Nivel 2!'), findsOneWidget);
+      expect(sounds.played, ['sounds/level_up.wav']);
+      expect(repo.finishCalls, 1);
+    });
+
+    testWidgets('sin logros ni subida no dice nada de eso', (tester) async {
+      await pump(tester, done(xp: 20));
+      expect(find.text('¡Nuevo sello en tu pasaporte!'), findsNothing);
+      expect(find.textContaining('¡Nivel'), findsNothing);
+      expect(sounds.played, isEmpty);
+      expect(find.text('Nuevos sellos de oro'), findsNothing);
+    });
+
+    testWidgets('palabras dominadas → sellos de oro', (tester) async {
+      await pump(tester, done(gold: [card(1, prompt: 'la madre')]));
+      expect(find.text('Nuevos sellos de oro'), findsOneWidget);
+      expect(find.byKey(const Key('gold-1')), findsOneWidget);
+    });
   });
 }

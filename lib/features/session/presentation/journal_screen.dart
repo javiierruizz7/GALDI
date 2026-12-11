@@ -3,6 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/theme/palette.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
+import 'package:galdi/features/game/data/game_sounds.dart';
+import 'package:galdi/features/game/domain/achievements.dart';
+import 'package:galdi/features/game/domain/levels.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
@@ -45,6 +49,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   StreakInfo? _streak;
   bool _dayAdded = false;
   bool _saveFailed = false;
+  List<Achievement> _earned = const [];
+  int? _newLevel;
 
   @override
   void initState() {
@@ -55,6 +61,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   Future<void> _close() async {
     final maps = ref.read(mapRepositoryProvider);
     final repo = ref.read(sessionRepositoryProvider);
+    final game = ref.read(gameRepositoryProvider);
+    Future<int?> xpNow() async {
+      try {
+        return (await game.player()).xpTotal;
+      } on Exception {
+        return null;
+      }
+    }
+
+    final xpBefore = await xpNow();
     StreakInfo? before;
     try {
       before = await maps.streak();
@@ -62,9 +78,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       before = null;
     }
     var saved = false;
+    var codes = const <String>[];
     for (var i = 0; i < 2 && !saved; i++) {
       try {
-        await repo.finish(widget.done.sessionId, widget.done.summary);
+        codes = await repo.finish(widget.done.sessionId, widget.done.summary);
         saved = true;
       } on Exception {
         // Se reintenta una vez; después, aviso sin bloquear.
@@ -76,13 +93,25 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     } on Exception {
       after = null;
     }
-    // El mapa y la racha cambian al terminar: que se vuelvan a pedir.
+    final xpAfter = saved ? await xpNow() : null;
+    final levelUp =
+        xpBefore != null &&
+        xpAfter != null &&
+        levelForXp(xpAfter) > levelForXp(xpBefore);
+    // El mapa, la racha y el jugador cambian al terminar: que se vuelvan a
+    // pedir.
     ref
       ..invalidate(worldMapProvider)
-      ..invalidate(streakProvider);
+      ..invalidate(streakProvider)
+      ..invalidate(playerProvider);
     if (!mounted) return;
+    if (levelUp) {
+      unawaited(ref.read(gameSoundsProvider).play(GameSound.levelUp));
+    }
     setState(() {
       _saveFailed = !saved;
+      _earned = [for (final c in codes) ?achievementByCode(c)];
+      _newLevel = levelUp ? levelForXp(xpAfter) : null;
       _streak = after;
       _dayAdded =
           before != null &&
@@ -143,6 +172,58 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       _Figure('Recuperadas', s.recovered),
                       _Figure('Falladas', s.failed),
                       _Row('Tiempo', formatDuration(s.duration)),
+                      _Row('XP ganados', '+${s.xp}'),
+                      _Figure('Mejor combo', s.bestCombo),
+                      if (s.goldStamps.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Nuevos sellos de oro',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: Palette.oceanDark,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final c in s.goldStamps)
+                              _MiniPostcard(card: c, stamped: true, gold: true),
+                          ],
+                        ),
+                      ],
+                      if (_newLevel != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            '¡Nivel $_newLevel!',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w900,
+                              color: Palette.oceanDark,
+                            ),
+                          ),
+                        ),
+                      if (_earned.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        const Text(
+                          '¡Nuevo sello en tu pasaporte!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: Palette.stampGreen,
+                          ),
+                        ),
+                        for (final a in _earned)
+                          ListTile(
+                            dense: true,
+                            leading: Icon(a.icon, color: _gold),
+                            title: Text(a.title),
+                            subtitle: Text(a.description),
+                          ),
+                      ],
                       const SizedBox(height: 14),
                       if (_streak != null)
                         Text(
@@ -207,11 +288,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   }
 }
 
+const _gold = Color(0xFFE0B000);
+
 class _MiniPostcard extends StatelessWidget {
-  const new({required this.card, required this.stamped});
+  const new({required this.card, required this.stamped, this.gold = false});
 
   final SessionCard card;
   final bool stamped;
+
+  /// Sello de oro: la palabra pasó a dominada en esta sesión.
+  final bool gold;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -220,7 +306,7 @@ class _MiniPostcard extends StatelessWidget {
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(8),
-      border: Border.all(color: const Color(0xFFE6DCC4)),
+      border: Border.all(color: gold ? _gold : const Color(0xFFE6DCC4)),
     ),
     child: Stack(
       clipBehavior: Clip.none,
@@ -247,10 +333,10 @@ class _MiniPostcard extends StatelessWidget {
             right: -4,
             top: -6,
             child: Icon(
-              Icons.verified,
-              key: Key('stamp-${card.conceptId}'),
+              gold ? Icons.workspace_premium : Icons.verified,
+              key: Key('${gold ? 'gold' : 'stamp'}-${card.conceptId}'),
               size: 20,
-              color: Palette.stampGreen,
+              color: gold ? _gold : Palette.stampGreen,
             ),
           ),
       ],
