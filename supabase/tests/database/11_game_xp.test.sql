@@ -11,6 +11,10 @@ select has_table('public', 'user_achievements', 'existe user_achievements');
 -- 1. XP, combo y voz
 select tests.as_user('a1100000-0000-0000-0000-000000000001');
 select public.start_session('5e110000-0000-0000-0000-000000000001', 'es', 'en', 'review');
+-- Repasos guardados en la sesión (el tope de XP sale de ellos).
+select tests.as_postgres();
+select tests.log_reviews('a1100000-0000-0000-0000-000000000001', '5e110000-0000-0000-0000-000000000001', 3);
+select tests.as_user('a1100000-0000-0000-0000-000000000001');
 select results_eq(
   $$select array_agg(code order by code) from public.finish_session(
       '5e110000-0000-0000-0000-000000000001', 10, 8, 1, 1,
@@ -38,6 +42,9 @@ select results_eq(
 
 -- 2. XP acotado
 select public.start_session('5e110000-0000-0000-0000-000000000002', 'es', 'en', 'review');
+select tests.as_postgres();
+select tests.log_reviews('a1100000-0000-0000-0000-000000000001', '5e110000-0000-0000-0000-000000000002', 10);
+select tests.as_user('a1100000-0000-0000-0000-000000000001');
 select public.finish_session('5e110000-0000-0000-0000-000000000002', 10, 10, 0, 0, p_xp => 100000);
 select public.start_session('5e110000-0000-0000-0000-000000000003', 'es', 'en', 'review');
 select public.finish_session('5e110000-0000-0000-0000-000000000003', 10, 0, 0, 10, p_xp => -5);
@@ -45,7 +52,7 @@ select results_eq(
   $$select xp from public.practice_sessions
     where id in ('5e110000-0000-0000-0000-000000000002', '5e110000-0000-0000-0000-000000000003')
     order by xp$$,
-  array[0, 450], 'el XP se acota a 0 .. cards · 45'
+  array[0, 450], 'el XP se acota a 0 .. repasos guardados · 45'
 );
 select results_eq(
   $$select xp_total, xp_week, achievements from public.get_player()$$,

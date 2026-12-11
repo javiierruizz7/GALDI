@@ -44,6 +44,17 @@ begin
 end;
 $$;
 
+-- Guarda p_n repasos de la sesión p_session (para el tope de XP).
+create or replace function tests.log_reviews(p_user uuid, p_session uuid, p_n int)
+returns void
+language sql
+as $$
+  insert into public.review_logs (id, user_id, concept_id, source_lang, target_lang,
+    mode, rating, correct, session_id)
+  select gen_random_uuid(), p_user, c.id, 'es', 'en', 'text', 3, true, p_session
+  from (select distinct concept_id as id from public.lesson_concepts order by 1 limit p_n) c;
+$$;
+
 -- Solo para usuarios autenticados de prueba; nunca para anon.
 grant usage on schema tests to authenticated;
 revoke execute on all functions in schema tests from public, anon;
