@@ -13,6 +13,7 @@ import 'package:galdi/features/auth/presentation/login_screen.dart';
 import 'package:galdi/features/auth/presentation/set_password_screen.dart';
 import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/onboarding/presentation/onboarding_flow.dart';
+import 'package:galdi/features/profile/data/onboarding_check.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/presentation/profile_screen.dart';
 import 'package:galdi/features/progress/presentation/progress_screen.dart';
@@ -45,26 +46,15 @@ Future<void> main() async {
   );
   final profiles = SupabaseProfileRepository(client);
 
-  // La primera vez se comprueba en la BD; una vez completa, se recuerda
-  // hasta cerrar sesión.
-  var onboarded = false;
+  final isOnboarded = OnboardingCheck(profiles.load);
   auth.watch().listen((s) {
-    if (s != AuthStatus.signedIn) onboarded = false;
+    if (s != AuthStatus.signedIn) isOnboarded.reset();
   });
-  Future<bool> isOnboarded() async {
-    if (onboarded) return true;
-    try {
-      onboarded = (await profiles.load()).onboarded;
-    } on Exception {
-      onboarded = false;
-    }
-    return onboarded;
-  }
 
   final router = buildRouter(
     authChanges: auth.watch(),
     currentAuth: () => auth.status,
-    isOnboarded: isOnboarded,
+    isOnboarded: isOnboarded.call,
     screens: AppScreens(
       login: (_) => const LoginScreen(),
       forgotPassword: (_) => const ForgotPasswordScreen(),
