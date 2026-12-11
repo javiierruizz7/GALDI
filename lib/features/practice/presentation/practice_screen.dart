@@ -9,6 +9,7 @@ import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/practice/data/practice_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
+import 'package:galdi/features/practice/presentation/dictionary_view.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:go_router/go_router.dart';
 
@@ -43,6 +44,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   late int _count = ref.read(prefsProvider).lastCount;
   late AnswerMode _mode = ref.read(prefsProvider).lastMode;
   PracticeFilter _filter = const PracticeFilter();
+  bool _dictionary = false;
   Future<int>? _matching;
 
   void _toggle(FilterKind k, String value) {
@@ -72,8 +74,37 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   Widget build(BuildContext context) {
     final options = ref.watch(practiceFiltersProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Practicar')),
+      appBar: AppBar(
+        title: const Text('Practicar'),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(52),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(
+                  value: false,
+                  label: Text('Practicar'),
+                  icon: Icon(Icons.play_arrow),
+                ),
+                ButtonSegment(
+                  value: true,
+                  label: Text('Diccionario'),
+                  icon: Icon(Icons.menu_book),
+                ),
+              ],
+              selected: {_dictionary},
+              onSelectionChanged: (s) => setState(() => _dictionary = s.first),
+            ),
+          ),
+        ),
+      ),
       body: switch (options) {
+        AsyncData(:final value) when _dictionary => DictionaryView(
+          filter: _filter,
+          filters: _groups(value),
+        ),
         AsyncData(:final value) => _body(value),
         AsyncError() => Center(
           child: Column(
@@ -104,12 +135,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
           onStart: () => _start(const PracticeFilter()),
         ),
         const SizedBox(height: 8),
-        for (final (kind, title) in const [
-          (FilterKind.topic, 'Temas'),
-          (FilterKind.level, 'Nivel'),
-          (FilterKind.pos, 'Tipo de palabra'),
-        ])
-          _group(title, kind, options.where((o) => o.kind == kind).toList()),
+        _groups(options),
         const SizedBox(height: 16),
         const Text('Tarjetas', style: TextStyle(fontWeight: FontWeight.w800)),
         const SizedBox(height: 6),
@@ -173,6 +199,18 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       ],
     );
   }
+
+  Widget _groups(List<FilterOption> options) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (kind, title) in const [
+        (FilterKind.topic, 'Temas'),
+        (FilterKind.level, 'Nivel'),
+        (FilterKind.pos, 'Tipo de palabra'),
+      ])
+        _group(title, kind, options.where((o) => o.kind == kind).toList()),
+    ],
+  );
 
   Widget _group(String title, FilterKind kind, List<FilterOption> options) {
     if (options.isEmpty) return const SizedBox.shrink();

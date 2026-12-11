@@ -5,12 +5,14 @@ import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/practice/data/practice_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/practice/presentation/practice_screen.dart';
+import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 
 import '../../../helpers/fakes.dart';
 
 void main() {
   late FakePracticeRepository repo;
+  late FakeSpeaker speaker;
 
   VocabEntry word(int id) => VocabEntry(
     conceptId: id,
@@ -22,6 +24,7 @@ void main() {
   );
 
   setUp(() {
+    speaker = FakeSpeaker();
     repo = FakePracticeRepository()
       ..options = const [
         FilterOption(
@@ -64,6 +67,7 @@ void main() {
     size: const Size(420, 1400),
     overrides: [
       practiceRepositoryProvider.overrideWithValue(repo),
+      speakerProvider.overrideWithValue(speaker),
       prefsProvider.overrideWithValue(
         await fakePrefs({
           'flutter.last_mode': 'text',
@@ -114,5 +118,96 @@ void main() {
     await pump(tester);
     expect(find.text('Sustantivos (90)'), findsOneWidget);
     expect(find.text('Expresiones e idioms (10)'), findsOneWidget);
+  });
+
+  group('diccionario', () {
+    Future<void> open(WidgetTester tester) async {
+      await tester.tap(find.text('Diccionario'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('lista las palabras con su nivel y estado', (tester) async {
+      repo.words = [
+        const VocabEntry(
+          conceptId: 1,
+          prompt: 'la casa',
+          answer: 'house',
+          cefr: 'A1',
+          pos: 'noun',
+          status: WordStatus.mastered,
+        ),
+        word(2),
+      ];
+      await pump(tester);
+      await open(tester);
+      expect(repo.searches.last, '@0');
+      expect(find.text('la casa'), findsOneWidget);
+      expect(find.text('house'), findsOneWidget);
+      expect(find.text('Dominada'), findsOneWidget);
+      expect(find.text('Nueva'), findsOneWidget);
+      expect(find.text('2 palabras'), findsOneWidget);
+    });
+
+    testWidgets('buscar espera a que dejes de escribir', (tester) async {
+      await pump(tester);
+      await open(tester);
+      await tester.enterText(find.byKey(const Key('vocab-search')), 'casa');
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(repo.searches.last, '@0');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(repo.searches.last, 'casa@0');
+    });
+
+    testWidgets('la ficha muestra IPA y ejemplo, y pronuncia', (tester) async {
+      repo.words = [
+        const VocabEntry(
+          conceptId: 1,
+          prompt: 'la casa',
+          answer: 'house',
+          cefr: 'A1',
+          pos: 'noun',
+          status: WordStatus.isNew,
+          ipa: '/haʊs/',
+          exampleSource: 'Mi casa es azul.',
+          exampleTarget: 'My house is blue.',
+        ),
+      ];
+      await pump(tester);
+      await open(tester);
+      await tester.tap(find.text('la casa'));
+      await tester.pumpAndSettle();
+      expect(find.text('/haʊs/'), findsOneWidget);
+      expect(find.text('My house is blue.'), findsOneWidget);
+      await tester.tap(find.text('Escuchar'));
+      await tester.pumpAndSettle();
+      expect(speaker.spoken, ['house']);
+    });
+
+    testWidgets('«Cargar más» pide el siguiente bloque', (tester) async {
+      repo.words = [for (var i = 1; i <= 40; i++) word(i)];
+      await pump(tester);
+      await open(tester);
+      final list = find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.text('Cargar más'),
+        300,
+        scrollable: list,
+      );
+      await tester.tap(find.text('Cargar más'));
+      await tester.pumpAndSettle();
+      expect(repo.searches.last, '@30');
+      await tester.scrollUntilVisible(
+        find.text('palabra 40'),
+        300,
+        scrollable: list,
+      );
+      expect(find.text('Cargar más'), findsNothing);
+    });
   });
 }
