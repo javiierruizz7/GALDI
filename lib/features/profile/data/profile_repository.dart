@@ -31,6 +31,7 @@ NicknameStatus? nicknameStatusFromError(PostgrestException e) =>
     switch (e.code) {
       '23505' => NicknameStatus.taken,
       '23514' => NicknameStatus.invalid,
+      '42501' when e.message.contains('bloqueado') => NicknameStatus.locked,
       _ => null,
     };
 
@@ -45,7 +46,7 @@ class SupabaseProfileRepository implements ProfileRepository {
   Future<Profile> load() async {
     final p = await _db
         .from('profiles')
-        .select('nickname, vehicle, vehicle_color, tz')
+        .select('nickname, vehicle, vehicle_color, tz, hide_from_ranking')
         .eq('user_id', _uid)
         .single();
     final course = await _db
@@ -61,6 +62,7 @@ class SupabaseProfileRepository implements ProfileRepository {
       color: VehicleColor.fromDb(p['vehicle_color'] as String?),
       startLevel: course?['start_level'] as String?,
       tz: p['tz'] as String? ?? 'Europe/Madrid',
+      hideFromRanking: p['hide_from_ranking'] as bool? ?? false,
     );
   }
 

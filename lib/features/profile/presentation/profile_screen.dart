@@ -6,6 +6,9 @@ import 'package:galdi/core/art/vehicle_art.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/auth/data/auth_repository.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
+import 'package:galdi/features/game/domain/levels.dart';
+import 'package:galdi/features/game/domain/unlocks.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
@@ -21,6 +24,8 @@ class ProfileScreen extends ConsumerWidget {
     final map = ref.watch(worldMapProvider).value;
     final streak = ref.watch(streakProvider).value;
     final theme = ref.watch(themeModeProvider);
+    final player = ref.watch(playerProvider).value;
+    final soundOn = ref.watch(soundOnProvider);
     if (profile == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -62,6 +67,24 @@ class ProfileScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(color: Palette.muted),
           ),
+          if (player != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Nivel ${player.level} · ${player.xpTotal} XP',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(99),
+              child: LinearProgressIndicator(
+                value: _levelFraction(player.xpTotal),
+                minHeight: 8,
+                color: Palette.sun,
+                backgroundColor: Palette.sand,
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           Row(
             children: [
@@ -97,6 +120,19 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.volume_up),
+            title: const Text('Sonidos'),
+            value: soundOn,
+            onChanged: (v) => ref.read(soundOnProvider.notifier).set(on: v),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.visibility_off),
+            title: const Text('Ocultarme del ranking'),
+            subtitle: const Text('Los demás no verán tu XP semanal'),
+            value: profile.hideFromRanking,
+            onChanged: (v) => _setHidden(context, ref, hidden: v),
+          ),
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Cerrar sesión'),
@@ -123,8 +159,41 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
+  static double _levelFraction(int xp) {
+    final p = levelProgress(xp);
+    return p.needed == 0 ? 1 : p.into / p.needed;
+  }
+
+  Future<void> _setHidden(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool hidden,
+  }) async {
+    try {
+      await ref.read(gameRepositoryProvider).setHidden(hidden: hidden);
+    } on Exception {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No se ha podido guardar')),
+        );
+      }
+      return;
+    }
+    ref
+      ..invalidate(currentProfileProvider)
+      ..invalidate(rankingProvider);
+  }
+
   Future<void> _editVehicle(BuildContext context, WidgetRef ref) async {
     final profile = ref.read(currentProfileProvider).value!;
+    final player = ref.read(playerProvider).value;
+    final level = player?.level ?? 1;
+    final earned = player?.achievements ?? const <String>{};
+    bool locked(Object item) => switch (item) {
+      final Vehicle v => !isVehicleUnlocked(v, level: level, earned: earned),
+      final VehicleColor c => !isColorUnlocked(c, level: level, earned: earned),
+      _ => false,
+    };
     var vehicle = profile.vehicle;
     var color = profile.color;
     await showModalBottomSheet<void>(
@@ -141,12 +210,26 @@ class ProfileScreen extends ConsumerWidget {
                 color: color,
                 onVehicle: (v) => set(() => vehicle = v),
                 onColor: (v) => set(() => color = v),
+                isLocked: locked,
               ),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () async {
-                  await _save(ref, profile.nickname!, vehicle, color);
-                  if (c.mounted) Navigator.of(c).pop();
+                  final status = await _save(
+                    ref,
+                    profile.nickname!,
+                    vehicle,
+                    color,
+                  );
+                  if (!c.mounted) return;
+                  Navigator.of(c).pop();
+                  if (status == NicknameStatus.locked && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Aún no lo has desbloqueado'),
+                      ),
+                    );
+                  }
                 },
                 child: const Text('Guardar'),
               ),

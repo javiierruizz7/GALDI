@@ -19,6 +19,15 @@ void main() {
     );
     expect(
       nicknameStatusFromError(
+        const PostgrestException(
+          message: 'vehículo o color bloqueado',
+          code: '42501',
+        ),
+      ),
+      NicknameStatus.locked,
+    );
+    expect(
+      nicknameStatusFromError(
         const PostgrestException(message: 'x', code: '42501'),
       ),
       isNull,

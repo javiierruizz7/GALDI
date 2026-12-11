@@ -6,6 +6,8 @@ import 'package:galdi/core/art/vehicle_art.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
+import 'package:galdi/features/game/presentation/level_badge.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/map/domain/world_map.dart';
 import 'package:galdi/features/map/presentation/compass_sheet.dart';
@@ -246,6 +248,7 @@ class _TopBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(currentProfileProvider).value;
     final streak = ref.watch(streakProvider).value;
+    final player = ref.watch(playerProvider).value;
     return Container(
       color: Palette.oceanDark,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -267,6 +270,10 @@ class _TopBar extends ConsumerWidget {
             ),
           ],
           const Spacer(),
+          if (player != null) ...[
+            LevelBadge(xp: player.xpTotal),
+            const SizedBox(width: 10),
+          ],
           if (streak != null)
             _Pill(
               icon: Icons.local_fire_department,

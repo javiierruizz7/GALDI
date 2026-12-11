@@ -47,6 +47,21 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   }
 }
 
+/// Sonidos de juego activados (interruptor de Perfil).
+class SoundOnNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.read(prefsProvider).soundOn;
+
+  Future<void> set({required bool on}) async {
+    state = on;
+    await ref.read(prefsProvider).setSoundOn(on: on);
+  }
+}
+
+final soundOnProvider = NotifierProvider<SoundOnNotifier, bool>(
+  SoundOnNotifier.new,
+);
+
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
   ThemeModeNotifier.new,
 );

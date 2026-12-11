@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
@@ -38,6 +39,14 @@ void main() {
         mapRepositoryProvider.overrideWithValue(repo),
         profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
         prefsProvider.overrideWithValue(prefs),
+        gameRepositoryProvider.overrideWithValue(
+          FakeGameRepository()
+            ..playerInfo = const PlayerInfo(
+              xpTotal: 340,
+              xpWeek: 40,
+              achievements: {},
+            ),
+        ),
       ],
     );
   }
@@ -149,5 +158,10 @@ void main() {
     expect(r.newLessonId, isNull);
     expect(prefs.lastCount, 10);
     expect(prefs.lastMode, AnswerMode.text);
+  });
+
+  testWidgets('la barra superior muestra el nivel', (tester) async {
+    await pump(tester);
+    expect(find.text('Nv 3'), findsOneWidget);
   });
 }

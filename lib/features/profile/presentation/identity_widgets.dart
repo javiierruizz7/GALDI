@@ -24,6 +24,7 @@ String nicknameStatusMessage(NicknameStatus s) => switch (s) {
   NicknameStatus.ok => '✓ libre',
   NicknameStatus.taken => 'ocupado',
   NicknameStatus.invalid || NicknameStatus.reserved => 'no permitido',
+  NicknameStatus.locked => 'aún no desbloqueado',
 };
 
 /// Campo `@nick` con validación local inmediata y comprobación remota tras

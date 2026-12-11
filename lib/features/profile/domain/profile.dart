@@ -7,7 +7,10 @@ enum NicknameStatus {
   ok,
   taken,
   invalid,
-  reserved;
+  reserved,
+
+  /// Vehículo o color aún no desbloqueado (lo rechaza el servidor).
+  locked;
 
   /// Respuesta de la RPC `nickname_available`.
   static NicknameStatus fromDb(String? value) =>
@@ -22,6 +25,7 @@ class Profile {
     required this.color,
     required this.startLevel,
     this.tz = 'Europe/Madrid',
+    this.hideFromRanking = false,
   });
 
   final String? nickname;
@@ -32,6 +36,9 @@ class Profile {
   final String? startLevel;
   final String tz;
 
+  /// No aparece en el ranking de los demás.
+  final bool hideFromRanking;
+
   /// Ha terminado la primera vez (nick y nivel de inicio).
   bool get onboarded => nickname != null && startLevel != null;
 
@@ -40,11 +47,13 @@ class Profile {
     Vehicle? vehicle,
     VehicleColor? color,
     String? startLevel,
+    bool? hideFromRanking,
   }) => Profile(
     nickname: nickname ?? this.nickname,
     vehicle: vehicle ?? this.vehicle,
     color: color ?? this.color,
     startLevel: startLevel ?? this.startLevel,
     tz: tz,
+    hideFromRanking: hideFromRanking ?? this.hideFromRanking,
   );
 }
