@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/card_progress.dart';
+import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/map/domain/island.dart';
 import 'package:galdi/features/map/domain/world_map.dart';
@@ -279,4 +280,12 @@ class FakeSpeaker implements Speaker {
   @override
   Future<void> speak(String text, {String lang = 'en-US'}) async =>
       spoken.add(text);
+}
+
+/// Reproductor de sonidos que solo apunta lo que suena.
+class FakeSoundPlayer implements SoundPlayer {
+  final played = <String>[];
+
+  @override
+  Future<void> play(String asset) async => played.add(asset);
 }

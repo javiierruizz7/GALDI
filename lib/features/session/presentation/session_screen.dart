@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/map/domain/island.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
@@ -112,6 +113,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       _notice = _notice == _noVoice ? _notice : null;
     });
     unawaited(ref.read(speakerProvider).speak(f.card.answer));
+    unawaited(
+      ref
+          .read(gameSoundsProvider)
+          .play(f is Correct ? GameSound.correct : GameSound.wrong),
+    );
   }
 
   Future<void> _listen() async {
@@ -170,6 +176,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       _saving = false;
       _offline = false;
       _feedback = null;
+      _gainedTick++;
     });
     if (e.isFinished) {
       context.pushReplacement(
@@ -237,6 +244,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     );
   }
 
+  /// Cambia en cada «Siguiente» para reiniciar la animación de «+N XP».
+  int _gainedTick = 0;
+
+  static const _headerStyle = TextStyle(
+    color: Colors.white,
+    fontWeight: FontWeight.w800,
+  );
+
   Widget _buildCard(SessionEngine e) {
     final card = e.current;
     if (card == null) return const SizedBox.shrink();
@@ -265,15 +280,36 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                '${e.settled} / ${e.total}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
+              Text('${e.settled} / ${e.total}', style: _headerStyle),
+              const SizedBox(width: 4),
+              Text('· ${e.xp} XP', key: const Key('xp'), style: _headerStyle),
+              if (e.combo >= 2) ...[
+                const SizedBox(width: 8),
+                Text(
+                  '🔥 x${e.combo}',
+                  key: const Key('combo'),
+                  style: _headerStyle.copyWith(color: Palette.sun),
                 ),
-              ),
+              ],
             ],
           ),
+        ),
+        // «+N XP» que se desvanece tras confirmar cada respuesta.
+        SizedBox(
+          height: 22,
+          child: e.lastXp == null
+              ? null
+              : TweenAnimationBuilder<double>(
+                  key: ValueKey(_gainedTick),
+                  tween: Tween(begin: 1, end: 0),
+                  duration: const Duration(milliseconds: 1400),
+                  builder: (_, v, child) => Opacity(opacity: v, child: child),
+                  child: Text(
+                    '+${e.lastXp} XP',
+                    key: const Key('gained'),
+                    style: _headerStyle.copyWith(color: Palette.sun),
+                  ),
+                ),
         ),
         Expanded(
           child: SingleChildScrollView(

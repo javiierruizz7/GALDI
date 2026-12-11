@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
@@ -18,6 +19,7 @@ void main() {
   late FakeSessionRepository repo;
   late FakeSpeechInput speech;
   late FakeSpeaker speaker;
+  late FakeSoundPlayer sounds;
 
   setUp(() {
     repo = FakeSessionRepository(
@@ -28,11 +30,13 @@ void main() {
     );
     speech = FakeSpeechInput();
     speaker = FakeSpeaker();
+    sounds = FakeSoundPlayer();
   });
 
   Future<Navigations> pump(
     WidgetTester tester, {
     AnswerMode mode = AnswerMode.text,
+    bool soundOn = true,
   }) async => await pumpRouted(
     tester,
     SessionScreen(request: ReviewRequest(count: 20, mode: mode)),
@@ -41,7 +45,10 @@ void main() {
       speechInputProvider.overrideWithValue(speech),
       speakerProvider.overrideWithValue(speaker),
       mapRepositoryProvider.overrideWithValue(FakeMapRepository()),
-      prefsProvider.overrideWithValue(await fakePrefs()),
+      prefsProvider.overrideWithValue(
+        await fakePrefs({'flutter.sound_on': soundOn}),
+      ),
+      soundPlayerProvider.overrideWithValue(sounds),
     ],
   );
 
@@ -207,5 +214,48 @@ void main() {
     expect(speech.stops, 1);
     speech.gate!.complete(const SpeechSilence());
     await tester.pumpAndSettle();
+  });
+
+  group('capa de juego', () {
+    setUp(() {
+      repo.cards = [
+        for (var i = 1; i <= 6; i++) card(i, prompt: 'palabra $i', kind: 'due'),
+      ];
+    });
+
+    testWidgets('acierto: suena y suma XP al confirmar', (tester) async {
+      await pump(tester);
+      expect(find.text('· 0 XP'), findsOneWidget);
+      await type(tester, 'word1');
+      expect(sounds.played, ['sounds/correct.wav']);
+      await tester.tap(find.text('Siguiente'));
+      await tester.pump();
+      expect(find.text('+10 XP'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('· 10 XP'), findsOneWidget);
+    });
+
+    testWidgets('fallo: suena el sonido de fallo', (tester) async {
+      await pump(tester);
+      await type(tester, 'nope');
+      expect(sounds.played, ['sounds/wrong.wav']);
+    });
+
+    testWidgets('cinco aciertos seguidos → combo x5', (tester) async {
+      await pump(tester);
+      expect(find.byKey(const Key('combo')), findsNothing);
+      for (var i = 1; i <= 5; i++) {
+        await type(tester, 'word$i');
+        await next(tester);
+      }
+      expect(find.text('🔥 x5'), findsOneWidget);
+      expect(find.text('· 60 XP'), findsOneWidget);
+    });
+
+    testWidgets('con los sonidos apagados no suena nada', (tester) async {
+      await pump(tester, soundOn: false);
+      await type(tester, 'word1');
+      expect(sounds.played, isEmpty);
+    });
   });
 }
