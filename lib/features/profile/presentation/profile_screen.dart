@@ -7,6 +7,7 @@ import 'package:galdi/core/prefs.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/auth/data/auth_repository.dart';
 import 'package:galdi/features/game/data/game_repository.dart';
+import 'package:galdi/features/game/domain/achievements.dart';
 import 'package:galdi/features/game/domain/levels.dart';
 import 'package:galdi/features/game/domain/unlocks.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
@@ -94,6 +95,15 @@ class ProfileScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.badge_outlined),
+            title: const Text('Pasaporte de logros'),
+            subtitle: Text(
+              '${player?.achievements.length ?? 0} de '
+              '${achievements.length} sellos',
+            ),
+            onTap: () => context.push('/passport'),
+          ),
           ListTile(
             leading: const Icon(Icons.directions_boat),
             title: const Text('Cambiar vehículo'),

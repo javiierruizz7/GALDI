@@ -73,9 +73,9 @@ void main() {
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.destinations.map((d) => (d as NavigationDestination).label), [
       'Mapa',
+      'Practicar',
       'Progreso',
       'Ranking',
-      'Logros',
       'Perfil',
     ]);
   });

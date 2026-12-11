@@ -148,4 +148,12 @@ void main() {
       expect(game.hiddenCalls, [true]);
     });
   });
+
+  testWidgets('«Pasaporte de logros» abre el pasaporte', (tester) async {
+    final nav = await pump(tester);
+    await tester.scrollUntilVisible(find.text('Pasaporte de logros'), 200);
+    await tester.tap(find.text('Pasaporte de logros'));
+    await tester.pumpAndSettle();
+    expect(nav.pushed.single.$1, '/passport');
+  });
 }

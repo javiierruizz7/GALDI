@@ -15,6 +15,7 @@ import 'package:galdi/features/game/presentation/passport_screen.dart';
 import 'package:galdi/features/game/presentation/ranking_screen.dart';
 import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/onboarding/presentation/onboarding_flow.dart';
+import 'package:galdi/features/practice/presentation/practice_screen.dart';
 import 'package:galdi/features/profile/data/onboarding_check.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/presentation/profile_screen.dart';
@@ -64,6 +65,7 @@ Future<void> main() async {
       onboarding: (_) => const OnboardingFlow(),
       map: (_) => const MapScreen(),
       progress: (_) => const ProgressScreen(),
+      practice: (_) => const PracticeScreen(),
       ranking: (_) => const RankingScreen(),
       passport: (_) => const PassportScreen(),
       profile: (_) => const ProfileScreen(),

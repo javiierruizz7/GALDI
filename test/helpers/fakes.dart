@@ -152,7 +152,7 @@ Future<Navigations> pumpRouted(
   final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => home),
-      for (final p in ['/session', '/journal', '/map', '/login'])
+      for (final p in ['/session', '/journal', '/map', '/login', '/passport'])
         GoRoute(path: p, builder: (_, s) => sink(p, s)),
     ],
   );

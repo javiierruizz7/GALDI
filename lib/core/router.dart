@@ -43,6 +43,7 @@ class AppScreens {
     this.onboarding,
     this.map,
     this.progress,
+    this.practice,
     this.ranking,
     this.passport,
     this.profile,
@@ -56,6 +57,7 @@ class AppScreens {
   final WidgetBuilder? onboarding;
   final WidgetBuilder? map;
   final WidgetBuilder? progress;
+  final WidgetBuilder? practice;
   final WidgetBuilder? ranking;
   final WidgetBuilder? passport;
   final WidgetBuilder? profile;
@@ -101,6 +103,11 @@ GoRouter buildRouter({
         path: '/onboarding',
         builder: (c, _) => page(screens.onboarding, c, 'onboarding'),
       ),
+      // El pasaporte de logros se abre desde Perfil.
+      GoRoute(
+        path: '/passport',
+        builder: (c, _) => page(screens.passport, c, 'passport'),
+      ),
       GoRoute(
         path: '/session',
         builder: (c, s) =>
@@ -127,6 +134,14 @@ GoRouter buildRouter({
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/practice',
+                builder: (c, _) => page(screens.practice, c, 'practice'),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/progress',
                 builder: (c, _) => page(screens.progress, c, 'progress'),
               ),
@@ -137,14 +152,6 @@ GoRouter buildRouter({
               GoRoute(
                 path: '/ranking',
                 builder: (c, _) => page(screens.ranking, c, 'ranking'),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/passport',
-                builder: (c, _) => page(screens.passport, c, 'passport'),
               ),
             ],
           ),
@@ -162,8 +169,8 @@ GoRouter buildRouter({
   );
 }
 
-/// Contenedor con la barra inferior: Mapa · Progreso · Ranking · Logros ·
-/// Perfil.
+/// Contenedor con la barra inferior: Mapa · Practicar · Progreso · Ranking
+/// · Perfil.
 class HomeShell extends StatelessWidget {
   const new({required this.shell, super.key});
 
@@ -180,16 +187,16 @@ class HomeShell extends StatelessWidget {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.map_outlined), label: 'Mapa'),
           NavigationDestination(
+            icon: Icon(Icons.style_outlined),
+            label: 'Practicar',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.insights_outlined),
             label: 'Progreso',
           ),
           NavigationDestination(
             icon: Icon(Icons.emoji_events_outlined),
             label: 'Ranking',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.badge_outlined),
-            label: 'Logros',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
