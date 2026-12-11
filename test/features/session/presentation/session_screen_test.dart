@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
@@ -190,5 +192,20 @@ void main() {
     await tester.tap(find.text('Volver al mapa'));
     await tester.pumpAndSettle();
     expect(nav.pushed.single.$1, '/map');
+  });
+
+  testWidgets('salir mientras escucha apaga el micrófono', (tester) async {
+    speech.gate = Completer<SpeechResult>();
+    await pump(tester, mode: AnswerMode.voice);
+    await tester.tap(find.text('Pulsa y habla'));
+    await tester.pump();
+    expect(find.text('Escuchando…'), findsOneWidget);
+    await tester.tap(find.byTooltip('Salir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Salir'));
+    await tester.pumpAndSettle();
+    expect(speech.stops, 1);
+    speech.gate!.complete(const SpeechSilence());
+    await tester.pumpAndSettle();
   });
 }

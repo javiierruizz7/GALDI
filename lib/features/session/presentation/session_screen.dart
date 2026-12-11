@@ -50,8 +50,12 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     unawaited(_load());
   }
 
+  late final SpeechInput _speech = ref.read(speechInputProvider);
+
   @override
   void dispose() {
+    // Si se sale mientras escucha, el micrófono no debe quedarse abierto.
+    if (_listening) unawaited(_speech.stop());
     _text.dispose();
     super.dispose();
   }
@@ -81,7 +85,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       );
       var voice = r.mode == AnswerMode.voice;
       String? notice;
-      if (voice && !await ref.read(speechInputProvider).available) {
+      if (voice && !await _speech.available) {
         voice = false;
         notice = _noVoice;
       }
@@ -115,7 +119,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       _listening = true;
       _notice = null;
     });
-    final result = await ref.read(speechInputProvider).listenOnce();
+    final result = await _speech.listenOnce();
     if (!mounted) return;
     setState(() => _listening = false);
     switch (result) {

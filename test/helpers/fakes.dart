@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -245,6 +247,10 @@ class FakeSpeechInput implements SpeechInput {
   bool isAvailable;
   final List<SpeechResult> results;
   int listens = 0;
+  int stops = 0;
+
+  /// Si no es null, listenOnce espera a que se complete.
+  Completer<SpeechResult>? gate;
 
   @override
   Future<bool> get available async => isAvailable;
@@ -255,11 +261,12 @@ class FakeSpeechInput implements SpeechInput {
     Duration timeout = const Duration(seconds: 6),
   }) async {
     listens++;
+    if (gate != null) return await gate!.future;
     return results.isEmpty ? const SpeechSilence() : results.removeAt(0);
   }
 
   @override
-  Future<void> stop() async {}
+  Future<void> stop() async => stops++;
 }
 
 class FakeSpeaker implements Speaker {
