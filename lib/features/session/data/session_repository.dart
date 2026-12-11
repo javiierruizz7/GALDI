@@ -41,7 +41,9 @@ abstract interface class SessionRepository {
   Future<Map<int, CardProgress>> loadStates(List<int> conceptIds);
   Future<void> start(String sessionId, String kind, int? lessonId);
   Future<void> record(ReviewRecord r);
-  Future<void> finish(String sessionId, SessionSummary s);
+
+  /// Termina la sesión y devuelve los códigos de los logros nuevos.
+  Future<List<String>> finish(String sessionId, SessionSummary s);
 }
 
 final sessionRepositoryProvider = Provider<SessionRepository>(
@@ -151,14 +153,22 @@ class SupabaseSessionRepository implements SessionRepository {
   );
 
   @override
-  Future<void> finish(String sessionId, SessionSummary s) => _db.rpc<void>(
-    'finish_session',
-    params: {
-      'p_id': sessionId,
-      'p_cards': s.cards,
-      'p_first_try_correct': s.firstTryCorrect,
-      'p_recovered': s.recovered,
-      'p_failed': s.failed,
-    },
-  );
+  Future<List<String>> finish(String sessionId, SessionSummary s) async {
+    final rows = await _db.rpc<List<dynamic>>(
+      'finish_session',
+      params: {
+        'p_id': sessionId,
+        'p_cards': s.cards,
+        'p_first_try_correct': s.firstTryCorrect,
+        'p_recovered': s.recovered,
+        'p_failed': s.failed,
+        'p_xp': s.xp,
+        'p_best_combo': s.bestCombo,
+        'p_mode': s.mode.name,
+      },
+    );
+    return [
+      for (final r in rows) (r as Map<String, dynamic>)['code'] as String,
+    ];
+  }
 }

@@ -3,6 +3,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/features/flashcards/domain/answer_matcher.dart';
+import 'package:galdi/features/flashcards/domain/card_progress.dart';
 import 'package:galdi/features/flashcards/domain/fsrs_scheduler.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/session/domain/session_engine.dart';
@@ -198,5 +199,92 @@ void main() {
     );
     expect(e.total, 2);
     expect(e.current!.prompt, 'palabra');
+  });
+
+  group('puntuación', () {
+    SessionEngine scored(
+      List<int> ids, {
+      String kind = 'due',
+      Map<int, CardProgress> states = const {},
+      AnswerMode mode = AnswerMode.text,
+    }) => SessionEngine(
+      cards: [for (final id in ids) card(id, kind: kind)],
+      states: states,
+      repo: repo,
+      sessionId: 'sesion-1',
+      mode: mode,
+      scheduler: FsrsScheduler(enableFuzzing: false),
+      now: () => now,
+    );
+
+    test('exacto + errata + fallo y recuperada', () async {
+      final e = scored([1, 2, 3]);
+      e.submitText('word1');
+      await e.next();
+      expect(e.lastXp, 10);
+      e.submitText('wordd2');
+      await e.next();
+      expect(e.lastXp, 5);
+      e.submitText('nope');
+      await e.next();
+      expect(e.lastXp, 2);
+      expect(e.combo, 0);
+      e.submitText('word3');
+      await e.next();
+      expect(e.xp, 10 + 5 + 2 + 5);
+      expect(e.summary.xp, 22);
+      expect(e.summary.bestCombo, 2);
+    });
+
+    test('combo tras 6 aciertos y palabra nueva', () async {
+      final e = scored([1, 2, 3, 4, 5, 6], kind: 'new');
+      for (var i = 1; i <= 6; i++) {
+        e.submitText('word$i');
+        await e.next();
+      }
+      expect(e.combo, 6);
+      expect(e.summary.bestCombo, 6);
+      // 4 × (10 + 5) + 2 × (20 + 5)
+      expect(e.xp, 110);
+    });
+
+    test('«Me ha entendido mal» puntúa como acierto exacto', () async {
+      final e = scored([1], mode: AnswerMode.voice);
+      e.submitSpoken(['nope']);
+      e.overrideCorrect();
+      await e.next();
+      expect(e.xp, 10);
+      expect(e.summary.mode, AnswerMode.voice);
+    });
+
+    test('sin oír nada no puntúa; sin voz el modo es texto', () async {
+      final e = scored([1], mode: AnswerMode.voice);
+      e.submitSpoken([]);
+      expect(e.xp, 0);
+      expect(e.lastXp, isNull);
+      e.submitText('word1');
+      await e.next();
+      expect(e.summary.mode, AnswerMode.text);
+    });
+
+    test('sello de oro solo si pasa a dominada en esta sesión', () async {
+      CardProgress review(int id, double stability) => CardProgress(
+        conceptId: id,
+        due: now,
+        phase: CardPhase.review,
+        reps: 6,
+        lapses: 0,
+        stability: stability,
+        difficulty: 5,
+        lastReview: now.subtract(Duration(days: stability.round())),
+      );
+      final e = scored([1, 2], states: {1: review(1, 15), 2: review(2, 30)});
+      e.submitText('word1');
+      await e.next();
+      e.submitText('word2');
+      await e.next();
+      expect(repo.records.first.next.stability, greaterThanOrEqualTo(21));
+      expect(e.summary.goldStamps.map((c) => c.conceptId), [1]);
+    });
   });
 }

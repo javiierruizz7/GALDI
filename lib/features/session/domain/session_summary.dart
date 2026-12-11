@@ -13,6 +13,10 @@ class SessionSummary {
     required this.duration,
     required this.failedCards,
     required this.stamped,
+    this.xp = 0,
+    this.bestCombo = 0,
+    this.mode = AnswerMode.text,
+    this.goldStamps = const [],
   });
 
   final int cards;
@@ -26,6 +30,18 @@ class SessionSummary {
 
   /// Acertadas a la primera o recuperadas: llevan sello en el diario.
   final List<SessionCard> stamped;
+
+  /// XP ganados en la sesión.
+  final int xp;
+
+  /// Mayor número de aciertos seguidos.
+  final int bestCombo;
+
+  /// `voice` si alguna respuesta fue por voz.
+  final AnswerMode mode;
+
+  /// Palabras que pasaron a dominadas en esta sesión.
+  final List<SessionCard> goldStamps;
 }
 
 /// Lo que recibe el diario de viaje (`extra` de `/journal`).

@@ -197,6 +197,9 @@ class FakeSessionRepository implements SessionRepository {
   int finishCalls = 0;
   void Function()? onFinish;
 
+  /// Logros que devuelve `finish`.
+  List<String> newAchievements = [];
+
   @override
   Future<List<SessionCard>> buildLesson(int lessonId) async {
     calls.add('lesson:$lessonId');
@@ -228,7 +231,7 @@ class FakeSessionRepository implements SessionRepository {
   }
 
   @override
-  Future<void> finish(String sessionId, SessionSummary s) async {
+  Future<List<String>> finish(String sessionId, SessionSummary s) async {
     finishCalls++;
     if (finishFailures > 0) {
       finishFailures--;
@@ -237,6 +240,7 @@ class FakeSessionRepository implements SessionRepository {
     finished = s;
     calls.add('finish:$sessionId');
     onFinish?.call();
+    return newAchievements;
   }
 }
 

@@ -5,6 +5,7 @@ import 'package:galdi/features/flashcards/domain/answer_matcher.dart';
 import 'package:galdi/features/flashcards/domain/card_progress.dart';
 import 'package:galdi/features/flashcards/domain/fsrs_scheduler.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/game/domain/xp.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:galdi/features/session/domain/session_queue.dart';
@@ -84,6 +85,20 @@ class SessionEngine {
   AnswerFeedback? _feedback;
   String _answer = '';
   bool _override = false;
+
+  final _score = SessionScore();
+  int? _lastXp;
+  bool _anyVoice = false;
+  final _gold = <int>[];
+
+  /// XP de la sesión hasta ahora.
+  int get xp => _score.xp;
+
+  /// Aciertos seguidos ahora mismo.
+  int get combo => _score.combo;
+
+  /// XP de la última respuesta confirmada (null antes de la primera).
+  int? get lastXp => _lastXp;
 
   /// Una tarjeta por concepto (se queda la primera), en orden.
   static Map<int, SessionCard> _unique(List<SessionCard> cards) {
@@ -197,7 +212,20 @@ class SessionEngine {
         sessionId: sessionId,
       );
       await _save(record);
+      if (record.next.isMastered && !before.isMastered) _gold.add(c.conceptId);
     }
+    if (_answerMode == AnswerMode.voice) _anyVoice = true;
+    _lastXp = _score.add(
+      result: _override
+          ? AnswerResult.exact
+          : switch (f) {
+              Correct(match: MatchKind.exact) => AnswerResult.exact,
+              Correct() => AnswerResult.typo,
+              _ => AnswerResult.wrong,
+            },
+      attempt: attempt,
+      isNew: c.kind == 'new' && attempt == 1,
+    );
     _queue.answer(correct: correct);
     _feedback = null;
     _override = false;
@@ -237,6 +265,10 @@ class SessionEngine {
       duration: (_finishedAt ?? _now()).difference(_startedAt),
       failedCards: where((o) => o == CardOutcome.failed),
       stamped: where((o) => o != CardOutcome.failed),
+      xp: _score.xp,
+      bestCombo: _score.bestCombo,
+      mode: _anyVoice ? AnswerMode.voice : AnswerMode.text,
+      goldStamps: [for (final id in _gold) _cards[id]!],
     );
   }
 }
