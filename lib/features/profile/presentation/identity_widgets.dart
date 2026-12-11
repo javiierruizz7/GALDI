@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/art/vehicle_art.dart';
 import 'package:galdi/core/theme/palette.dart';
+import 'package:galdi/features/game/domain/unlocks.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/nickname.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
@@ -117,14 +118,15 @@ class _NicknameFieldState extends ConsumerState<NicknameField> {
   }
 }
 
-/// Elección de vehículo y color. Los bloqueados se ven en gris y no se
-/// pueden elegir (se ganan en el Plan 3b).
+/// Elección de vehículo y color. Los bloqueados se ven en gris con su pista
+/// de desbloqueo y no se pueden elegir.
 class VehiclePicker extends StatelessWidget {
   const new({
     required this.vehicle,
     required this.color,
     required this.onVehicle,
     required this.onColor,
+    this.isLocked = _lockedAtStart,
     super.key,
   });
 
@@ -133,7 +135,15 @@ class VehiclePicker extends StatelessWidget {
   final ValueChanged<Vehicle> onVehicle;
   final ValueChanged<VehicleColor> onColor;
 
-  static String _lockLabel(Vehicle v) => v == Vehicle.train ? 'Nv 10' : 'logro';
+  /// ¿Está bloqueado este vehículo o color? Por defecto, lo no libre desde
+  /// el principio (primera vez: nivel 1 y sin logros).
+  final bool Function(Object item) isLocked;
+
+  static bool _lockedAtStart(Object item) => switch (item) {
+    final Vehicle v => !v.freeAtStart,
+    final VehicleColor c => !c.freeAtStart,
+    _ => false,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -147,9 +157,9 @@ class VehiclePicker extends StatelessWidget {
             for (final v in Vehicle.values)
               GestureDetector(
                 key: Key('vehicle-${v.name}'),
-                onTap: v.freeAtStart ? () => onVehicle(v) : null,
+                onTap: isLocked(v) ? null : () => onVehicle(v),
                 child: Opacity(
-                  opacity: v.freeAtStart ? 1 : 0.4,
+                  opacity: isLocked(v) ? 0.4 : 1,
                   child: Container(
                     width: 74,
                     padding: const EdgeInsets.all(8),
@@ -165,12 +175,12 @@ class VehiclePicker extends StatelessWidget {
                       children: [
                         VehicleArt(
                           vehicle: v,
-                          color: v.freeAtStart ? color : VehicleColor.navy,
+                          color: isLocked(v) ? VehicleColor.navy : color,
                           size: 44,
                         ),
-                        if (!v.freeAtStart)
+                        if (isLocked(v))
                           Text(
-                            _lockLabel(v),
+                            unlockHint(v) ?? '',
                             style: const TextStyle(
                               fontSize: 11,
                               color: Palette.muted,
@@ -188,18 +198,31 @@ class VehiclePicker extends StatelessWidget {
           spacing: 10,
           children: [
             for (final c in VehicleColor.values)
-              GestureDetector(
-                key: Key('color-${c.name}'),
-                onTap: () => onColor(c),
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: c.color,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: c == color ? Palette.oceanDark : Colors.white,
-                      width: 3,
+              Tooltip(
+                message: isLocked(c) ? unlockDescription(c) ?? '' : '',
+                child: GestureDetector(
+                  key: Key('color-${c.name}'),
+                  onTap: isLocked(c) ? null : () => onColor(c),
+                  child: Opacity(
+                    opacity: isLocked(c) ? 0.35 : 1,
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: c.color,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: c == color ? Palette.oceanDark : Colors.white,
+                          width: 3,
+                        ),
+                      ),
+                      child: isLocked(c)
+                          ? const Icon(
+                              Icons.lock,
+                              size: 14,
+                              color: Colors.white,
+                            )
+                          : null,
                     ),
                   ),
                 ),

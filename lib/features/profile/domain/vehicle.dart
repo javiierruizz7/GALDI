@@ -27,9 +27,16 @@ enum VehicleColor {
   pink(Color(0xFFE85A8A)),
   violet(Color(0xFF7D5CE8)),
   yellow(Color(0xFFFFC93C)),
-  navy(Color(0xFF0F4C81));
+  navy(Color(0xFF0F4C81)),
 
-  new(this.color);
+  /// Especiales (se desbloquean en el Plan 3b).
+  gold(Color(0xFFE0B000), freeAtStart: false),
+  night(Color(0xFF1B1B3A), freeAtStart: false);
+
+  new(this.color, {this.freeAtStart = true});
+
+  /// Se puede elegir desde el principio.
+  final bool freeAtStart;
 
   final Color color;
 

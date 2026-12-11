@@ -142,4 +142,15 @@ void main() {
     await tapNext(tester);
     expect(find.text('Antes de zarpar · 4 de 4'), findsOneWidget);
   });
+
+  testWidgets('los colores especiales tampoco se pueden elegir', (
+    tester,
+  ) async {
+    await pump(tester);
+    await typeNick(tester, 'marinera');
+    await tester.tap(find.byKey(const Key('color-gold')));
+    await tester.pumpAndSettle();
+    await tapNext(tester);
+    expect(profiles.calls.last, 'identity:marinera:boat:orange');
+  });
 }

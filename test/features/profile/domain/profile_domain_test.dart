@@ -52,6 +52,8 @@ void main() {
         'violet',
         'yellow',
         'navy',
+        'gold',
+        'night',
       ]);
       expect(VehicleColor.fromDb('black'), VehicleColor.orange);
     });
