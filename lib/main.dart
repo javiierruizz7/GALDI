@@ -11,6 +11,8 @@ import 'package:galdi/features/auth/domain/auth_status.dart';
 import 'package:galdi/features/auth/presentation/forgot_password_screen.dart';
 import 'package:galdi/features/auth/presentation/login_screen.dart';
 import 'package:galdi/features/auth/presentation/set_password_screen.dart';
+import 'package:galdi/features/game/presentation/passport_screen.dart';
+import 'package:galdi/features/game/presentation/ranking_screen.dart';
 import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/onboarding/presentation/onboarding_flow.dart';
 import 'package:galdi/features/profile/data/onboarding_check.dart';
@@ -62,6 +64,8 @@ Future<void> main() async {
       onboarding: (_) => const OnboardingFlow(),
       map: (_) => const MapScreen(),
       progress: (_) => const ProgressScreen(),
+      ranking: (_) => const RankingScreen(),
+      passport: (_) => const PassportScreen(),
       profile: (_) => const ProfileScreen(),
       // Sin petición (p. ej. al recargar en /session) se vuelve al mapa.
       session: (_, extra) => extra is SessionRequest

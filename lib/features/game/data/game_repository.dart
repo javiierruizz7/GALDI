@@ -141,3 +141,13 @@ final FutureProvider<PlayerInfo> playerProvider =
     FutureProvider.autoDispose<PlayerInfo>(
       (ref) => ref.watch(gameRepositoryProvider).player(),
     );
+
+final FutureProvider<List<RankingRow>> rankingProvider =
+    FutureProvider.autoDispose<List<RankingRow>>(
+      (ref) => ref.watch(gameRepositoryProvider).ranking(),
+    );
+
+final FutureProvider<List<GoldStamp>> goldStampsProvider =
+    FutureProvider.autoDispose<List<GoldStamp>>(
+      (ref) => ref.watch(gameRepositoryProvider).goldStamps(),
+    );

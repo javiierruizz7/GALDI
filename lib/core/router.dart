@@ -43,6 +43,8 @@ class AppScreens {
     this.onboarding,
     this.map,
     this.progress,
+    this.ranking,
+    this.passport,
     this.profile,
     this.session,
     this.journal,
@@ -54,6 +56,8 @@ class AppScreens {
   final WidgetBuilder? onboarding;
   final WidgetBuilder? map;
   final WidgetBuilder? progress;
+  final WidgetBuilder? ranking;
+  final WidgetBuilder? passport;
   final WidgetBuilder? profile;
   final Widget Function(BuildContext, Object? extra)? session;
   final Widget Function(BuildContext, Object? extra)? journal;
@@ -131,6 +135,22 @@ GoRouter buildRouter({
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/ranking',
+                builder: (c, _) => page(screens.ranking, c, 'ranking'),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/passport',
+                builder: (c, _) => page(screens.passport, c, 'passport'),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/profile',
                 builder: (c, _) => page(screens.profile, c, 'profile'),
               ),
@@ -142,7 +162,8 @@ GoRouter buildRouter({
   );
 }
 
-/// Contenedor con la barra inferior: Mapa · Progreso · Perfil.
+/// Contenedor con la barra inferior: Mapa · Progreso · Ranking · Logros ·
+/// Perfil.
 class HomeShell extends StatelessWidget {
   const new({required this.shell, super.key});
 
@@ -161,6 +182,14 @@ class HomeShell extends StatelessWidget {
           NavigationDestination(
             icon: Icon(Icons.insights_outlined),
             label: 'Progreso',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.emoji_events_outlined),
+            label: 'Ranking',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.badge_outlined),
+            label: 'Logros',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),

@@ -67,15 +67,15 @@ void main() {
     expect(path(router), '/onboarding');
   });
 
-  testWidgets('completo: mapa con barra Mapa · Progreso · Perfil', (
-    tester,
-  ) async {
+  testWidgets('completo: mapa con barra de 5 destinos', (tester) async {
     final router = await pumpRouter(tester, AuthStatus.signedIn);
     expect(path(router), '/map');
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.destinations.map((d) => (d as NavigationDestination).label), [
       'Mapa',
       'Progreso',
+      'Ranking',
+      'Logros',
       'Perfil',
     ]);
   });
