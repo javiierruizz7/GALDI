@@ -7,6 +7,8 @@ Diseño: `docs/superpowers/specs/2026-12-09-app-idiomas-design.md` · Planes: `d
 
 - Tests app: `flutter test`
 - Tests base de datos: `npx supabase test db` (requiere `npx supabase start`, con Docker)
+- Vocabulario (`tools/content/README.md`): `python3 -m unittest discover tools/content`,
+  `python3 tools/content/build.py` (regenera el SQL) y `tools/content/check_db.sh`
 - Linter: `flutter analyze`
 - Build: `flutter build web --dart-define-from-file=config/local.example.json`
 - Ejecutar en local: `npx supabase start`, copiar `config/local.example.json` a

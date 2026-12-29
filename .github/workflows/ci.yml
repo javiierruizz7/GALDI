@@ -19,6 +19,13 @@ jobs:
       - run: flutter test
       - run: flutter build web --dart-define-from-file=config/local.example.json
 
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover tools/content
+      - run: python3 tools/content/build.py --check
+
   db:
     runs-on: ubuntu-latest
     steps:
@@ -29,3 +36,5 @@ jobs:
       # Aplica migraciones y el vocabulario de muestra (supabase/seed.sql)
       - run: supabase db reset
       - run: supabase test db
+      # El vocabulario real se carga dos veces sobre la muestra (y se deshace)
+      - run: tools/content/check_db.sh

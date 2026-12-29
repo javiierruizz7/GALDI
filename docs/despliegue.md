@@ -7,13 +7,19 @@ una sola vez; después, cada push a `main` vuelve a publicar la web.
 ## 1. Proyecto de Supabase
 
 1. Crea un proyecto en <https://supabase.com/dashboard> (región de la UE).
-2. Enlázalo y sube el esquema y el vocabulario de muestra:
+2. Enlázalo, sube el esquema y carga el vocabulario:
 
    ```bash
    npx supabase login
    npx supabase link --project-ref <ref-del-proyecto>
-   npx supabase db push --include-seed
+   npx supabase db push
+   npx supabase db query --remote -f supabase/content/en_es.sql
    ```
+
+   No uses `--include-seed`: `supabase/seed.sql` es solo una muestra para
+   desarrollo y tests. La última orden se puede repetir siempre que cambie el
+   vocabulario: corrige y añade palabras sin borrar ninguna ni tocar el
+   progreso de nadie.
 
 3. En **Authentication → Sign In / Providers**: desactiva *Allow new users to
    sign up* (solo se entra por invitación) y deja activo *Email*.
