@@ -41,7 +41,7 @@ void main() {
     expect(NicknameStatus.fromDb('raro'), NicknameStatus.invalid);
   });
 
-  test('perfil completo = nick y nivel de inicio', () {
+  test('perfil completo = tiene nick', () {
     const base = Profile(
       nickname: null,
       vehicle: Vehicle.boat,
@@ -49,7 +49,7 @@ void main() {
       startLevel: null,
     );
     expect(base.onboarded, isFalse);
-    expect(base.copyWith(nickname: 'marinera').onboarded, isFalse);
+    expect(base.copyWith(nickname: 'marinera').onboarded, isTrue);
     expect(
       base.copyWith(nickname: 'marinera', startLevel: 'A2').onboarded,
       isTrue,

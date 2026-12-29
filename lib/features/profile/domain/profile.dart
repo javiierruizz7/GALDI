@@ -32,15 +32,16 @@ class Profile {
   final Vehicle vehicle;
   final VehicleColor color;
 
-  /// Nivel de inicio del curso es→en (null si aún no lo ha elegido).
+  /// Último nivel elegido en «Tarjetas»: de él salen las palabras nuevas del
+  /// repaso del día (null si aún no ha elegido ninguno: desde A1).
   final String? startLevel;
   final String tz;
 
   /// No aparece en el ranking de los demás.
   final bool hideFromRanking;
 
-  /// Ha terminado la primera vez (nick y nivel de inicio).
-  bool get onboarded => nickname != null && startLevel != null;
+  /// Ha terminado la primera vez: ya tiene nick.
+  bool get onboarded => nickname != null;
 
   Profile copyWith({
     String? nickname,

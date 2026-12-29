@@ -15,6 +15,7 @@ import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/practice/domain/pos_labels.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/practice/presentation/session_options.dart';
+import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:galdi/features/progress/domain/section_progress.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
@@ -35,7 +36,26 @@ class _SectionsViewState extends ConsumerState<SectionsView> {
   /// usuario.
   ({String? level})? _picked;
 
-  void _review() {
+  /// Guardado del último nivel elegido (el repaso del día lo usa).
+  Future<void>? _saving;
+
+  void _pick(String? level) {
+    setState(() => _picked = (level: level));
+    if (level != null) _saving = _saveLevel(level);
+  }
+
+  Future<void> _saveLevel(String level) async {
+    try {
+      await ref.read(profileRepositoryProvider).saveStartLevel(level);
+      if (mounted) ref.invalidate(currentProfileProvider);
+    } on Exception {
+      // Sin red: el nivel sigue elegido en pantalla, solo no se recuerda.
+    }
+  }
+
+  Future<void> _review() async {
+    await _saving;
+    if (!mounted) return;
     final prefs = ref.read(prefsProvider);
     unawaited(
       context.push(
@@ -89,23 +109,31 @@ class _SectionsViewState extends ConsumerState<SectionsView> {
     final level = picked == null
         ? (levels.contains(current) ? current : levels.last)
         : picked.level;
+    final types = sections.of(FilterKind.pos, level);
+    bool isConjunction(SectionProgress s) => s.value == 'conjunction';
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        _ReviewCard(due: sections.due, onStart: _review),
+        _ReviewCard(due: sections.due, newFrom: current, onStart: _review),
         const SizedBox(height: 16),
         LevelPicker(
           selected: level,
           levels: levels,
           withAll: true,
-          onSelect: (l) => setState(() => _picked = (level: l)),
+          onSelect: _pick,
         ),
-        for (final (kind, title) in const [
-          (FilterKind.topic, 'Por tema'),
-          (FilterKind.pos, 'Por tipo de palabra'),
+        for (final (title, rows) in [
+          ('Conjunciones', [...types.where(isConjunction)]),
+          (
+            level == null ? 'Temas' : 'Temas de $level',
+            sections.of(FilterKind.topic, level),
+          ),
+          (
+            'Otros tipos de palabra',
+            [...types.where((s) => !isConjunction(s))],
+          ),
         ])
-          if (sections.of(kind, level) case final rows
-              when rows.isNotEmpty) ...[
+          if (rows.isNotEmpty) ...[
             Padding(
               padding: const EdgeInsets.only(top: 18, bottom: 6),
               child: Text(
@@ -125,9 +153,12 @@ class _SectionsViewState extends ConsumerState<SectionsView> {
 }
 
 class _ReviewCard extends StatelessWidget {
-  const new({required this.due, required this.onStart});
+  const new({required this.due, required this.newFrom, required this.onStart});
 
   final int due;
+
+  /// Nivel del que salen las palabras nuevas.
+  final String newFrom;
   final VoidCallback onStart;
 
   @override
@@ -150,10 +181,14 @@ class _ReviewCard extends StatelessWidget {
                   ),
                 ),
                 Text(switch (due) {
-                  0 => 'Nada pendiente: toca aprender palabras nuevas',
+                  0 => 'Nada pendiente',
                   1 => '1 palabra por repasar',
                   _ => '$due palabras por repasar',
                 }, style: const TextStyle(color: Colors.white70)),
+                Text(
+                  'Palabras nuevas desde $newFrom',
+                  style: const TextStyle(color: Colors.white70),
+                ),
               ],
             ),
           ),

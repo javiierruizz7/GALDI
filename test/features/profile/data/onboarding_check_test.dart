@@ -11,19 +11,22 @@ Profile profile({String? nick, String? level}) => Profile(
 );
 
 void main() {
-  test('sin nick o sin nivel → no; completo → sí y se recuerda', () async {
-    var loads = 0;
-    var next = profile(nick: 'a_b');
-    final check = OnboardingCheck(() async {
-      loads++;
-      return next;
-    });
-    expect(await check(), isFalse);
-    next = profile(nick: 'a_b', level: 'A1');
-    expect(await check(), isTrue);
-    expect(await check(), isTrue);
-    expect(loads, 2, reason: 'una vez completo no se vuelve a pedir');
-  });
+  test(
+    'sin nick → no; con nick → sí, aunque no haya nivel y se recuerda',
+    () async {
+      var loads = 0;
+      var next = profile();
+      final check = OnboardingCheck(() async {
+        loads++;
+        return next;
+      });
+      expect(await check(), isFalse);
+      next = profile(nick: 'a_b');
+      expect(await check(), isTrue);
+      expect(await check(), isTrue);
+      expect(loads, 2, reason: 'una vez completo no se vuelve a pedir');
+    },
+  );
 
   test('si falla la red no manda a la primera vez ni lo recuerda', () async {
     var fail = true;

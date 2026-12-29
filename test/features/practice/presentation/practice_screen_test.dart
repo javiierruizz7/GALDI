@@ -18,6 +18,7 @@ void main() {
   late FakePracticeRepository repo;
   late FakeSpeaker speaker;
   late FakeProgressRepository progress;
+  late FakeProfileRepository profiles;
 
   VocabEntry word(int id) => VocabEntry(
     conceptId: id,
@@ -30,10 +31,12 @@ void main() {
 
   setUp(() {
     speaker = FakeSpeaker();
+    profiles = FakeProfileRepository();
     progress = FakeProgressRepository([
       level('A1', seen: 20, learned: 9, due: 4),
       section('food', label: 'Comida', seen: 12, learned: 8, due: 4),
       section('noun', kind: FilterKind.pos, total: 15),
+      section('conjunction', kind: FilterKind.pos, total: 6),
       level('A2', total: 30, due: 2),
       section('home', cefr: 'A2', label: 'Casa', total: 10),
       section('food', cefr: 'A2', label: 'Comida', total: 7, learned: 1),
@@ -82,7 +85,7 @@ void main() {
       overrides: [
         practiceRepositoryProvider.overrideWithValue(repo),
         progressRepositoryProvider.overrideWithValue(progress),
-        profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
+        profileRepositoryProvider.overrideWithValue(profiles),
         gameRepositoryProvider.overrideWithValue(
           FakeGameRepository()
             ..playerInfo = const PlayerInfo(
@@ -164,6 +167,42 @@ void main() {
       await tester.pumpAndSettle();
       final r = nav.pushed.single.$2! as PracticeRequest;
       expect(r.filter, const PracticeFilter(levels: {'A1'}, pos: {'noun'}));
+    });
+
+    testWidgets('las conjunciones van aparte, antes que los temas', (
+      tester,
+    ) async {
+      final nav = await pump(tester);
+      await tester.tap(find.byKey(const Key('level-A1')));
+      await tester.pumpAndSettle();
+      double y(Finder f) => tester.getTopLeft(f).dy;
+      final conjunctions = find.byKey(const Key('section-conjunction'));
+      expect(conjunctions, findsOneWidget);
+      expect(y(conjunctions), lessThan(y(find.text('Temas de A1'))));
+      expect(
+        y(find.text('Temas de A1')),
+        lessThan(y(find.text('Otros tipos de palabra'))),
+      );
+      await tester.tap(conjunctions);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Practicar'));
+      await tester.pumpAndSettle();
+      final r = nav.pushed.single.$2! as PracticeRequest;
+      expect(
+        r.filter,
+        const PracticeFilter(levels: {'A1'}, pos: {'conjunction'}),
+      );
+    });
+
+    testWidgets('recuerda el nivel elegido, pero no «Todos»', (tester) async {
+      await pump(tester);
+      expect(find.text('Palabras nuevas desde A2'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('level-all')));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, isEmpty);
+      await tester.tap(find.byKey(const Key('level-A2')));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, ['level:A2']);
     });
 
     testWidgets('repaso del día con lo pendiente', (tester) async {

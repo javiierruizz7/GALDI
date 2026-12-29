@@ -4,7 +4,7 @@ import 'package:galdi/core/theme/palette.dart';
 const micUnavailableText =
     'Tu navegador no permite usar el micrófono: responderás escribiendo.';
 
-/// Paso 3: para qué sirve el micrófono y una prueba «Di hello».
+/// Paso 2: para qué sirve el micrófono y una prueba «Di hello».
 class MicStep extends StatelessWidget {
   const new({
     required this.available,

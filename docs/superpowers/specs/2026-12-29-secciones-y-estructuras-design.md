@@ -5,10 +5,11 @@ informativa que explique estructuras, con ejemplos y dividida por nivel. Sustitu
 
 ## Tarjetas (portada, `/practice`)
 
-- **Secciones:** «Repaso del día» y, para cada nivel (o «Todos»), una sección por tema y otra por tipo de palabra, con
-  su progreso y lo pendiente. Se abre en el nivel del usuario: el primero, desde el de partida, con palabras sin ver.
+- **Secciones:** «Repaso del día» y, para cada nivel (o «Todos»), conjunciones, temas y otros tipos de palabra, con su
+  progreso y lo pendiente. No se pregunta el nivel al crear la cuenta: todo está disponible y se recuerda el último
+  nivel elegido (`user_courses.start_level`; A1 si aún no hay).
 - **A medida** (filtros combinados y «General») y **Diccionario** siguen como estaban.
-- Repaso del día: primero lo vencido, luego lo fallado y después palabras nuevas desde el nivel de partida.
+- Repaso del día: primero lo vencido, luego lo fallado y después palabras nuevas desde el último nivel elegido.
 
 ## Estructuras (`/structures`)
 

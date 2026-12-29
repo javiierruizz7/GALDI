@@ -56,7 +56,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    expect(find.text('Antes de zarpar · 1 de 4'), findsOneWidget);
+    expect(find.text('Antes de zarpar · 1 de 3'), findsOneWidget);
     await typeNick(tester, 'ab');
     expect(find.text('Mínimo 3 caracteres'), findsOneWidget);
     expect(tester.widget<FilledButton>(nextButton()).onPressed, isNull);
@@ -83,7 +83,7 @@ void main() {
     await typeNick(tester, 'marinera');
     await tapNext(tester);
     expect(find.text('ocupado'), findsOneWidget);
-    expect(find.text('Antes de zarpar · 1 de 4'), findsOneWidget);
+    expect(find.text('Antes de zarpar · 1 de 3'), findsOneWidget);
   });
 
   testWidgets('los vehículos bloqueados no se pueden elegir', (tester) async {
@@ -98,32 +98,30 @@ void main() {
     expect(profiles.calls.last, 'identity:marinera:plane:pink');
   });
 
-  testWidgets('recorrido: nivel, micro no disponible → texto, tutorial', (
-    tester,
-  ) async {
-    speech.isAvailable = false;
-    final nav = await pump(tester);
-    await typeNick(tester, 'marinera');
-    await tapNext(tester);
-    expect(find.text('Antes de zarpar · 2 de 4'), findsOneWidget);
-    await tester.tap(find.text('A2'));
-    await tester.pumpAndSettle();
-    await tapNext(tester);
-    expect(profiles.calls.last, 'level:A2');
-    expect(find.text('Antes de zarpar · 3 de 4'), findsOneWidget);
-    expect(
-      find.text(
-        'Tu navegador no permite usar el micrófono: responderás escribiendo.',
-      ),
-      findsOneWidget,
-    );
-    expect(prefs.lastMode, AnswerMode.text);
-    await tapNext(tester);
-    expect(find.text('Antes de zarpar · 4 de 4'), findsOneWidget);
-    await tester.tap(find.text('Saltar'));
-    await tester.pumpAndSettle();
-    expect(nav.pushed.single.$1, '/practice');
-  });
+  testWidgets(
+    'recorrido sin preguntar nivel: micro no disponible → texto, tutorial',
+    (tester) async {
+      speech.isAvailable = false;
+      final nav = await pump(tester);
+      await typeNick(tester, 'marinera');
+      await tapNext(tester);
+      expect(find.text('Antes de zarpar · 2 de 3'), findsOneWidget);
+      expect(find.textContaining('nivel'), findsNothing);
+      expect(profiles.calls.where((c) => c.startsWith('level')), isEmpty);
+      expect(
+        find.text(
+          'Tu navegador no permite usar el micrófono: responderás escribiendo.',
+        ),
+        findsOneWidget,
+      );
+      expect(prefs.lastMode, AnswerMode.text);
+      await tapNext(tester);
+      expect(find.text('Antes de zarpar · 3 de 3'), findsOneWidget);
+      await tester.tap(find.text('Saltar'));
+      await tester.pumpAndSettle();
+      expect(nav.pushed.single.$1, '/practice');
+    },
+  );
 
   testWidgets('micro: prueba «hello» y se puede seguir aunque falle', (
     tester,
@@ -132,15 +130,12 @@ void main() {
     await pump(tester);
     await typeNick(tester, 'marinera');
     await tapNext(tester);
-    await tester.tap(find.text('A1'));
-    await tester.pumpAndSettle();
-    await tapNext(tester);
     await tester.tap(find.text('Probar: di «hello»'));
     await tester.pumpAndSettle();
     expect(find.text('He oído «yellow»'), findsOneWidget);
     expect(prefs.lastMode, AnswerMode.voice);
     await tapNext(tester);
-    expect(find.text('Antes de zarpar · 4 de 4'), findsOneWidget);
+    expect(find.text('Antes de zarpar · 3 de 3'), findsOneWidget);
   });
 
   testWidgets('los colores especiales tampoco se pueden elegir', (

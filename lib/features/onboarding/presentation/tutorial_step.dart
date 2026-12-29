@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/session/presentation/postcard.dart';
 
-/// Paso 4: tres páginas (tarjetas, postal, sellos) con «Saltar».
+/// Paso 3: tres páginas (tarjetas, postal, sellos) con «Saltar».
 class TutorialStep extends StatefulWidget {
   const new({required this.onDone, super.key});
 

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
-import 'package:galdi/features/onboarding/presentation/level_step.dart';
 import 'package:galdi/features/onboarding/presentation/mic_step.dart';
 import 'package:galdi/features/onboarding/presentation/nickname_step.dart';
 import 'package:galdi/features/onboarding/presentation/tutorial_step.dart';
@@ -14,7 +13,7 @@ import 'package:galdi/features/profile/domain/vehicle.dart';
 import 'package:galdi/features/session/data/speech_input.dart';
 import 'package:go_router/go_router.dart';
 
-/// Primera vez: «Antes de zarpar», 4 pasos.
+/// Primera vez: «Antes de zarpar», 3 pasos.
 class OnboardingFlow extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -34,9 +33,6 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   VehicleColor _color = VehicleColor.orange;
 
   // Paso 2
-  String? _level;
-
-  // Paso 3
   bool? _micAvailable;
   bool _listening = false;
   String? _micResult;
@@ -55,7 +51,6 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
       setState(() {
         _vehicle = p.vehicle;
         _color = p.color;
-        _level = p.startLevel;
         if (p.nickname != null && _nick.text.isEmpty) {
           // Ya guardado: es suyo y válido.
           _nick.text = p.nickname!;
@@ -75,29 +70,25 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
 
   bool get _canNext => switch (_step) {
     0 => _nickValid && _serverStatus == null,
-    1 => _level != null,
     _ => true,
   };
 
   Future<void> _next() async {
     setState(() => _busy = true);
     try {
-      switch (_step) {
-        case 0:
-          final status = await ref
-              .read(profileRepositoryProvider)
-              .saveIdentity(
-                nickname: _nick.text.trim(),
-                vehicle: _vehicle,
-                color: _color,
-              );
-          if (status != NicknameStatus.ok) {
-            setState(() => _serverStatus = status);
-            return;
-          }
-        case 1:
-          await ref.read(profileRepositoryProvider).saveStartLevel(_level!);
-          unawaited(_checkMic());
+      if (_step == 0) {
+        final status = await ref
+            .read(profileRepositoryProvider)
+            .saveIdentity(
+              nickname: _nick.text.trim(),
+              vehicle: _vehicle,
+              color: _color,
+            );
+        if (status != NicknameStatus.ok) {
+          setState(() => _serverStatus = status);
+          return;
+        }
+        unawaited(_checkMic());
       }
       setState(() => _step++);
     } on Exception {
@@ -163,11 +154,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
         onVehicle: (v) => setState(() => _vehicle = v),
         onColor: (c) => setState(() => _color = c),
       ),
-      1 => LevelStep(
-        selected: _level,
-        onSelect: (l) => setState(() => _level = l),
-      ),
-      2 => MicStep(
+      1 => MicStep(
         available: _micAvailable,
         listening: _listening,
         result: _micResult,
@@ -184,7 +171,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
               padding: const EdgeInsets.all(20),
               children: [
                 Text(
-                  'Antes de zarpar · ${_step + 1} de 4',
+                  'Antes de zarpar · ${_step + 1} de 3',
                   style: const TextStyle(
                     color: Palette.teal,
                     fontWeight: FontWeight.w800,
@@ -194,7 +181,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(99),
                   child: LinearProgressIndicator(
-                    value: (_step + 1) / 4,
+                    value: (_step + 1) / 3,
                     minHeight: 8,
                     color: Palette.sun,
                     backgroundColor: const Color(0x22000000),
@@ -202,7 +189,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                 ),
                 const SizedBox(height: 20),
                 step,
-                if (_step < 3) ...[
+                if (_step < 2) ...[
                   const SizedBox(height: 24),
                   FilledButton(
                     onPressed: _canNext && !_busy ? _next : null,
