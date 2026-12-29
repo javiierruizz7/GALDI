@@ -6,7 +6,8 @@ Diseño: `docs/superpowers/specs/2026-12-09-app-idiomas-design.md` · Planes: `d
 ## Comandos
 
 - Tests app: `flutter test`
-- Tests base de datos: `npx supabase test db` (requiere `npx supabase start`, con Docker)
+- Tests base de datos: `npx supabase test db` (requiere `npx supabase start`, con Docker). Cuentan con las 132
+  palabras de muestra: si la base local tiene el vocabulario completo, usa `tools/test_db.sh` (base temporal aparte)
 - Vocabulario (`tools/content/README.md`): `python3 -m unittest discover tools/content`,
   `python3 tools/content/build.py` (regenera el SQL) y `tools/content/check_db.sh`
 - Linter: `flutter analyze`
