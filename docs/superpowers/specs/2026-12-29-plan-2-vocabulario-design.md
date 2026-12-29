@@ -39,3 +39,6 @@ Desarrolla el apartado «Contenido» de `2026-12-09-app-idiomas-design.md`. El a
 2. **B1** (2026-12-29), con el mismo formato.
 3. **B2 y C1** (2026-12-29), más idioms en A2–C1 y conjunciones en los cinco niveles. C1 es selección propia:
    la CEFR-J no llega a C1.
+4. **Ejemplos y registro** (2026-12-29): frase de ejemplo en todos los verbos, adjetivos, adverbios, preposiciones y
+   conjunciones de B2 y C1, y en sus idioms salvo los refranes, que ya son frases. Los sustantivos quedan en su mayoría
+   sin ejemplo. Las conjunciones indican su registro: formal, informal o indiferente (`lexemes.register`).
