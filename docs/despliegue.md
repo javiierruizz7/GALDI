@@ -12,9 +12,11 @@ una sola vez; después, cada push a `main` vuelve a publicar la web.
    ```bash
    npx supabase login
    npx supabase link --project-ref <ref-del-proyecto>
-   npx supabase db push
+   npx supabase db push --remote
    npx supabase db query --remote -f supabase/content/en_es.sql
    ```
+
+   Sin `--remote`, la CLI trabaja sobre la base local.
 
    No uses `--include-seed`: `supabase/seed.sql` es solo una muestra para
    desarrollo y tests. La última orden se puede repetir siempre que cambie el
@@ -57,15 +59,14 @@ los secretos están bien.
 
 En Supabase → **Authentication → Users → Invite user**, escribe su correo.
 Le llegará un enlace; al abrirlo, la app le pide crear la contraseña y
-después hace la primera vez (nick, vehículo, mar de salida, micrófono y
-tutorial).
+después hace la primera vez (nick, vehículo, micrófono y tutorial).
 
 ## 5. Cambios en la base de datos
 
 Las migraciones nuevas de `supabase/migrations/` se aplican con:
 
 ```bash
-npx supabase db push
+npx supabase db push --remote
 ```
 
 Nunca edites una migración ya aplicada: crea una nueva.
