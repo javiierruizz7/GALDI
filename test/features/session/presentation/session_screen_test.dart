@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
@@ -65,6 +66,25 @@ void main() {
     await tester.tap(find.text('Siguiente'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('al salir a medias se vuelve a pedir el progreso', (
+    tester,
+  ) async {
+    final nav = await pump(tester);
+    final scope = ProviderScope.containerOf(
+      tester.element(find.byType(SessionScreen)),
+    )..listen(sectionsProvider, (_, _) {});
+    final progress =
+        scope.read(progressRepositoryProvider) as FakeProgressRepository;
+    await tester.pumpAndSettle();
+    expect(progress.loads, 1);
+    await tester.tap(find.byTooltip('Salir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Salir'));
+    await tester.pumpAndSettle();
+    expect(nav.pushed.single.$1, '/practice');
+    expect(progress.loads, 2);
+  });
 
   testWidgets('empieza la sesión y muestra la postal con el contador', (
     tester,

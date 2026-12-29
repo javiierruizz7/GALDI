@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/data/speech_input.dart';
@@ -201,7 +202,9 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         ],
       ),
     );
-    if ((leave ?? false) && mounted) context.go('/practice');
+    if (!(leave ?? false) || !mounted) return;
+    ref.invalidate(sectionsProvider);
+    context.go('/practice');
   }
 
   /// Tema o tipo que se practica, si la sesión es de una sola sección.

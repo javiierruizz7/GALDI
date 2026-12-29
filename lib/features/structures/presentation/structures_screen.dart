@@ -110,7 +110,7 @@ class _StructureCard extends ConsumerWidget {
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         subtitle: Text(s.pattern),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 8, 14),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 8, 8, 14),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(s.explanation),
