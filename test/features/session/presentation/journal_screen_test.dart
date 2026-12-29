@@ -4,7 +4,7 @@ import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:galdi/features/session/domain/session_summary.dart';
@@ -14,7 +14,7 @@ import '../../../helpers/fakes.dart';
 
 void main() {
   late FakeSessionRepository repo;
-  late FakeMapRepository map;
+  late FakeProgressRepository progress;
   late FakeGameRepository game;
   late FakeSoundPlayer sounds;
 
@@ -22,10 +22,12 @@ void main() {
     game = FakeGameRepository();
     sounds = FakeSoundPlayer();
     repo = FakeSessionRepository();
-    map = FakeMapRepository()
+    progress = FakeProgressRepository()
       ..streakInfo = const StreakInfo(current: 3, practicedToday: false);
-    repo.onFinish = () =>
-        map.streakInfo = const StreakInfo(current: 4, practicedToday: true);
+    repo.onFinish = () => progress.streakInfo = const StreakInfo(
+      current: 4,
+      practicedToday: true,
+    );
   });
 
   FinishedSession done({
@@ -64,7 +66,7 @@ void main() {
         JournalScreen(done: d),
         overrides: [
           sessionRepositoryProvider.overrideWithValue(repo),
-          mapRepositoryProvider.overrideWithValue(map),
+          progressRepositoryProvider.overrideWithValue(progress),
           gameRepositoryProvider.overrideWithValue(game),
           soundPlayerProvider.overrideWithValue(sounds),
           prefsProvider.overrideWithValue(await fakePrefs()),
@@ -92,7 +94,7 @@ void main() {
   });
 
   testWidgets('si ya se practicó hoy no dice «día sumado»', (tester) async {
-    map.streakInfo = const StreakInfo(current: 4, practicedToday: true);
+    progress.streakInfo = const StreakInfo(current: 4, practicedToday: true);
     await pump(tester, done());
     expect(find.text('🔥 4 días'), findsOneWidget);
     expect(find.text('¡Día sumado a tu racha!'), findsNothing);
@@ -120,7 +122,7 @@ void main() {
       find.text('No se ha podido guardar el final de la sesión'),
       findsOneWidget,
     );
-    expect(find.text('Volver al mapa'), findsOneWidget);
+    expect(find.text('Volver a las tarjetas'), findsOneWidget);
   });
 
   testWidgets('«Repasar las falladas» abre una sesión con ellas', (
@@ -141,10 +143,10 @@ void main() {
   testWidgets('sin falladas no hay botón de repasarlas', (tester) async {
     final nav = await pump(tester, done(failed: 0));
     expect(find.text('Repasar las falladas'), findsNothing);
-    await tester.ensureVisible(find.text('Volver al mapa'));
-    await tester.tap(find.text('Volver al mapa'));
+    await tester.ensureVisible(find.text('Volver a las tarjetas'));
+    await tester.tap(find.text('Volver a las tarjetas'));
     await tester.pumpAndSettle();
-    expect(nav.pushed.single.$1, '/map');
+    expect(nav.pushed.single.$1, '/practice');
   });
 
   group('capa de juego', () {

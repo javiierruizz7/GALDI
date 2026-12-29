@@ -10,7 +10,7 @@ class OnboardingCheck {
   bool _done = false;
 
   /// Una vez completa se recuerda hasta [reset]. Si falla la red se da por
-  /// hecha (sin recordarlo): el mapa mostrará el error con «Reintentar» en
+  /// hecha (sin recordarlo): el inicio mostrará el error con «Reintentar» en
   /// vez de mandar a la primera vez a quien ya la hizo.
   Future<bool> call() async {
     if (_done) return true;

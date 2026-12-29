@@ -9,13 +9,12 @@ import 'package:galdi/features/flashcards/domain/card_progress.dart';
 import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
-import 'package:galdi/features/map/domain/island.dart';
-import 'package:galdi/features/map/domain/world_map.dart';
 import 'package:galdi/features/practice/data/practice_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
+import 'package:galdi/features/progress/domain/section_progress.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/data/speech_input.dart';
@@ -24,50 +23,61 @@ import 'package:galdi/features/session/domain/session_summary.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Island island({
-  required int id,
+SectionProgress section(
+  String value, {
   String cefr = 'A1',
-  String topic = 'food',
-  String? name,
-  int ord = 1,
+  FilterKind kind = FilterKind.topic,
+  String? label,
   int total = 20,
   int seen = 0,
   int learned = 0,
   int mastered = 0,
   int due = 0,
-  bool next = false,
-  bool last = false,
-}) => Island(
-  lessonId: id,
+}) => SectionProgress(
   cefr: cefr,
-  topicSlug: topic,
-  topicName: name ?? topic,
-  topicIcon: topic,
-  topicOrder: 1,
-  lessonOrd: ord,
+  kind: kind,
+  value: value,
+  label: label ?? value,
   total: total,
   seen: seen,
   learned: learned,
   mastered: mastered,
   due: due,
-  isNext: next,
-  isLastPracticed: last,
 );
 
-class FakeMapRepository implements MapRepository {
-  new([List<Island>? islands]) : islands = islands ?? [];
+/// Total de un nivel.
+SectionProgress level(
+  String cefr, {
+  int total = 20,
+  int seen = 0,
+  int learned = 0,
+  int mastered = 0,
+  int due = 0,
+}) => section(
+  cefr,
+  cefr: cefr,
+  kind: FilterKind.level,
+  total: total,
+  seen: seen,
+  learned: learned,
+  mastered: mastered,
+  due: due,
+);
 
-  List<Island> islands;
+class FakeProgressRepository implements ProgressRepository {
+  new([List<SectionProgress>? rows]) : rows = rows ?? [];
+
+  List<SectionProgress> rows;
   Exception? error;
   int loads = 0;
   StreakInfo streakInfo = const StreakInfo(current: 3, practicedToday: false);
   List<DateTime> days = [];
 
   @override
-  Future<WorldMap> load() async {
+  Future<Sections> sections() async {
     loads++;
     if (error != null) throw error!;
-    return WorldMap.fromIslands(islands);
+    return Sections(rows);
   }
 
   @override
@@ -153,7 +163,13 @@ Future<Navigations> pumpRouted(
   final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => home),
-      for (final p in ['/session', '/journal', '/map', '/login', '/passport'])
+      for (final p in [
+        '/session',
+        '/journal',
+        '/practice',
+        '/login',
+        '/passport',
+      ])
         GoRoute(path: p, builder: (_, s) => sink(p, s)),
     ],
   );
@@ -174,7 +190,6 @@ SessionCard card(
   List<String>? accepted,
   String cefr = 'A1',
   String kind = 'new',
-  int? lessonId,
   List<WordRegister?>? registers,
 }) => SessionCard(
   conceptId: id,
@@ -182,7 +197,6 @@ SessionCard card(
   accepted: accepted ?? ['word$id'],
   cefr: cefr,
   kind: kind,
-  lessonId: lessonId,
   registers: registers,
   ipa: '/wɜːd/',
   exampleSource: 'Una frase.',
@@ -208,14 +222,8 @@ class FakeSessionRepository implements SessionRepository {
   List<String> newAchievements = [];
 
   @override
-  Future<List<SessionCard>> buildLesson(int lessonId) async {
-    calls.add('lesson:$lessonId');
-    return cards;
-  }
-
-  @override
   Future<List<SessionCard>> buildReview(ReviewRequest r) async {
-    calls.add('review:${r.count}:${r.newLessonId}');
+    calls.add('review:${r.count}');
     return cards;
   }
 
@@ -234,8 +242,8 @@ class FakeSessionRepository implements SessionRepository {
       states;
 
   @override
-  Future<void> start(String sessionId, String kind, int? lessonId) async =>
-      calls.add('start:$kind:$lessonId');
+  Future<void> start(String sessionId, String kind) async =>
+      calls.add('start:$kind');
 
   @override
   Future<void> record(ReviewRecord r) async {

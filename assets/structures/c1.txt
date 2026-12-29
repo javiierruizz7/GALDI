@@ -1,0 +1,131 @@
+# Inversión
+## Adverbio negativo al principio
+= Never / Rarely / Seldom / Not only + auxiliar + sujeto + verbo
+Al empezar por una expresión negativa, el auxiliar se adelanta al sujeto. Es enfático y formal.
+- Never have I seen such a mess. | Jamás he visto semejante desorden.
+- Not only did he lie, but he also stole the money. | No solo mintió, sino que además robó el dinero.
+## Hardly… when, No sooner… than
+= Hardly had + sujeto + participio + when… · No sooner had… than…
+Dos hechos casi seguidos: «apenas… cuando».
+- Hardly had we sat down when the phone rang. | Apenas nos habíamos sentado cuando sonó el teléfono.
+- No sooner had she left than it began to rain. | Nada más irse ella, empezó a llover.
+## Only when, only by, not until
+= Only / Not until + expresión + auxiliar + sujeto + verbo
+La inversión va en la parte principal, no detrás de «when» o «until».
+- Only when he left did I realize the truth. | Solo cuando se fue me di cuenta de la verdad.
+- Not until midnight did they arrive. | No llegaron hasta la medianoche.
+## Condicionales sin «if»
+= Had / Were / Should + sujeto + verbo…
+Se quita «if» y se invierte el orden. Es formal.
+- Had I known, I would have come. | De haberlo sabido, habría venido.
+- Should you need help, call this number. | Si necesitara ayuda, llame a este número.
+- Were it not for you, I'd be lost. | Si no fuera por ti, estaría perdido.
+
+# Énfasis y orden
+## Adelantar información
+= complemento o adjetivo + resto de la frase
+Colocar algo al principio lo destaca o lo enlaza con lo anterior. Con lugares y verbos de movimiento, el verbo pasa delante del sujeto.
+- That I cannot accept. | Eso no lo puedo aceptar.
+- Down the hill came three riders. | Colina abajo venían tres jinetes.
+## So / such al principio
+= So + adjetivo + be + sujeto + that… · Such + be + nombre + that…
+Versión enfática de «tan… que».
+- So great was the noise that nobody heard him. | Tan grande era el ruido que nadie lo oyó.
+- Such was her talent that she won every prize. | Tal era su talento que ganó todos los premios.
+## Whatever, however, no matter
+= whatever / whoever / however + frase · no matter + interrogativa
+Equivalen a «sea lo que sea», «por mucho que».
+- Whatever you decide, I'll support you. | Decidas lo que decidas, te apoyaré.
+- However hard he tries, he never wins. | Por mucho que se esfuerce, nunca gana.
+
+# Subjuntivo y distancia
+## Subjuntivo tras verbos de petición
+= suggest / insist / demand / it is vital + that + sujeto + verbo base
+El verbo no cambia en ninguna persona ni tiempo. También se puede usar «should».
+- They insisted that he be present. | Insistieron en que estuviera presente.
+- It's vital that she take the medicine. | Es vital que tome la medicina.
+! La negación va delante y sin «do»: «I suggest that he not go».
+## As if / as though
+= as if / as though + pasado
+Con el verbo en pasado se subraya que no es real.
+- He talks as if he knew everything. | Habla como si lo supiera todo.
+- She looked as though she had seen a ghost. | Parecía que hubiera visto un fantasma.
+## Pasado para suavizar
+= I was wondering / I was hoping + if / that…
+El pasado crea distancia y hace la petición más cortés.
+- I was wondering if you could help me. | Quería saber si podría ayudarme.
+- I was hoping you'd have a room free. | Esperaba que tuvieran una habitación libre.
+## Expresiones de cautela
+= seem / appear to + verbo · tend to + verbo · it would appear that…
+Suavizan una afirmación. Son muy propias del inglés académico.
+- The results seem to confirm the theory. | Los resultados parecen confirmar la teoría.
+- It would appear that there has been a mistake. | Parece ser que ha habido un error.
+
+# Modales avanzados
+## Will y would para suponer y criticar
+= will / would + verbo
+«Will» sirve para suponer algo del presente. También describe costumbres que molestan, con el auxiliar acentuado.
+- That'll be the mailman. | Ese será el cartero.
+- He will leave the lights on. | Siempre tiene que dejarse las luces encendidas.
+## Might as well / may well
+= might as well + verbo · may / might well + verbo
+«Might as well» es «ya puestos»; «may well», «es muy posible que».
+- We might as well walk. | Ya puestos, podemos ir andando.
+- She may well be right. | Es muy posible que tenga razón.
+## Be to
+= am / is / are to + verbo
+Para planes oficiales, instrucciones y lo que estaba destinado a pasar.
+- The president is to visit Japan. | El presidente visitará Japón.
+- He was never to see her again. | No volvería a verla jamás.
+## Be bound to, be likely to, be about to
+= be bound / likely / about to + verbo
+Indican si algo pasará con seguridad, probablemente o enseguida.
+- It's bound to be difficult. | Seguro que será difícil.
+- Prices are likely to rise. | Es probable que suban los precios.
+- We were about to leave. | Estábamos a punto de irnos.
+
+# Frases compactas
+## Participio en lugar de una frase
+= Verbo-ing… / Participio…, + frase principal
+Sustituye a frases con because, when o while. Ambas partes deben compartir sujeto.
+- Not knowing what to say, I stayed silent. | Como no sabía qué decir, me quedé callado.
+- Seen from above, the city looks tiny. | Vista desde arriba, la ciudad parece diminuta.
+## Participio perfecto
+= Having + participio, + frase principal
+Deja claro que una acción terminó antes que la otra.
+- Having finished the report, she went home. | Tras terminar el informe, se fue a casa.
+- Having been warned, he was more careful. | Como lo habían avisado, tuvo más cuidado.
+## Preposición + relativo
+= nombre + preposición + whom / which
+Forma culta. En la lengua hablada, la preposición se queda al final.
+- The people to whom I spoke were helpful. | Las personas con las que hablé fueron amables.
+- The house in which he was born is a museum. | La casa en la que nació es un museo.
+! Tras una preposición no se puede usar «that» ni «who».
+## Elipsis y sustitución
+= auxiliar · so / not · to
+Evitan repetir lo que ya se ha dicho.
+- I wanted to go, but I couldn't. | Quería ir, pero no pude.
+- Is he coming? — I hope so. | ¿Viene? — Espero que sí.
+- You can stay if you want to. | Puedes quedarte si quieres.
+## Nominalización
+= nombre abstracto en lugar de verbo
+Convertir los verbos en nombres da un tono formal y objetivo.
+- The closure of the factory led to protests. | El cierre de la fábrica provocó protestas.
+- Their refusal to pay caused the crisis. | Su negativa a pagar provocó la crisis.
+
+# Conectores formales
+## Contraste y concesión
+= whereas · albeit · much as · notwithstanding
+Alternativas cultas a «but» y «although».
+- He is outgoing, whereas his sister is shy. | Él es extrovertido, mientras que su hermana es tímida.
+- Much as I admire her, I disagree. | Por mucho que la admire, no estoy de acuerdo.
+## Causa y consecuencia
+= owing to + nombre · hence + nombre · thereby + -ing
+Son propios de textos formales.
+- The flight was canceled owing to fog. | El vuelo se canceló debido a la niebla.
+- They cut costs, thereby saving the company. | Redujeron gastos, y así salvaron la empresa.
+## Condición formal
+= provided that · on condition that · lest
+«Lest» significa «no sea que» y va con el verbo base o con «should».
+- You may enter on condition that you remain silent. | Puede entrar con la condición de que guarde silencio.
+- He whispered lest he wake the baby. | Susurraba para no despertar al bebé.

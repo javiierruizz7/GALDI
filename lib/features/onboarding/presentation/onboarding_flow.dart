@@ -145,7 +145,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
 
   void _finish() {
     ref.invalidate(currentProfileProvider);
-    context.go('/map');
+    context.go('/practice');
   }
 
   @override

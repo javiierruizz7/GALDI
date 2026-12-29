@@ -3,7 +3,6 @@ library;
 
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/flashcards/domain/word_register.dart';
-import 'package:galdi/features/map/domain/island.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 
 class SessionCard {
@@ -17,11 +16,10 @@ class SessionCard {
     this.exampleSource,
     this.exampleTarget,
     this.ipa,
-    this.lessonId,
     this.registers,
   });
 
-  /// Fila de `build_session` / `build_lesson_session`.
+  /// Fila de `build_session` / `build_practice`.
   factory fromRow(Map<String, dynamic> r) => SessionCard(
     conceptId: (r['concept_id'] as num).toInt(),
     prompt: r['prompt'] as String,
@@ -32,7 +30,6 @@ class SessionCard {
     cefr: r['cefr'] as String,
     kind: r['kind'] as String,
     ipa: r['ipa'] as String?,
-    lessonId: (r['lesson_id'] as num?)?.toInt(),
     registers: [
       for (final v in r['registers'] as List<dynamic>? ?? const [])
         WordRegister.fromDb(v as String?),
@@ -52,7 +49,6 @@ class SessionCard {
   /// 'due' | 'leech' | 'new' | 'seen' (ya vista, en práctica libre).
   final String kind;
   final String? ipa;
-  final int? lessonId;
 
   /// Registro de cada respuesta de [accepted], si se conoce.
   final List<WordRegister?>? registers;
@@ -75,47 +71,36 @@ sealed class SessionRequest {
   String get kind;
 }
 
-/// Lección de una isla.
-class LessonRequest extends SessionRequest {
-  const new(this.island, {required super.mode});
+/// Repaso del día: lo pendiente y, después, palabras nuevas.
+class ReviewRequest extends SessionRequest {
+  const new({required this.count, required super.mode});
 
-  final Island island;
+  final int count;
 
   @override
-  String get kind => 'lesson';
+  String get kind => 'review';
 }
 
-/// Repaso del día («Practicar») o personalizado.
-class ReviewRequest extends SessionRequest {
+/// Sección de una sesión: tema (slug) o tipo de palabra, y su nombre.
+class SessionSection {
+  const new({required this.value, required this.label});
+
+  final String value;
+  final String label;
+}
+
+/// Práctica de una sección o de cualquier filtro.
+class PracticeRequest extends SessionRequest {
   const new({
     required this.count,
     required super.mode,
-    this.levels = const [],
-    this.topics = const [],
-    this.pos = const [],
-    this.newLessonId,
+    required this.filter,
+    this.section,
   });
 
   final int count;
-  final List<String> levels;
-  final List<String> topics;
-  final List<String> pos;
-
-  /// Isla de la que salen las palabras nuevas (el siguiente destino).
-  final int? newLessonId;
-
-  bool get isCustom => levels.isNotEmpty || topics.isNotEmpty || pos.isNotEmpty;
-
-  @override
-  String get kind => isCustom ? 'custom' : 'review';
-}
-
-/// Práctica libre (pestaña «Practicar»): cualquier palabra del filtro.
-class PracticeRequest extends SessionRequest {
-  const new({required this.count, required super.mode, required this.filter});
-
-  final int count;
   final PracticeFilter filter;
+  final SessionSection? section;
 
   @override
   String get kind => 'practice';

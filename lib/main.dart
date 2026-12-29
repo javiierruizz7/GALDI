@@ -13,7 +13,6 @@ import 'package:galdi/features/auth/presentation/login_screen.dart';
 import 'package:galdi/features/auth/presentation/set_password_screen.dart';
 import 'package:galdi/features/game/presentation/passport_screen.dart';
 import 'package:galdi/features/game/presentation/ranking_screen.dart';
-import 'package:galdi/features/map/presentation/map_screen.dart';
 import 'package:galdi/features/onboarding/presentation/onboarding_flow.dart';
 import 'package:galdi/features/practice/presentation/practice_screen.dart';
 import 'package:galdi/features/profile/data/onboarding_check.dart';
@@ -24,6 +23,7 @@ import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:galdi/features/session/domain/session_summary.dart';
 import 'package:galdi/features/session/presentation/journal_screen.dart';
 import 'package:galdi/features/session/presentation/session_screen.dart';
+import 'package:galdi/features/structures/presentation/structures_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -63,19 +63,19 @@ Future<void> main() async {
       forgotPassword: (_) => const ForgotPasswordScreen(),
       setPassword: (_) => const SetPasswordScreen(),
       onboarding: (_) => const OnboardingFlow(),
-      map: (_) => const MapScreen(),
       progress: (_) => const ProgressScreen(),
       practice: (_) => const PracticeScreen(),
+      structures: (_) => const StructuresScreen(),
       ranking: (_) => const RankingScreen(),
       passport: (_) => const PassportScreen(),
       profile: (_) => const ProfileScreen(),
-      // Sin petición (p. ej. al recargar en /session) se vuelve al mapa.
+      // Sin petición (p. ej. al recargar en /session) se vuelve al inicio.
       session: (_, extra) => extra is SessionRequest
           ? SessionScreen(request: extra)
-          : const _BackToMap(),
+          : const _BackHome(),
       journal: (_, extra) => extra is FinishedSession
           ? JournalScreen(done: extra)
-          : const _BackToMap(),
+          : const _BackHome(),
     ),
   );
   runApp(
@@ -110,19 +110,19 @@ class _ConfigError extends StatelessWidget {
   );
 }
 
-class _BackToMap extends StatefulWidget {
+class _BackHome extends StatefulWidget {
   const new();
 
   @override
-  State<_BackToMap> createState() => _BackToMapState();
+  State<_BackHome> createState() => _BackHomeState();
 }
 
-class _BackToMapState extends State<_BackToMap> {
+class _BackHomeState extends State<_BackHome> {
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) GoRouter.of(context).go('/map');
+      if (mounted) GoRouter.of(context).go('/practice');
     });
   }
 

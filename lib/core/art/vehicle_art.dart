@@ -6,8 +6,12 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:galdi/core/art/sea_style.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
+
+/// `#RRGGBB` de un color, para escribir SVG.
+String svgHex(Color c) =>
+    '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}'
+        .toUpperCase();
 
 /// SVG (viewBox 0 0 28 24) de [vehicle] con su color principal.
 String vehicleSvg(Vehicle vehicle, VehicleColor color) {

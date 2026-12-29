@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/auth/data/auth_repository.dart';
 import 'package:galdi/features/game/data/game_repository.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/presentation/profile_screen.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 
 import '../../../helpers/fake_auth.dart';
 import '../../../helpers/fakes.dart';
@@ -30,20 +30,20 @@ void main() {
         authRepositoryProvider.overrideWithValue(auth),
         prefsProvider.overrideWithValue(prefs),
         gameRepositoryProvider.overrideWithValue(game),
-        mapRepositoryProvider.overrideWithValue(
-          FakeMapRepository([
-            island(id: 1, learned: 12, mastered: 4),
-            island(id: 2, cefr: 'A2', next: true, learned: 3),
+        progressRepositoryProvider.overrideWithValue(
+          FakeProgressRepository([
+            level('A1', seen: 20, learned: 12, mastered: 4),
+            level('A2', learned: 3),
           ]),
         ),
       ],
     );
   }
 
-  testWidgets('muestra nick, mar actual y cifras', (tester) async {
+  testWidgets('muestra nick, nivel actual y cifras', (tester) async {
     await pump(tester);
     expect(find.text('@marinera'), findsOneWidget);
-    expect(find.text('navegando en A2'), findsOneWidget);
+    expect(find.text('aprendiendo inglés A2'), findsOneWidget);
     expect(find.text('15'), findsOneWidget); // aprendidas
     expect(find.text('4'), findsOneWidget); // dominadas
   });

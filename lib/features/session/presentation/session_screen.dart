@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
-import 'package:galdi/features/map/domain/island.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/data/speech_input.dart';
@@ -62,7 +60,6 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   }
 
   Future<List<SessionCard>> _cards() => switch (widget.request) {
-    LessonRequest(:final island) => _repo.buildLesson(island.lessonId),
     final ReviewRequest r => _repo.buildReview(r),
     final PracticeRequest r => _repo.buildPractice(r),
     RetryRequest(:final cards) => Future.value(cards),
@@ -80,11 +77,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       final states = await _repo.loadStates(ids);
       final sessionId = const Uuid().v4();
       final r = widget.request;
-      await _repo.start(
-        sessionId,
-        r.kind,
-        r is LessonRequest ? r.island.lessonId : null,
-      );
+      await _repo.start(sessionId, r.kind);
       var voice = r.mode == AnswerMode.voice;
       String? notice;
       if (voice && !await _speech.available) {
@@ -208,16 +201,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         ],
       ),
     );
-    if ((leave ?? false) && mounted) context.go('/map');
+    if ((leave ?? false) && mounted) context.go('/practice');
   }
 
-  Island? _islandOf(SessionCard card) {
-    final r = widget.request;
-    if (r is LessonRequest) return r.island;
-    final map = ref.watch(worldMapProvider).value;
-    if (map == null || card.lessonId == null) return null;
-    return map.islands.where((i) => i.lessonId == card.lessonId).firstOrNull;
-  }
+  /// Tema o tipo que se practica, si la sesión es de una sola sección.
+  SessionSection? get _section => switch (widget.request) {
+    PracticeRequest(:final section) => section,
+    _ => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -228,8 +219,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         child: switch ((e, _empty, _loadError)) {
           (_, true, _) => _Centered(
             text: 'Nada que repasar ahora',
-            action: 'Volver al mapa',
-            onAction: () => context.go('/map'),
+            action: 'Volver a las tarjetas',
+            onAction: () => context.go('/practice'),
           ),
           (_, _, final Object _) => _Centered(
             text: 'No se ha podido preparar la sesión.',
@@ -323,7 +314,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                   children: [
                     Postcard(
                       card: card,
-                      island: _islandOf(card),
+                      section: _section,
                       secondChance: e.attempt == 2,
                       stamp: f is Correct || e.overridden
                           ? const GoodStamp()

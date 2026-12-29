@@ -1,5 +1,5 @@
-/// Pestaña «Practicar»: práctica libre sobre todo el vocabulario («General»)
-/// o filtrado por tema, nivel y tipo de palabra.
+/// Pestaña «Tarjetas»: secciones por nivel y tema, práctica a medida con
+/// filtros y diccionario.
 library;
 
 import 'package:flutter/material.dart';
@@ -8,27 +8,16 @@ import 'package:galdi/core/prefs.dart';
 import 'package:galdi/core/theme/palette.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/practice/data/practice_repository.dart';
+import 'package:galdi/features/practice/domain/pos_labels.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/practice/presentation/dictionary_view.dart';
+import 'package:galdi/features/practice/presentation/player_bar.dart';
+import 'package:galdi/features/practice/presentation/sections_view.dart';
+import 'package:galdi/features/practice/presentation/session_options.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:go_router/go_router.dart';
 
-const _counts = [10, 20, 30, 50];
-
-/// Nombre en español de cada tipo de palabra.
-const posLabels = {
-  'noun': 'Sustantivos',
-  'verb': 'Verbos',
-  'adjective': 'Adjetivos',
-  'adverb': 'Adverbios',
-  'phrase': 'Expresiones e idioms',
-  'preposition': 'Preposiciones',
-  'pronoun': 'Pronombres',
-  'conjunction': 'Conjunciones',
-  'determiner': 'Determinantes',
-  'interjection': 'Interjecciones',
-  'number': 'Números',
-};
+enum _View { sections, custom, dictionary }
 
 String filterLabel(FilterOption o) =>
     o.kind == FilterKind.pos ? posLabels[o.value] ?? o.label : o.label;
@@ -44,7 +33,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   late int _count = ref.read(prefsProvider).lastCount;
   late AnswerMode _mode = ref.read(prefsProvider).lastMode;
   PracticeFilter _filter = const PracticeFilter();
-  bool _dictionary = false;
+  _View _view = _View.sections;
   Future<int>? _matching;
 
   void _toggle(FilterKind k, String value) {
@@ -72,56 +61,65 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final options = ref.watch(practiceFiltersProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Practicar'),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(52),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SegmentedButton<bool>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(
-                  value: false,
-                  label: Text('Practicar'),
-                  icon: Icon(Icons.play_arrow),
-                ),
-                ButtonSegment(
-                  value: true,
-                  label: Text('Diccionario'),
-                  icon: Icon(Icons.menu_book),
-                ),
-              ],
-              selected: {_dictionary},
-              onSelectionChanged: (s) => setState(() => _dictionary = s.first),
+        backgroundColor: Palette.oceanDark,
+        foregroundColor: Colors.white,
+        title: const PlayerBar(),
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<_View>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(
+                    value: _View.sections,
+                    label: Text('Secciones'),
+                  ),
+                  ButtonSegment(value: _View.custom, label: Text('A medida')),
+                  ButtonSegment(
+                    value: _View.dictionary,
+                    label: Text('Diccionario'),
+                  ),
+                ],
+                selected: {_view},
+                onSelectionChanged: (s) => setState(() => _view = s.first),
+              ),
             ),
           ),
-        ),
-      ),
-      body: switch (options) {
-        AsyncData(:final value) when _dictionary => DictionaryView(
-          filter: _filter,
-          filters: _groups(value),
-        ),
-        AsyncData(:final value) => _body(value),
-        AsyncError() => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('No se ha podido cargar el vocabulario'),
-              TextButton(
-                onPressed: () => ref.invalidate(practiceFiltersProvider),
-                child: const Text('Reintentar'),
-              ),
-            ],
+          Expanded(
+            child: _view == _View.sections ? const SectionsView() : _filtered(),
           ),
-        ),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+        ],
+      ),
     );
   }
+
+  /// Vistas que usan los filtros: «A medida» y «Diccionario».
+  Widget _filtered() => switch (ref.watch(practiceFiltersProvider)) {
+    AsyncData(:final value) when _view == _View.dictionary => DictionaryView(
+      filter: _filter,
+      filters: _groups(value),
+    ),
+    AsyncData(:final value) => _body(value),
+    AsyncError() => Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('No se ha podido cargar el vocabulario'),
+          TextButton(
+            onPressed: () => ref.invalidate(practiceFiltersProvider),
+            child: const Text('Reintentar'),
+          ),
+        ],
+      ),
+    ),
+    _ => const Center(child: CircularProgressIndicator()),
+  };
 
   Widget _body(List<FilterOption> options) {
     final total = options
@@ -137,31 +135,11 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
         const SizedBox(height: 8),
         _groups(options),
         const SizedBox(height: 16),
-        const Text('Tarjetas', style: TextStyle(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 6),
-        SegmentedButton<int>(
-          segments: [
-            for (final c in _counts) ButtonSegment(value: c, label: Text('$c')),
-          ],
-          selected: {if (_counts.contains(_count)) _count else 20},
-          onSelectionChanged: (s) => setState(() => _count = s.first),
-        ),
-        const SizedBox(height: 12),
-        SegmentedButton<AnswerMode>(
-          segments: const [
-            ButtonSegment(
-              value: AnswerMode.voice,
-              label: Text('Voz'),
-              icon: Icon(Icons.mic),
-            ),
-            ButtonSegment(
-              value: AnswerMode.text,
-              label: Text('Texto'),
-              icon: Icon(Icons.keyboard),
-            ),
-          ],
-          selected: {_mode},
-          onSelectionChanged: (s) => setState(() => _mode = s.first),
+        SessionOptions(
+          count: _count,
+          mode: _mode,
+          onCount: (c) => setState(() => _count = c),
+          onMode: (m) => setState(() => _mode = m),
         ),
         const SizedBox(height: 16),
         FutureBuilder<int>(

@@ -37,11 +37,10 @@ class ReviewRecord {
 }
 
 abstract interface class SessionRepository {
-  Future<List<SessionCard>> buildLesson(int lessonId);
   Future<List<SessionCard>> buildPractice(PracticeRequest r);
   Future<List<SessionCard>> buildReview(ReviewRequest r);
   Future<Map<int, CardProgress>> loadStates(List<int> conceptIds);
-  Future<void> start(String sessionId, String kind, int? lessonId);
+  Future<void> start(String sessionId, String kind);
   Future<void> record(ReviewRecord r);
 
   /// Termina la sesión y devuelve los códigos de los logros nuevos.
@@ -62,18 +61,6 @@ class SupabaseSessionRepository implements SessionRepository {
   ];
 
   @override
-  Future<List<SessionCard>> buildLesson(int lessonId) async => _cards(
-    await _db.rpc<List<dynamic>>(
-      'build_lesson_session',
-      params: {
-        'p_source': kSourceLang,
-        'p_target': kTargetLang,
-        'p_lesson_id': lessonId,
-      },
-    ),
-  );
-
-  @override
   Future<List<SessionCard>> buildReview(ReviewRequest r) async => _cards(
     await _db.rpc<List<dynamic>>(
       'build_session',
@@ -81,10 +68,6 @@ class SupabaseSessionRepository implements SessionRepository {
         'p_source': kSourceLang,
         'p_target': kTargetLang,
         'p_count': r.count,
-        'p_levels': r.levels.isEmpty ? null : r.levels,
-        'p_topics': r.topics.isEmpty ? null : r.topics,
-        'p_pos': r.pos.isEmpty ? null : r.pos,
-        'p_new_lesson_id': r.newLessonId,
       },
     ),
   );
@@ -133,17 +116,15 @@ class SupabaseSessionRepository implements SessionRepository {
   }
 
   @override
-  Future<void> start(String sessionId, String kind, int? lessonId) =>
-      _db.rpc<void>(
-        'start_session',
-        params: {
-          'p_id': sessionId,
-          'p_source': kSourceLang,
-          'p_target': kTargetLang,
-          'p_kind': kind,
-          'p_lesson_id': lessonId,
-        },
-      );
+  Future<void> start(String sessionId, String kind) => _db.rpc<void>(
+    'start_session',
+    params: {
+      'p_id': sessionId,
+      'p_source': kSourceLang,
+      'p_target': kTargetLang,
+      'p_kind': kind,
+    },
+  );
 
   @override
   Future<void> record(ReviewRecord r) => _db.rpc<void>(

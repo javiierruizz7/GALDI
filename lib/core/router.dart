@@ -29,7 +29,7 @@ String? authRedirect({
       return location == '/set-password' ? null : '/set-password';
     case AuthStatus.signedIn:
       if (!onboarded) return location == '/onboarding' ? null : '/onboarding';
-      return _entryRoutes.contains(location) ? '/map' : null;
+      return _entryRoutes.contains(location) ? '/practice' : null;
   }
 }
 
@@ -41,9 +41,9 @@ class AppScreens {
     this.forgotPassword,
     this.setPassword,
     this.onboarding,
-    this.map,
     this.progress,
     this.practice,
+    this.structures,
     this.ranking,
     this.passport,
     this.profile,
@@ -55,9 +55,9 @@ class AppScreens {
   final WidgetBuilder? forgotPassword;
   final WidgetBuilder? setPassword;
   final WidgetBuilder? onboarding;
-  final WidgetBuilder? map;
   final WidgetBuilder? progress;
   final WidgetBuilder? practice;
+  final WidgetBuilder? structures;
   final WidgetBuilder? ranking;
   final WidgetBuilder? passport;
   final WidgetBuilder? profile;
@@ -75,7 +75,7 @@ GoRouter buildRouter({
       b?.call(c) ?? Scaffold(body: Center(child: Text(name)));
 
   return GoRouter(
-    initialLocation: '/map',
+    initialLocation: '/practice',
     refreshListenable: _StreamListenable(authChanges),
     redirect: (context, state) async {
       final status = currentAuth();
@@ -126,16 +126,16 @@ GoRouter buildRouter({
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/map',
-                builder: (c, _) => page(screens.map, c, 'map'),
+                path: '/practice',
+                builder: (c, _) => page(screens.practice, c, 'practice'),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/practice',
-                builder: (c, _) => page(screens.practice, c, 'practice'),
+                path: '/structures',
+                builder: (c, _) => page(screens.structures, c, 'structures'),
               ),
             ],
           ),
@@ -169,8 +169,8 @@ GoRouter buildRouter({
   );
 }
 
-/// Contenedor con la barra inferior: Mapa · Practicar · Progreso · Ranking
-/// · Perfil.
+/// Contenedor con la barra inferior: Tarjetas · Estructuras · Progreso ·
+/// Ranking · Perfil.
 class HomeShell extends StatelessWidget {
   const new({required this.shell, super.key});
 
@@ -185,10 +185,13 @@ class HomeShell extends StatelessWidget {
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.map_outlined), label: 'Mapa'),
           NavigationDestination(
             icon: Icon(Icons.style_outlined),
-            label: 'Practicar',
+            label: 'Tarjetas',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.account_tree_outlined),
+            label: 'Estructuras',
           ),
           NavigationDestination(
             icon: Icon(Icons.insights_outlined),

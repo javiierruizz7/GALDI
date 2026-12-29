@@ -122,7 +122,7 @@ void main() {
     expect(find.text('Antes de zarpar · 4 de 4'), findsOneWidget);
     await tester.tap(find.text('Saltar'));
     await tester.pumpAndSettle();
-    expect(nav.pushed.single.$1, '/map');
+    expect(nav.pushed.single.$1, '/practice');
   });
 
   testWidgets('micro: prueba «hello» y se puede seguir aunque falle', (

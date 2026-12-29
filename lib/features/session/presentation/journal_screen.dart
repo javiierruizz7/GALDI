@@ -7,7 +7,7 @@ import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/game/domain/achievements.dart';
 import 'package:galdi/features/game/domain/levels.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 import 'package:galdi/features/session/domain/session_summary.dart';
@@ -59,7 +59,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   }
 
   Future<void> _close() async {
-    final maps = ref.read(mapRepositoryProvider);
+    final progress = ref.read(progressRepositoryProvider);
     final repo = ref.read(sessionRepositoryProvider);
     final game = ref.read(gameRepositoryProvider);
     Future<int?> xpNow() async {
@@ -73,7 +73,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final xpBefore = await xpNow();
     StreakInfo? before;
     try {
-      before = await maps.streak();
+      before = await progress.streak();
     } on Exception {
       before = null;
     }
@@ -89,7 +89,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     }
     StreakInfo? after;
     try {
-      after = await maps.streak();
+      after = await progress.streak();
     } on Exception {
       after = null;
     }
@@ -98,10 +98,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         xpBefore != null &&
         xpAfter != null &&
         levelForXp(xpAfter) > levelForXp(xpBefore);
-    // El mapa, la racha y el jugador cambian al terminar: que se vuelvan a
-    // pedir.
+    // Las secciones, la racha y el jugador cambian al terminar: que se
+    // vuelvan a pedir.
     ref
-      ..invalidate(worldMapProvider)
+      ..invalidate(sectionsProvider)
       ..invalidate(streakProvider)
       ..invalidate(playerProvider);
     if (!mounted) return;
@@ -273,8 +273,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         const SizedBox(height: 8),
                       ],
                       OutlinedButton(
-                        onPressed: () => context.go('/map'),
-                        child: const Text('Volver al mapa'),
+                        onPressed: () => context.go('/practice'),
+                        child: const Text('Volver a las tarjetas'),
                       ),
                     ],
                   ),

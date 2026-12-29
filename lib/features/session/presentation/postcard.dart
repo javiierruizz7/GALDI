@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:galdi/core/art/postcard_art.dart';
-import 'package:galdi/core/art/sea_style.dart';
 import 'package:galdi/core/theme/palette.dart';
-import 'package:galdi/features/map/domain/island.dart';
-import 'package:galdi/features/map/domain/island_phase.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 
-/// La tarjeta como postal: ilustración de su isla, etiqueta y palabra.
+/// La tarjeta como postal: color de su nivel, etiqueta y palabra.
 class Postcard extends StatelessWidget {
   const new({
     required this.card,
-    this.island,
+    this.section,
     this.secondChance = false,
     this.stamp,
     super.key,
@@ -18,8 +15,8 @@ class Postcard extends StatelessWidget {
 
   final SessionCard card;
 
-  /// Isla de la palabra (null si no se conoce: postal genérica).
-  final Island? island;
+  /// Sección que se practica (null si hay de varias).
+  final SessionSection? section;
   final bool secondChance;
 
   /// Sello sobre la postal (aparece al responder).
@@ -28,7 +25,7 @@ class Postcard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final kind = card.kind == 'new' ? 'NUEVA' : 'REPASO';
-    final where = island == null ? '' : ' · ${island!.topicName.toUpperCase()}';
+    final where = section == null ? '' : ' · ${section!.label.toUpperCase()}';
     return Transform.rotate(
       angle: -0.015,
       child: Container(
@@ -49,11 +46,7 @@ class Postcard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                PostcardHeader(
-                  phase: island?.phase ?? IslandPhase.campfire,
-                  sea: SeaStyle.forCefr(card.cefr),
-                  topicIcon: island?.topicIcon ?? 'generic',
-                ),
+                PostcardHeader(cefr: card.cefr, section: section?.value),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
                   child: Column(

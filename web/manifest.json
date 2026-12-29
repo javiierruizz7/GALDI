@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#EAF3FA",
     "theme_color": "#0F4C81",
-    "description": "Aprende inglés viajando por islas: tarjetas con voz o texto y repaso espaciado.",
+    "description": "Aprende inglés con tarjetas por nivel y tema, repaso espaciado y gramática explicada.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

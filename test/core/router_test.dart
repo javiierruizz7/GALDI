@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 
 void main() {
   group('authRedirect', () {
-    String? r(AuthStatus s, {bool onboarded = true, String at = '/map'}) =>
+    String? r(AuthStatus s, {bool onboarded = true, String at = '/practice'}) =>
         authRedirect(status: s, onboarded: onboarded, location: at);
 
     test('sin sesión -> /login (salvo pantallas públicas)', () {
@@ -27,9 +27,9 @@ void main() {
         isNull,
       );
     });
-    test('completo: fuera de login/onboarding -> /map', () {
-      expect(r(AuthStatus.signedIn, at: '/login'), '/map');
-      expect(r(AuthStatus.signedIn, at: '/onboarding'), '/map');
+    test('completo: fuera de login/onboarding -> /practice', () {
+      expect(r(AuthStatus.signedIn, at: '/login'), '/practice');
+      expect(r(AuthStatus.signedIn, at: '/onboarding'), '/practice');
       expect(r(AuthStatus.signedIn, at: '/progress'), isNull);
     });
   });
@@ -67,13 +67,13 @@ void main() {
     expect(path(router), '/onboarding');
   });
 
-  testWidgets('completo: mapa con barra de 5 destinos', (tester) async {
+  testWidgets('completo: tarjetas con barra de 5 destinos', (tester) async {
     final router = await pumpRouter(tester, AuthStatus.signedIn);
-    expect(path(router), '/map');
+    expect(path(router), '/practice');
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.destinations.map((d) => (d as NavigationDestination).label), [
-      'Mapa',
-      'Practicar',
+      'Tarjetas',
+      'Estructuras',
       'Progreso',
       'Ranking',
       'Perfil',

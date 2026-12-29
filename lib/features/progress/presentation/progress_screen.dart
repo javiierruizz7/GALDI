@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:galdi/core/art/sea_style.dart';
+import 'package:galdi/core/art/level_style.dart';
 import 'package:galdi/core/theme/palette.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 
 const _monthNames = [
   'enero',
@@ -19,7 +19,7 @@ const _monthNames = [
   'diciembre',
 ];
 
-/// Palabras aprendidas por mar, calendario de días practicados y racha.
+/// Palabras aprendidas por nivel, calendario de días practicados y racha.
 class ProgressScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -43,12 +43,12 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
   void _show(DateTime month) {
     _month = month;
     final last = DateTime(month.year, month.month + 1, 0);
-    _days = ref.read(mapRepositoryProvider).practiceDays(month, last);
+    _days = ref.read(progressRepositoryProvider).practiceDays(month, last);
   }
 
   @override
   Widget build(BuildContext context) {
-    final map = ref.watch(worldMapProvider).value;
+    final sections = ref.watch(sectionsProvider).value;
     final streak = ref.watch(streakProvider).value;
     return Scaffold(
       appBar: AppBar(title: const Text('Progreso')),
@@ -71,17 +71,17 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 8),
-          if (map != null)
-            for (final sea in map.seas)
+          if (sections != null)
+            for (final level in sections.levels)
               Padding(
-                key: Key('sea-bar-${sea.cefr}'),
+                key: Key('level-bar-${level.value}'),
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
                   children: [
                     SizedBox(
                       width: 64,
                       child: Text(
-                        'Mar ${sea.cefr}',
+                        'Nivel ${level.value}',
                         style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
@@ -89,15 +89,17 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(99),
                         child: LinearProgressIndicator(
-                          value: sea.total == 0 ? 0 : sea.learned / sea.total,
+                          value: level.total == 0
+                              ? 0
+                              : level.learned / level.total,
                           minHeight: 14,
-                          color: SeaStyle.forCefr(sea.cefr).water,
+                          color: levelColor(level.value),
                           backgroundColor: const Color(0x1A000000),
                         ),
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Text('${sea.learned} / ${sea.total}'),
+                    Text('${level.learned} / ${level.total}'),
                   ],
                 ),
               ),

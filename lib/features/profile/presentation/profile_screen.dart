@@ -10,11 +10,11 @@ import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/game/domain/achievements.dart';
 import 'package:galdi/features/game/domain/levels.dart';
 import 'package:galdi/features/game/domain/unlocks.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
 import 'package:galdi/features/profile/presentation/credits_screen.dart';
 import 'package:galdi/features/profile/presentation/identity_widgets.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:go_router/go_router.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -23,7 +23,7 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(currentProfileProvider).value;
-    final map = ref.watch(worldMapProvider).value;
+    final sections = ref.watch(sectionsProvider).value;
     final streak = ref.watch(streakProvider).value;
     final theme = ref.watch(themeModeProvider);
     final player = ref.watch(playerProvider).value;
@@ -31,9 +31,9 @@ class ProfileScreen extends ConsumerWidget {
     if (profile == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final sea = map?.next?.cefr ?? profile.startLevel ?? 'A1';
-    final learned = map?.islands.fold<int>(0, (s, i) => s + i.learned) ?? 0;
-    final mastered = map?.islands.fold<int>(0, (s, i) => s + i.mastered) ?? 0;
+    final level = ref.watch(currentLevelProvider) ?? profile.startLevel ?? 'A1';
+    final learned = sections?.learned ?? 0;
+    final mastered = sections?.mastered ?? 0;
     final nick = profile.nickname ?? '';
     return Scaffold(
       appBar: AppBar(title: const Text('Perfil')),
@@ -65,7 +65,7 @@ class ProfileScreen extends ConsumerWidget {
             ],
           ),
           Text(
-            'navegando en $sea',
+            'aprendiendo inglés $level',
             textAlign: TextAlign.center,
             style: const TextStyle(color: Palette.muted),
           ),

@@ -3,9 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/flashcards/domain/word_register.dart';
+import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/practice/data/practice_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/practice/presentation/practice_screen.dart';
+import 'package:galdi/features/profile/data/profile_repository.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/domain/session_card.dart';
 
@@ -14,6 +17,7 @@ import '../../../helpers/fakes.dart';
 void main() {
   late FakePracticeRepository repo;
   late FakeSpeaker speaker;
+  late FakeProgressRepository progress;
 
   VocabEntry word(int id) => VocabEntry(
     conceptId: id,
@@ -26,6 +30,14 @@ void main() {
 
   setUp(() {
     speaker = FakeSpeaker();
+    progress = FakeProgressRepository([
+      level('A1', seen: 20, learned: 9, due: 4),
+      section('food', label: 'Comida', seen: 12, learned: 8, due: 4),
+      section('noun', kind: FilterKind.pos, total: 15),
+      level('A2', total: 30, due: 2),
+      section('home', cefr: 'A2', label: 'Casa', total: 10),
+      section('food', cefr: 'A2', label: 'Comida', total: 7, learned: 1),
+    ]);
     repo = FakePracticeRepository()
       ..options = const [
         FilterOption(
@@ -62,24 +74,127 @@ void main() {
       ..words = [for (var i = 1; i <= 12; i++) word(i)];
   });
 
-  Future<Navigations> pump(WidgetTester tester) async => await pumpRouted(
-    tester,
-    const PracticeScreen(),
-    size: const Size(420, 1400),
-    overrides: [
-      practiceRepositoryProvider.overrideWithValue(repo),
-      speakerProvider.overrideWithValue(speaker),
-      prefsProvider.overrideWithValue(
-        await fakePrefs({
-          'flutter.last_mode': 'text',
-          'flutter.last_count': 10,
-        }),
-      ),
-    ],
-  );
+  Future<Navigations> pump(WidgetTester tester, {String? view}) async {
+    final nav = await pumpRouted(
+      tester,
+      const PracticeScreen(),
+      size: const Size(420, 1400),
+      overrides: [
+        practiceRepositoryProvider.overrideWithValue(repo),
+        progressRepositoryProvider.overrideWithValue(progress),
+        profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
+        gameRepositoryProvider.overrideWithValue(
+          FakeGameRepository()
+            ..playerInfo = const PlayerInfo(
+              xpTotal: 340,
+              xpWeek: 40,
+              achievements: {},
+            ),
+        ),
+        speakerProvider.overrideWithValue(speaker),
+        prefsProvider.overrideWithValue(
+          await fakePrefs({
+            'flutter.last_mode': 'text',
+            'flutter.last_count': 10,
+          }),
+        ),
+      ],
+    );
+    if (view != null) {
+      await tester.tap(find.text(view));
+      await tester.pumpAndSettle();
+    }
+    return nav;
+  }
+
+  group('secciones', () {
+    testWidgets('barra superior: nick, nivel de juego y racha', (tester) async {
+      await pump(tester);
+      expect(find.text('@marinera'), findsOneWidget);
+      expect(find.text('Nv 3'), findsOneWidget);
+      expect(find.byTooltip('Racha'), findsOneWidget);
+    });
+
+    testWidgets('abre en el nivel del usuario, con sus temas', (tester) async {
+      await pump(tester);
+      // A1 ya está visto entero: toca A2.
+      expect(find.text('Casa'), findsOneWidget);
+      expect(find.text('1 de 7 aprendidas'), findsOneWidget);
+      expect(find.text('Sustantivos'), findsNothing);
+      await tester.tap(find.byKey(const Key('level-A1')));
+      await tester.pumpAndSettle();
+      expect(find.text('Casa'), findsNothing);
+      expect(find.text('8 de 20 aprendidas'), findsOneWidget);
+      expect(find.text('Sustantivos'), findsOneWidget);
+    });
+
+    testWidgets('«Todos» suma los niveles de cada tema', (tester) async {
+      await pump(tester);
+      await tester.tap(find.byKey(const Key('level-all')));
+      await tester.pumpAndSettle();
+      expect(find.text('Comida'), findsOneWidget);
+      expect(find.text('9 de 27 aprendidas'), findsOneWidget);
+    });
+
+    testWidgets('elegir una sección practica ese tema y nivel', (tester) async {
+      final nav = await pump(tester);
+      await tester.tap(find.byKey(const Key('section-home')));
+      await tester.pumpAndSettle();
+      expect(find.text('Casa · A2'), findsOneWidget);
+      await tester.tap(find.text('30'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Practicar'));
+      await tester.pumpAndSettle();
+      final (path, extra) = nav.pushed.single;
+      expect(path, '/session');
+      final r = extra! as PracticeRequest;
+      expect(r.filter, const PracticeFilter(levels: {'A2'}, topics: {'home'}));
+      expect(r.count, 30);
+      expect(r.mode, AnswerMode.text);
+      expect(r.section?.label, 'Casa');
+    });
+
+    testWidgets('una sección por tipo de palabra', (tester) async {
+      final nav = await pump(tester);
+      await tester.tap(find.byKey(const Key('level-A1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('section-noun')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Practicar'));
+      await tester.pumpAndSettle();
+      final r = nav.pushed.single.$2! as PracticeRequest;
+      expect(r.filter, const PracticeFilter(levels: {'A1'}, pos: {'noun'}));
+    });
+
+    testWidgets('repaso del día con lo pendiente', (tester) async {
+      final nav = await pump(tester);
+      expect(find.text('6 palabras por repasar'), findsOneWidget);
+      await tester.tap(find.text('Empezar'));
+      await tester.pumpAndSettle();
+      final r = nav.pushed.single.$2! as ReviewRequest;
+      expect(r.count, 10);
+      expect(r.mode, AnswerMode.text);
+    });
+
+    testWidgets('error al cargar: «Reintentar»', (tester) async {
+      progress.error = Exception('sin red');
+      await pump(tester);
+      progress.error = null;
+      await tester.tap(find.text('Reintentar'));
+      await tester.pumpAndSettle();
+      expect(progress.loads, 2);
+      expect(find.text('Casa'), findsOneWidget);
+    });
+
+    testWidgets('sin contenido lo dice', (tester) async {
+      progress.rows = [];
+      await pump(tester);
+      expect(find.text('Aún no hay vocabulario'), findsOneWidget);
+    });
+  });
 
   testWidgets('«General» practica todo el vocabulario', (tester) async {
-    final nav = await pump(tester);
+    final nav = await pump(tester, view: 'A medida');
     expect(find.text('Todo el vocabulario · 100 palabras'), findsOneWidget);
     await tester.tap(find.text('Practicar todo'));
     await tester.pumpAndSettle();
@@ -92,7 +207,7 @@ void main() {
   });
 
   testWidgets('con un tema, practica ese tema', (tester) async {
-    final nav = await pump(tester);
+    final nav = await pump(tester, view: 'A medida');
     await tester.tap(find.text('Casa (12)'));
     await tester.pumpAndSettle();
     expect(find.text('12 palabras con estos filtros'), findsOneWidget);
@@ -104,7 +219,7 @@ void main() {
 
   testWidgets('filtro sin palabras: aviso y botón desactivado', (tester) async {
     repo.words = [];
-    final nav = await pump(tester);
+    final nav = await pump(tester, view: 'A medida');
     await tester.tap(find.text('A2 (40)'));
     await tester.pumpAndSettle();
     expect(find.text('No hay palabras con estos filtros'), findsOneWidget);
@@ -116,7 +231,7 @@ void main() {
   testWidgets('tipos con nombre en español; «phrase» son expresiones', (
     tester,
   ) async {
-    await pump(tester);
+    await pump(tester, view: 'A medida');
     expect(find.text('Sustantivos (90)'), findsOneWidget);
     expect(find.text('Expresiones e idioms (10)'), findsOneWidget);
   });

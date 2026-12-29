@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:galdi/core/art/island_art.dart';
-import 'package:galdi/core/art/sea_style.dart';
 import 'package:galdi/core/theme/palette.dart';
-import 'package:galdi/features/map/domain/island_phase.dart';
 import 'package:galdi/features/session/presentation/postcard.dart';
 
-/// Paso 4: tres páginas (mapa, postal, sellos) con «Saltar».
+/// Paso 4: tres páginas (tarjetas, postal, sellos) con «Saltar».
 class TutorialStep extends StatefulWidget {
   const new({required this.onDone, super.key});
 
@@ -21,14 +18,10 @@ class _TutorialStepState extends State<TutorialStep> {
 
   static final _content = <(Widget, String, String)>[
     (
-      IslandArt(
-        phase: IslandPhase.houses,
-        sea: SeaStyle.forCefr('A1'),
-        topicIcon: 'food',
-      ),
-      'El mapa',
-      'Cada mar es un nivel; cada archipiélago, un tema; cada isla, unas 20 '
-          'palabras. Cuanto más aprendes, más crece la isla.',
+      const Icon(Icons.style, size: 90, color: Palette.ocean),
+      'Tus tarjetas',
+      'Elige nivel y tema, o haz el repaso del día. En «Estructuras» tienes '
+          'la gramática de cada nivel explicada con ejemplos.',
     ),
     (
       const Icon(Icons.mail_outline, size: 90, color: Palette.ocean),

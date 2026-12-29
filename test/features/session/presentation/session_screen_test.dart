@@ -6,8 +6,8 @@ import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
-import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
+import 'package:galdi/features/progress/data/progress_repository.dart';
 import 'package:galdi/features/session/data/session_repository.dart';
 import 'package:galdi/features/session/data/speaker.dart';
 import 'package:galdi/features/session/data/speech_input.dart';
@@ -47,7 +47,7 @@ void main() {
       sessionRepositoryProvider.overrideWithValue(repo),
       speechInputProvider.overrideWithValue(speech),
       speakerProvider.overrideWithValue(speaker),
-      mapRepositoryProvider.overrideWithValue(FakeMapRepository()),
+      progressRepositoryProvider.overrideWithValue(FakeProgressRepository()),
       prefsProvider.overrideWithValue(
         await fakePrefs({'flutter.sound_on': soundOn}),
       ),
@@ -70,8 +70,8 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    expect(repo.calls.first, 'review:20:null');
-    expect(repo.calls, contains('start:review:null'));
+    expect(repo.calls.first, 'review:20');
+    expect(repo.calls, contains('start:review'));
     expect(find.text('la manzana'), findsOneWidget);
     expect(find.text('Dilo en inglés'), findsOneWidget);
     expect(find.text('0 / 5'), findsOneWidget);
@@ -227,9 +227,9 @@ void main() {
     final nav = await pump(tester);
     expect(find.text('Nada que repasar ahora'), findsOneWidget);
     expect(repo.calls.where((c) => c.startsWith('start')), isEmpty);
-    await tester.tap(find.text('Volver al mapa'));
+    await tester.tap(find.text('Volver a las tarjetas'));
     await tester.pumpAndSettle();
-    expect(nav.pushed.single.$1, '/map');
+    expect(nav.pushed.single.$1, '/practice');
   });
 
   testWidgets('salir mientras escucha apaga el micrófono', (tester) async {
@@ -302,7 +302,7 @@ void main() {
       ),
     );
     expect(repo.calls.first, 'practice:10:A1:home:');
-    expect(repo.calls, contains('start:practice:null'));
+    expect(repo.calls, contains('start:practice'));
     expect(find.text('la manzana'), findsOneWidget);
   });
 }
