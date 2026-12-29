@@ -42,3 +42,5 @@ Desarrolla el apartado «Contenido» de `2026-12-09-app-idiomas-design.md`. El a
 4. **Ejemplos y registro** (2026-12-29): frase de ejemplo en todos los verbos, adjetivos, adverbios, preposiciones y
    conjunciones de B2 y C1, y en sus idioms salvo los refranes, que ya son frases. Los sustantivos quedan en su mayoría
    sin ejemplo. Las conjunciones indican su registro: formal, informal o indiferente (`lexemes.register`).
+5. **Más ejemplos** (2026-12-29): 1500 frases nuevas. A1 y A2 quedan completos; en B1, lo gramatical, los idioms, los
+   adverbios y parte de los verbos. En total, 4782 de 7946 palabras tienen ejemplo.

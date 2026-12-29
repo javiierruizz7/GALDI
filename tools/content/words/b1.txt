@@ -30,11 +30,11 @@ divorciarse = get divorced, divorce : Se divorciaron el año pasado. / They got 
 romper (con la pareja) = break up, split up : Hemos roto. / We've broken up.
 enamorarse = fall in love : Se enamoraron en París. / They fell in love in Paris.
 comprometerse (para casarse) = get engaged : Se han comprometido. / They've got engaged.
-cuidar niños (por horas) = babysit
+cuidar niños (por horas) = babysit : Los viernes cuido niños para mis vecinos. / I babysit for my neighbors on Fridays.
 adoptar = adopt : Adoptaron un perro. / They adopted a dog.
 salir con (alguien) = go out with, date : Sale con un compañero de clase. / She's going out with a classmate.
-heredar = inherit
-reconciliarse = make up, reconcile
+heredar = inherit : Heredó la casa de su abuela. / She inherited her grandmother's house.
+reconciliarse = make up, reconcile : Discutieron, pero se reconciliaron al día siguiente. / They argued, but they made up the next day.
 
 [family B1 adjective]
 divorciado = divorced
@@ -88,14 +88,14 @@ el sacacorchos = corkscrew
 [food B1 verb]
 derretirse = melt : El helado se está derritiendo. / The ice cream is melting.
 remover = stir : Remueve la sopa. / Stir the soup.
-picar (carne o verdura) = chop
-pelar (fruta) = peel
-rallar = grate
-asar a la parrilla = grill
-consumir = consume
+picar (carne o verdura) = chop : Pica la cebolla muy fina. / Chop the onion very finely.
+pelar (fruta) = peel : Pela las patatas antes de cocerlas. / Peel the potatoes before you boil them.
+rallar = grate : Ralla un poco de queso sobre la pasta. / Grate some cheese over the pasta.
+asar a la parrilla = grill : Vamos a asar el pescado a la parrilla. / We're going to grill the fish.
+consumir = consume : Este coche consume poca gasolina. / This car consumes very little gas.
 calentar = heat, heat up, warm up : Calienta la leche. / Heat the milk.
 poner la mesa = set the table, lay the table : Pon la mesa, por favor. / Set the table, please.
-fregar los platos = wash the dishes, do the dishes, wash up, do the washing-up
+fregar los platos = wash the dishes, do the dishes, wash up, do the washing-up : Hoy te toca fregar los platos. / It's your turn to wash the dishes today.
 
 [food B1 adjective]
 maduro (fruta) = ripe
@@ -134,12 +134,12 @@ el probador = fitting room, changing room
 el armario empotrado = built-in wardrobe, built-in closet
 
 [clothes B1 verb]
-desvestirse = undress, get undressed
+desvestirse = undress, get undressed : Se desvistió y se metió en la ducha. / He undressed and got into the shower.
 abrochar = fasten, button, button up, do up : Abróchense los cinturones. / Fasten your seat belts.
 combinar con (ropa) = match, go with : Esos zapatos combinan con el bolso. / Those shoes match the bag.
-encoger = shrink
+encoger = shrink : Mi jersey encogió en la lavadora. / My sweater shrank in the washing machine.
 planchar = iron : Odio planchar. / I hate ironing.
-hacer punto = knit
+hacer punto = knit : Mi abuela me enseñó a hacer punto. / My grandmother taught me to knit.
 
 [clothes B1 adjective]
 elegante = elegant, stylish, smart
@@ -191,18 +191,18 @@ la gotera = leak
 la jaula = cage
 
 [home B1 verb]
-decorar = decorate
-amueblar = furnish
-barrer = sweep
-quitar el polvo = dust
-enchufar = plug in
-desenchufar = unplug
+decorar = decorate : Decoramos el árbol en diciembre. / We decorate the tree in December.
+amueblar = furnish : Amueblar un piso cuesta mucho dinero. / It costs a lot of money to furnish an apartment.
+barrer = sweep : Barre el suelo de la cocina. / Sweep the kitchen floor.
+quitar el polvo = dust : Quito el polvo a los muebles cada semana. / I dust the furniture every week.
+enchufar = plug in : Enchufa el cargador, por favor. / Plug in the charger, please.
+desenchufar = unplug : Desenchufa la plancha antes de salir. / Unplug the iron before you leave.
 cerrar con llave = lock : ¿Has cerrado la puerta con llave? / Did you lock the door?
-instalarse (en una casa) = settle in, move in
-instalar = install
-deshacer la maleta = unpack
-desatar (un nudo) = untie, undo
-pegar (con pegamento) = glue, stick
+instalarse (en una casa) = settle in, move in : ¿Ya os habéis instalado en la casa nueva? / Have you settled in to your new house yet?
+instalar = install : Tengo que instalar el programa. / I have to install the program.
+deshacer la maleta = unpack : Deshice la maleta nada más llegar. / I unpacked as soon as I arrived.
+desatar (un nudo) = untie, undo : No puedo desatar este nudo. / I can't untie this knot.
+pegar (con pegamento) = glue, stick : Pega las dos piezas y espera una hora. / Glue the two pieces and wait an hour.
 
 [home B1 adjective]
 desordenado = messy, untidy : Tu habitación está desordenada. / Your room is messy.
@@ -213,7 +213,7 @@ sin hogar = homeless
 de al lado (casa) = next-door
 
 [home B1 adverb]
-bajo techo = indoors
+bajo techo = indoors : Si llueve, comeremos bajo techo. / If it rains, we'll eat indoors.
 al aire libre = outdoors, in the open air : Me gusta comer al aire libre. / I like eating outdoors.
 
 [school B1 noun]
@@ -261,20 +261,20 @@ los apuntes = notes : ¿Me dejas tus apuntes? / Can I borrow your notes?
 
 [school B1 verb]
 asistir (a clase, a un acto) = attend : Asistí a la reunión. / I attended the meeting.
-matricularse = enroll, enrol, register, sign up
-memorizar = memorize, memorise, learn by heart
-resumir = summarize, summarise, sum up
-subrayar = underline
+matricularse = enroll, enrol, register, sign up : Me he matriculado en un curso de francés. / I've enrolled in a French course.
+memorizar = memorize, memorise, learn by heart : Memoriza diez palabras cada día. / Memorize ten words every day.
+resumir = summarize, summarise, sum up : Resume el texto en tres frases. / Summarize the text in three sentences.
+subrayar = underline : Subraya las palabras que no conozcas. / Underline the words you don't know.
 buscar (en el diccionario) = look up : Búscalo en el diccionario. / Look it up in the dictionary.
-educar = educate
-calcular = calculate
-sumar = add up, add
-restar = subtract
-multiplicar = multiply
+educar = educate : No es fácil educar a los niños. / It isn't easy to educate children.
+calcular = calculate : Calcula el precio total. / Calculate the total price.
+sumar = add up, add : Suma todos los números. / Add up all the numbers.
+restar = subtract : Resta cinco de veinte. / Subtract five from twenty.
+multiplicar = multiply : Multiplica seis por siete. / Multiply six by seven.
 entregar (los deberes) = hand in, turn in : Entregad los deberes el lunes. / Hand in your homework on Monday.
 hacer un examen = take an exam, sit an exam, take a test : Mañana hago un examen. / I'm taking an exam tomorrow.
-investigar (estudiar un tema) = research, do research
-hacer novillos = skip school, play truant, skip class
+investigar (estudiar un tema) = research, do research : Está investigando la historia de su familia. / She's researching her family's history.
+hacer novillos = skip school, play truant, skip class : Lo castigaron por hacer novillos. / He was punished for skipping school.
 
 [travel B1 noun]
 el destino (de un viaje) = destination : ¿Cuál es su destino? / What is your destination?
@@ -326,39 +326,39 @@ el billete de ida y vuelta = round-trip ticket, return ticket : Un billete de id
 el muelle (del puerto) = pier, dock
 
 [travel B1 verb]
-partir (salir de viaje) = depart, set off, leave
-facturar (el equipaje) = check in
+partir (salir de viaje) = depart, set off, leave : El tren parte a mediodía. / The train departs at noon.
+facturar (el equipaje) = check in : Hay que facturar dos horas antes del vuelo. / You have to check in two hours before the flight.
 dejar el hotel = check out : Tenemos que dejar el hotel a las doce. / We have to check out at twelve.
-embarcar = board
+embarcar = board : Los pasajeros ya pueden embarcar. / Passengers can now board.
 cancelar = cancel, call off : Han cancelado el vuelo. / The flight has been cancelled.
-hacer autostop = hitchhike
-adelantar (a otro coche) = overtake, pass
-frenar = brake, slow down
-chocar (un coche) = crash
+hacer autostop = hitchhike : Cruzaron Francia haciendo autostop. / They hitchhiked across France.
+adelantar (a otro coche) = overtake, pass : Es peligroso adelantar en una curva. / It's dangerous to overtake on a curve.
+frenar = brake, slow down : Frenó para no atropellar al gato. / She braked so as not to hit the cat.
+chocar (un coche) = crash : El coche chocó contra un muro. / The car crashed into a wall.
 averiarse = break down : El coche se averió en la autopista. / The car broke down on the highway.
 quedarse sin (gasolina, tiempo) = run out of : Nos hemos quedado sin gasolina. / We've run out of gas.
-llevar a (alguien) en coche = give a ride, give a lift, give someone a ride, give someone a lift
-recorrer = travel around, tour
+llevar a (alguien) en coche = give a ride, give a lift, give someone a ride, give someone a lift : ¿Puedes llevarme en coche a la estación? / Can you give me a ride to the station?
+recorrer = travel around, tour : Queremos recorrer Asia durante un año. / We want to travel around Asia for a year.
 hacer turismo = go sightseeing : Hicimos turismo por Praga. / We went sightseeing in Prague.
-acelerar = accelerate, speed up
-retrasar = delay
+acelerar = accelerate, speed up : No aceleres cuando el semáforo está en amarillo. / Don't accelerate when the light is yellow.
+retrasar = delay : La nieve retrasó nuestro vuelo. / The snow delayed our flight.
 despedirse = say goodbye : Me despedí de todos. / I said goodbye to everyone.
 
 [travel B1 adverb]
-a bordo = on board, aboard
-en el extranjero = abroad, overseas
-directamente = directly, straight
+a bordo = on board, aboard : Hay doscientos pasajeros a bordo. / There are two hundred passengers on board.
+en el extranjero = abroad, overseas : Quiere estudiar en el extranjero. / She wants to study abroad.
+directamente = directly, straight : Habla directamente con el jefe. / Talk directly to the boss.
 
 [basics B1 conjunction]
 a menos que = unless : No iré a menos que vengas. / I won't go unless you come.
 siempre que (cada vez) = whenever : Ven siempre que quieras. / Come whenever you want.
 si (o no) = whether : No sé si vendrá. / I don't know whether he'll come.
 tan pronto como = as soon as : Te llamaré tan pronto como llegue. / I'll call you as soon as I arrive.
-con tal de que = as long as, provided [formal], provided that [formal], providing [formal]
+con tal de que = as long as, provided [formal], provided that [formal], providing [formal] : Puedes ir con tal de que vuelvas pronto. / You can go as long as you come back early.
 para que = so that, so [informal] : Habla alto para que te oigan. / Speak up so that they can hear you.
-ya que = since, as [formal], given that [formal]
-dondequiera que = wherever
-aun así = even so, still #evenso
+ya que = since, as [formal], given that [formal] : Ya que estás aquí, ayúdame. / Since you're here, help me.
+dondequiera que = wherever : Te seguiré dondequiera que vayas. / I'll follow you wherever you go.
+aun así = even so, still #evenso : Estaba cansada; aun así, terminó el trabajo. / She was tired; even so, she finished the work.
 
 [basics B1 preposition]
 según = according to : Según Ana, es gratis. / According to Ana, it's free.
@@ -366,47 +366,47 @@ debido a = because of, due to, owing to : Se canceló debido a la lluvia. / It w
 a pesar de = despite, in spite of : Salimos a pesar del frío. / We went out despite the cold.
 en vez de = instead of, rather than : Tomé té en vez de café. / I had tea instead of coffee.
 incluido = including : Somos cinco, incluido el bebé. / There are five of us, including the baby.
-gracias a = thanks to
-en cuanto a = regarding, as for, concerning
-en medio de = in the middle of
-en nombre de = on behalf of
-además de = in addition to, besides, as well as
+gracias a = thanks to : Gracias a ti, llegamos a tiempo. / Thanks to you, we arrived on time.
+en cuanto a = regarding, as for, concerning : Tengo una pregunta en cuanto al precio. / I have a question regarding the price.
+en medio de = in the middle of : Se paró en medio de la calle. / He stopped in the middle of the street.
+en nombre de = on behalf of : Hablo en nombre de todo el equipo. / I'm speaking on behalf of the whole team.
+además de = in addition to, besides, as well as : Además de inglés, habla chino. / In addition to English, she speaks Chinese.
 por (cada uno) = per : Cincuenta kilómetros por hora. / Fifty kilometers per hour.
 
 [basics B1 pronoun]
-quienquiera = whoever
+quienquiera = whoever : Quienquiera que lo haya roto debe pagarlo. / Whoever broke it must pay for it.
 lo que sea = whatever : Come lo que sea. / Eat whatever you want.
-uno mismo = oneself
+uno mismo = oneself : Es importante creer en uno mismo. / It's important to believe in oneself.
 
 [basics B1 determiner]
-cualquiera de los dos = either
-ninguno de los dos = neither
-mucho (de sobra) = plenty of
+cualquiera de los dos = either : Cualquiera de los dos días me va bien. / Either day is fine with me.
+ninguno de los dos = neither : Ninguno de los dos equipos marcó. / Neither team scored.
+mucho (de sobra) = plenty of : No corras, tenemos mucho tiempo. / Don't rush, we have plenty of time.
 
 [basics B1 adverb]
 de lo contrario = otherwise, or else : Date prisa; de lo contrario, llegaremos tarde. / Hurry up; otherwise we'll be late.
-de alguna manera = somehow
-en particular = in particular
-en general = in general, generally, overall
-ligeramente = slightly
-altamente = highly
-absolutamente = absolutely
-definitivamente = definitely
-obviamente = obviously
-naturalmente = naturally
+de alguna manera = somehow : De alguna manera, lo consiguió. / Somehow, he managed to do it.
+en particular = in particular : ¿Buscas algo en particular? / Are you looking for anything in particular?
+en general = in general, generally, overall : En general, estoy contento con el resultado. / In general, I'm happy with the result.
+ligeramente = slightly : Hoy hace ligeramente más frío. / It's slightly colder today.
+altamente = highly : Es un producto altamente recomendable. / It's a highly recommended product.
+absolutamente = absolutely : Es absolutamente imposible. / It's absolutely impossible.
+definitivamente = definitely : Definitivamente voy a volver. / I'm definitely coming back.
+obviamente = obviously : Obviamente, está enfadado. / He's obviously angry.
+naturalmente = naturally : Naturalmente, estábamos preocupados. / Naturally, we were worried.
 sinceramente = honestly, sincerely, frankly : Sinceramente, no me gusta. / Honestly, I don't like it.
-curiosamente = curiously, oddly enough, funnily enough
-sorprendentemente = surprisingly
-increíblemente = incredibly
-relativamente = relatively
+curiosamente = curiously, oddly enough, funnily enough : Curiosamente, nadie se dio cuenta. / Curiously, nobody noticed.
+sorprendentemente = surprisingly : El hotel es sorprendentemente barato. / The hotel is surprisingly cheap.
+increíblemente = incredibly : Es increíblemente rápida. / She's incredibly fast.
+relativamente = relatively : El examen fue relativamente fácil. / The exam was relatively easy.
 aproximadamente = approximately, roughly, about : Cuesta aproximadamente cien euros. / It costs approximately a hundred euros.
 personalmente = personally : Personalmente, prefiero el tren. / Personally, I prefer the train.
-por suerte = luckily, fortunately
-o sea = I mean, that is
-por un lado = on the one hand
+por suerte = luckily, fortunately : Por suerte, tenía un paraguas. / Luckily, I had an umbrella.
+o sea = I mean, that is : Es caro, o sea, no puedo pagarlo. / It's expensive. I mean, I can't afford it.
+por un lado = on the one hand : Por un lado, es barato; por otro, está lejos. / On the one hand, it's cheap; on the other, it's far away.
 por otro lado = on the other hand : Es caro; por otro lado, es muy bueno. / It's expensive; on the other hand, it's very good.
-por lo general = as a rule, usually, generally
-como mucho = at most
+por lo general = as a rule, usually, generally : Por lo general, no trabajo los sábados. / As a rule, I don't work on Saturdays.
+como mucho = at most : Tardaré una hora como mucho. / It'll take me an hour at most.
 tampoco = either, neither : Yo tampoco lo sé. / I don't know either.
 
 [basics B1 verb]
@@ -437,24 +437,24 @@ la Nochebuena = Christmas Eve
 [time B1 adverb]
 finalmente (tras un tiempo) = eventually, in the end : Finalmente encontró trabajo. / Eventually he found a job.
 actualmente = currently, at the moment, at present : Actualmente vivo en Lyon. / I currently live in Lyon.
-con frecuencia = frequently, often
-ocasionalmente = occasionally
-constantemente = constantly
-continuamente = continuously, continually
+con frecuencia = frequently, often : Los trenes pasan con frecuencia. / The trains run frequently.
+ocasionalmente = occasionally : Ocasionalmente comemos fuera. / We occasionally eat out.
+constantemente = constantly : Mira el móvil constantemente. / He's constantly looking at his phone.
+continuamente = continuously, continually : Llovió continuamente durante tres días. / It rained continuously for three days.
 al principio = at first, initially, in the beginning : Al principio no me gustaba. / At first I didn't like it.
-en breve = shortly
-repetidamente = repeatedly
-anualmente = annually, yearly, every year
-después (más tarde) = afterwards, afterward, later on
+en breve = shortly : El doctor le atenderá en breve. / The doctor will see you shortly.
+repetidamente = repeatedly : Se lo he dicho repetidamente. / I've told him repeatedly.
+anualmente = annually, yearly, every year : El festival se celebra anualmente. / The festival is held annually.
+después (más tarde) = afterwards, afterward, later on : Cenamos y después dimos un paseo. / We had dinner and went for a walk afterwards.
 con antelación = in advance, beforehand : Reserva con antelación. / Book in advance.
-al mismo tiempo = at the same time, simultaneously
-de antemano = beforehand, in advance
-para entonces = by then, by that time
+al mismo tiempo = at the same time, simultaneously : No puedes comer y hablar al mismo tiempo. / You can't eat and talk at the same time.
+de antemano = beforehand, in advance : Avísame de antemano si no vienes. / Let me know beforehand if you're not coming.
+para entonces = by then, by that time : Llegué a las diez, pero para entonces ya se había ido. / I got there at ten, but by then she had left.
 de ahora en adelante = from now on : De ahora en adelante seré puntual. / From now on I'll be punctual.
-el otro día = the other day
+el otro día = the other day : Vi a tu hermana el otro día. / I saw your sister the other day.
 pasado mañana = the day after tomorrow : Nos vemos pasado mañana. / See you the day after tomorrow.
-anteayer = the day before yesterday
-en punto = o'clock, sharp, on the dot
+anteayer = the day before yesterday : Volvimos de Francia anteayer. / We got back from France the day before yesterday.
+en punto = o'clock, sharp, on the dot : La reunión empieza a las nueve en punto. / The meeting starts at nine o'clock.
 
 [time B1 adjective]
 actual = current, present : Mi trabajo actual está bien. / My current job is fine.
@@ -525,30 +525,30 @@ el moratón = bruise
 la quemadura de sol = sunburn
 
 [body B1 verb]
-curar = cure
-sanar (una herida) = heal
-afeitarse = shave
+curar = cure : Aún no pueden curar esta enfermedad. / They still can't cure this disease.
+sanar (una herida) = heal : La herida tardará una semana en sanar. / The wound will take a week to heal.
+afeitarse = shave : Mi padre se afeita todas las mañanas. / My father shaves every morning.
 desmayarse = faint, pass out : Se desmayó por el calor. / She fainted from the heat.
-vomitar = vomit, throw up, be sick
-temblar = tremble, shake, shiver
+vomitar = vomit, throw up, be sick : El niño vomitó en el coche. / The boy vomited in the car.
+temblar = tremble, shake, shiver : Me tiemblan las manos cuando estoy nervioso. / My hands tremble when I'm nervous.
 tener frío = be cold : Tengo frío. / I'm cold.
-tener sueño = be sleepy
-hacer dieta = be on a diet, go on a diet, diet
-estirar = stretch
-ahogarse (en el agua) = drown
-atragantarse = choke
-parpadear = blink
-bostezar = yawn
+tener sueño = be sleepy : Tengo sueño porque dormí poco. / I'm sleepy because I didn't sleep much.
+hacer dieta = be on a diet, go on a diet, diet : No quiero postre, estoy haciendo dieta. / I don't want dessert, I'm on a diet.
+estirar = stretch : Estira las piernas antes de correr. / Stretch your legs before you run.
+ahogarse (en el agua) = drown : Casi se ahoga en el río. / He almost drowned in the river.
+atragantarse = choke : Se atragantó con un hueso de pollo. / She choked on a chicken bone.
+parpadear = blink : Hay demasiada luz y no dejo de parpadear. / It's too bright and I can't stop blinking.
+bostezar = yawn : Bostezó durante toda la clase. / He yawned all through the class.
 roncar = snore : Mi padre ronca mucho. / My father snores a lot.
 quedarse dormido = fall asleep : Me quedé dormido en el sofá. / I fell asleep on the sofa.
 echarse una siesta = take a nap, have a nap, nap : Voy a echarme una siesta. / I'm going to take a nap.
-tomar el sol = sunbathe
+tomar el sol = sunbathe : No tomes el sol sin crema. / Don't sunbathe without sunscreen.
 sufrir = suffer : Sufre dolores de cabeza. / He suffers from headaches.
-torcerse (el tobillo) = twist, sprain
-rascarse = scratch
+torcerse (el tobillo) = twist, sprain : Me torcí el tobillo jugando al tenis. / I twisted my ankle playing tennis.
+rascarse = scratch : No te rasques las picaduras. / Don't scratch your bites.
 tumbarse = lie down : Túmbate un rato. / Lie down for a while.
-inspirar (aire) = breathe in, inhale
-marearse = get dizzy, feel dizzy
+inspirar (aire) = breathe in, inhale : Inspira por la nariz. / Breathe in through your nose.
+marearse = get dizzy, feel dizzy : Me mareo en los barcos. / I get dizzy on boats.
 
 [body B1 adjective]
 pálido = pale
@@ -690,20 +690,20 @@ la oscuridad = darkness : Tiene miedo a la oscuridad. / He's afraid of the dark.
 la contaminación del aire = air pollution
 
 [nature B1 verb]
-cazar = hunt
-ladrar = bark
-picar (un insecto) = sting, bite
-rugir = roar
-cultivar = grow, cultivate #crops
+cazar = hunt : Los leones cazan de noche. / Lions hunt at night.
+ladrar = bark : El perro del vecino ladra toda la noche. / The neighbor's dog barks all night.
+picar (un insecto) = sting, bite : Me picó una abeja en el brazo. / A bee stung me on the arm.
+rugir = roar : Oímos rugir al león. / We heard the lion roar.
+cultivar = grow, cultivate #crops : Cultivan tomates en el jardín. / They grow tomatoes in their garden.
 regar = water : ¿Has regado las plantas? / Have you watered the plants?
-florecer = bloom, blossom, flower
-salir (el sol) = rise, come up
-ponerse (el sol) = set, go down
-contaminar = pollute
-conservar = conserve, preserve
+florecer = bloom, blossom, flower : Los cerezos florecen en primavera. / The cherry trees bloom in spring.
+salir (el sol) = rise, come up : En verano el sol sale muy temprano. / In the summer, the sun rises very early.
+ponerse (el sol) = set, go down : El sol se pone a las nueve. / The sun sets at nine.
+contaminar = pollute : Las fábricas contaminan el río. / The factories pollute the river.
+conservar = conserve, preserve : Tenemos que conservar los bosques. / We have to conserve the forests.
 desperdiciar = waste : No desperdicies el agua. / Don't waste water.
-poner en peligro = endanger, put in danger
-domesticar = tame, domesticate
+poner en peligro = endanger, put in danger : El humo pone en peligro nuestra salud. / Smoke endangers our health.
+domesticar = tame, domesticate : No es fácil domesticar un caballo salvaje. / It isn't easy to tame a wild horse.
 
 [nature B1 adjective]
 húmedo = damp, humid
@@ -797,21 +797,21 @@ el reencuentro = reunion : Un reencuentro de antiguos alumnos. / A class reunion
 
 [leisure B1 verb]
 derrotar = defeat, beat : Derrotaron al campeón. / They beat the champion.
-competir = compete
+competir = compete : Doce equipos compiten por el premio. / Twelve teams are competing for the prize.
 participar = participate, take part : Quiero participar en el concurso. / I want to take part in the contest.
-empatar = tie, draw #tie
-aplaudir = applaud, clap
-bucear = dive, scuba dive
+empatar = tie, draw #tie : Los dos equipos empataron a uno. / The two teams tied one to one.
+aplaudir = applaud, clap : Todos aplaudieron al final del concierto. / Everyone applauded at the end of the concert.
+bucear = dive, scuba dive : Aprendimos a bucear en Egipto. / We learned to dive in Egypt.
 apostar = bet : Te apuesto diez euros. / I bet you ten euros.
-entretener = entertain
-ensayar = rehearse
-componer = compose
+entretener = entertain : El mago entretuvo a los niños. / The magician entertained the children.
+ensayar = rehearse : Ensayamos la obra todos los jueves. / We rehearse the play every Thursday.
+componer = compose : Mozart compuso su primera obra a los cinco años. / Mozart composed his first piece at the age of five.
 apuntarse (a una actividad) = sign up, join #signup : Me he apuntado a yoga. / I've signed up for yoga.
 pasarlo bien = have a good time, have fun, enjoy yourself : ¡Pásalo bien! / Have a good time!
 quedar (con alguien) = meet up, hang out : Hemos quedado a las ocho. / We're meeting up at eight.
-hacer footing = go jogging, jog
-hacer senderismo = go hiking, hike
-batir un récord = break a record
+hacer footing = go jogging, jog : Hago footing antes de desayunar. / I go jogging before breakfast.
+hacer senderismo = go hiking, hike : El domingo hacemos senderismo en la sierra. / On Sunday we're going hiking in the mountains.
+batir un récord = break a record : La nadadora batió el récord del mundo. / The swimmer broke the world record.
 tener ganas de (que llegue algo) = look forward to : Tengo ganas de verte. / I'm looking forward to seeing you.
 
 [leisure B1 adjective]
@@ -867,24 +867,24 @@ el cariño = affection
 [feelings B1 verb]
 animarse = cheer up : ¡Anímate! / Cheer up!
 calmarse = calm down : ¡Cálmate! / Calm down!
-avergonzarse = be ashamed, feel ashamed
+avergonzarse = be ashamed, feel ashamed : Se avergüenza de lo que hizo. / He's ashamed of what he did.
 aburrirse = get bored, be bored : Me aburro. / I'm bored.
 decepcionar = disappoint, let down : No me decepciones. / Don't let me down.
-irritar = irritate
-fascinar = fascinate
-inspirar (dar ideas) = inspire
+irritar = irritate : Su voz me irrita. / His voice irritates me.
+fascinar = fascinate : Los planetas siempre me han fascinado. / Planets have always fascinated me.
+inspirar (dar ideas) = inspire : Su historia inspiró a mucha gente. / Her story inspired a lot of people.
 merecer = deserve : Te lo mereces. / You deserve it.
-envidiar = envy
-respetar = respect
+envidiar = envy : Envidio tu paciencia. / I envy your patience.
+respetar = respect : Respeto tu opinión. / I respect your opinion.
 perdonar = forgive : ¿Me perdonas? / Do you forgive me?
-insultar = insult
+insultar = insult : No me insultes. / Don't insult me.
 burlarse de = make fun of, laugh at, mock : No te burles de él. / Don't make fun of him.
 soportar (aguantar) = stand, bear, put up with #tolerate : No soporto el ruido. / I can't stand the noise.
-consolar = comfort, console
-temer = fear, be afraid of
-desear (querer con fuerza) = desire
+consolar = comfort, console : Intentó consolar al niño. / She tried to comfort the boy.
+temer = fear, be afraid of : Muchos temen perder su trabajo. / Many people fear losing their jobs.
+desear (querer con fuerza) = desire : Tiene todo lo que uno puede desear. / He has everything one could desire.
 tener miedo = be afraid, be scared : No tengas miedo. / Don't be afraid.
-arriesgarse = take a risk, take risks, risk it
+arriesgarse = take a risk, take risks, risk it : A veces hay que arriesgarse. / Sometimes you have to take a risk.
 atreverse = dare : No me atrevo a saltar. / I don't dare to jump.
 
 [feelings B1 adjective]
@@ -1077,14 +1077,14 @@ el marco = frame
 la etiqueta (de un producto) = label, tag
 
 [actions B1 verb]
-abandonar (un lugar, a alguien) = abandon
-absorber = absorb
-adaptarse = adapt, adjust
-afectar = affect
-alcanzar (a quien va delante) = catch up with, catch up
-apretar (un botón) = press, push
-apretar (con la mano) = squeeze
-arrastrar = drag
+abandonar (un lugar, a alguien) = abandon : Tuvieron que abandonar el barco. / They had to abandon the ship.
+absorber = absorb : La esponja absorbe el agua. / The sponge absorbs the water.
+adaptarse = adapt, adjust : Se adaptó rápido al nuevo colegio. / She adapted quickly to her new school.
+afectar = affect : El ruido afecta a mi sueño. / The noise affects my sleep.
+alcanzar (a quien va delante) = catch up with, catch up : Corre, todavía podemos alcanzarlos. / Run, we can still catch up with them.
+apretar (un botón) = press, push : Aprieta el botón rojo para empezar. / Press the red button to start.
+apretar (con la mano) = squeeze : Me apretó la mano con fuerza. / He squeezed my hand hard.
+arrastrar = drag : Arrastró la maleta por la calle. / She dragged her suitcase down the street.
 arrancar (una planta, un papel) = tear off, pull out
 rasgar = tear, rip
 apoyarse (en la pared) = lean
@@ -1827,22 +1827,22 @@ seguro (firme, protegido) = secure
 rápido (cambio, crecimiento) = rapid
 
 [basics B1 adverb]
-por consiguiente = consequently, thus, hence, as a result
-no obstante = nevertheless, nonetheless
-más lejos = farther, further
-cada vez más = increasingly, more and more
-seguramente = surely, most likely
-igualmente = equally, likewise
-típicamente = typically
-supuestamente = supposedly, allegedly
-a un lado = aside
+por consiguiente = consequently, thus, hence, as a result : No estudió y, por consiguiente, suspendió. / He didn't study and, consequently, he failed.
+no obstante = nevertheless, nonetheless : Fue un viaje duro; no obstante, lo disfrutamos. / It was a tough trip; nevertheless, we enjoyed it.
+más lejos = farther, further : No puedo caminar más lejos. / I can't walk any farther.
+cada vez más = increasingly, more and more : Es cada vez más difícil encontrar piso. / It's increasingly difficult to find an apartment.
+seguramente = surely, most likely : Seguramente sabes la respuesta. / Surely you know the answer.
+igualmente = equally, likewise : Los dos son igualmente importantes. / They're both equally important.
+típicamente = typically : Los inviernos aquí son típicamente suaves. / Winters here are typically mild.
+supuestamente = supposedly, allegedly : Supuestamente, el tren sale a las ocho. / The train supposedly leaves at eight.
+a un lado = aside : Se hizo a un lado para dejarme pasar. / He stepped aside to let me pass.
 ojalá (se espera) = hopefully : Ojalá haga sol mañana. / Hopefully it will be sunny tomorrow.
-en secreto = secretly, in secret
-en voz baja = quietly, in a low voice, softly
-correctamente = properly, correctly
-de forma segura = safely
-socialmente = socially
-violentamente = violently
+en secreto = secretly, in secret : Se casaron en secreto. / They got married secretly.
+en voz baja = quietly, in a low voice, softly : Habla en voz baja, el bebé duerme. / Speak quietly, the baby is asleep.
+correctamente = properly, correctly : La puerta no cierra correctamente. / The door doesn't close properly.
+de forma segura = safely : Llegaron a casa de forma segura. / They got home safely.
+socialmente = socially : No es socialmente aceptable. / It isn't socially acceptable.
+violentamente = violently : El perro reaccionó violentamente. / The dog reacted violently.
 
 [basics B1 conjunction]
 ni... ni = neither... nor [formal] : No bebe ni té ni café. / He drinks neither tea nor coffee.
