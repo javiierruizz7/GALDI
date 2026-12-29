@@ -13,6 +13,7 @@ import 'package:galdi/features/game/domain/unlocks.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/profile/data/profile_repository.dart';
 import 'package:galdi/features/profile/domain/vehicle.dart';
+import 'package:galdi/features/profile/presentation/credits_screen.dart';
 import 'package:galdi/features/profile/presentation/identity_widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -155,6 +156,13 @@ class ProfileScreen extends ConsumerWidget {
               style: TextStyle(color: Colors.red),
             ),
             onTap: () => _deleteAccount(context, ref, nick),
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('Créditos'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CreditsScreen()),
+            ),
           ),
         ],
       ),

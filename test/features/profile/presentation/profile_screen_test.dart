@@ -156,4 +156,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(nav.pushed.single.$1, '/passport');
   });
+
+  testWidgets('«Créditos» cita las fuentes del vocabulario', (tester) async {
+    await pump(tester);
+    await tester.scrollUntilVisible(find.text('Créditos'), 200);
+    await tester.tap(find.text('Créditos'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('CEFR-J Wordlist'), findsOneWidget);
+    expect(find.textContaining('Tokyo University'), findsOneWidget);
+    expect(find.textContaining('Carnegie Mellon University'), findsWidgets);
+    await tester.scrollUntilVisible(find.text('Licencias del software'), 200);
+    await tester.tap(find.text('Licencias del software'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LicensePage), findsOneWidget);
+  });
 }
