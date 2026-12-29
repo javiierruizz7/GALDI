@@ -300,7 +300,7 @@ más (en sumas) = plus : Dos más dos son cuatro. / Two plus two is four.
 más allá de = beyond
 
 [basics A2 conjunction]
-aunque (a pesar de que) = although, though, even though : Salí aunque llovía. / I went out although it was raining.
+aunque (a pesar de que) = although, though [informal], even though : Salí aunque llovía. / I went out although it was raining.
 mientras = while : Escucho música mientras cocino. / I listen to music while I cook.
 
 [basics A2 pronoun]
@@ -1218,12 +1218,12 @@ la fuente (origen) = source
 el estado (situación) = state
 
 [basics A2 conjunction]
-hasta que = until, till : Espera hasta que vuelva. / Wait until I come back.
-como (porque) = as, since, because : Como llovía, nos quedamos en casa. / As it was raining, we stayed home.
+hasta que = until, till [informal] : Espera hasta que vuelva. / Wait until I come back.
+como (porque) = as [formal], since, because : Como llovía, nos quedamos en casa. / As it was raining, we stayed home.
 tanto... como = both... and : Habla tanto inglés como francés. / She speaks both English and French.
 o... o = either... or : Puedes tomar o té o café. / You can have either tea or coffee.
 donde = where : Me quedo donde estoy. / I'll stay where I am.
 desde que = since #time : Vivo aquí desde que nací. / I've lived here since I was born.
 cada vez que = every time, whenever, each time : Sonríe cada vez que me ve. / He smiles every time he sees me.
-si no (o de lo contrario) = or else, otherwise : Corre, si no llegarás tarde. / Hurry up, or else you'll be late.
+si no (o de lo contrario) = or else [informal], otherwise : Corre, si no llegarás tarde. / Hurry up, or else you'll be late.
 tan... como = as... as : Es tan alto como su padre. / He's as tall as his father.

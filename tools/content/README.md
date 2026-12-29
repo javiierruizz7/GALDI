@@ -15,6 +15,8 @@ la orilla (del río) = bank, riverbank #river
 - Línea: `español (pista) = respuesta, otras aceptadas #sufijo : ejemplo / example`. Solo son obligatorios el español
   y la respuesta. Si alguna respuesta lleva comas, se separan con `;`.
 - Verbos en infinitivo, sin «to»; sustantivos en inglés sin artículo; inglés americano, con el británico como alternativa.
+- En las conjunciones, `[formal]` o `[informal]` detrás de una respuesta indica su registro: `until, till [informal]`.
+  Sin marca, vale para ambos («indiferente»).
 - La pista es obligatoria si el mismo texto en español aparece dos veces.
 - La **clave** de cada palabra es `respuesta.tipo` más el `#sufijo`, que solo hace falta si se repite. Cambiar la
   respuesta principal, el tipo o el sufijo cambia la clave: la palabra se cargaría como nueva y la antigua se quedaría.

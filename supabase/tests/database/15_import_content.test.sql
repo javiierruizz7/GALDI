@@ -1,5 +1,5 @@
 begin;
-select plan(18);
+select plan(24);
 
 insert into public.languages (code, name) values ('xa', 'Base test'), ('xb', 'Target test');
 
@@ -75,8 +75,41 @@ select is((select count(*)::int from public.lessons l where l.lang = 'xb'
   and not exists (select 1 from public.lesson_concepts lc where lc.lesson_id = l.id)), 0, 'no quedan islas vacías');
 select ok(pg_temp.id('bank.noun') is not null, 'lo que no viene en la carga no se borra');
 
+-- Registro (formal, informal o neutro) de cada respuesta
+select pg_temp.load(pg_temp.word('until.conjunction', 'hasta que', 'until',
+  '{"pos": "conjunction", "rank": 3, "alts": ["till"], "registers": ["neutral", "informal"]}'));
+select results_eq(
+  $$select text, register from public.lexemes
+    where concept_id = pg_temp.id('until.conjunction') and lang = 'xb' order by id$$,
+  $$values ('until', 'neutral'), ('till', 'informal')$$, 'guarda el registro de cada respuesta'
+);
+select throws_ok(
+  $$update public.lexemes set register = 'x' where concept_id = pg_temp.id('until.conjunction')$$,
+  '23514', null, 'solo registros conocidos'
+);
+create temp table ids as select pg_temp.id('until.conjunction') as until, pg_temp.id('dog.noun') as dog;
+grant select on ids to authenticated;
+
 select tests.as_user('a1500000-0000-0000-0000-000000000001');
 select throws_ok($$select public.import_content('xa', 'xb', '{}')$$, '42501', null, 'los clientes no pueden cargar');
+
+select results_eq(
+  $$select accepted, registers from public.build_practice('xa', 'xb', 10, p_pos => array['conjunction'])$$,
+  $$values (array['until', 'till'], array['neutral', 'informal'])$$, 'la tarjeta lleva el registro de cada respuesta'
+);
+select results_eq(
+  $$select registers from public.build_practice('xa', 'xb', 10, p_pos => array['noun'])
+    where concept_id = (select dog from ids)$$,
+  $$values (null::text[])$$, 'sin registro, nada'
+);
+select results_eq(
+  $$select registers from public.build_session('xa', 'xb', 10, p_pos => array['conjunction'])$$,
+  $$values (array['neutral', 'informal'])$$, 'también en el repaso'
+);
+select results_eq(
+  $$select answer, register from public.search_vocabulary('xa', 'xb', 'hasta que')$$,
+  $$values ('until', 'neutral')$$, 'y en el diccionario'
+);
 
 select * from finish();
 rollback;

@@ -54,6 +54,9 @@ PARTS = {
 }
 
 
+REGISTERS = ("formal", "informal", "neutral")
+
+
 class ContentError(Exception):
     pass
 
@@ -67,6 +70,8 @@ class Word:
     hint: str | None
     target: str
     alts: list[str] = field(default_factory=list)
+    # Registro de cada respuesta; solo en las conjunciones.
+    registers: list[str] | None = None
     example_source: str | None = None
     example_target: str | None = None
     key: str = ""
@@ -84,6 +89,8 @@ _ENTRY = re.compile(
     r"(?P<source>.+?)(?: \((?P<hint>[^()]+)\))? = (?P<answers>.+?)(?: #(?P<suffix>[a-z0-9_]+))?"
     r"(?: : (?P<example>.+))?"
 )
+
+_REGISTER = re.compile(r"(?P<text>.+?)(?: \[(?P<register>\w+)\])?")
 
 
 def parse_words(lines, name):
@@ -107,8 +114,13 @@ def parse_words(lines, name):
         # «;» separa las respuestas cuando alguna lleva comas.
         answers = m["answers"]
         separator = ";" if ";" in answers else ","
-        target, *alts = [a.strip() for a in answers.split(separator) if a.strip()]
+        marked = [_REGISTER.fullmatch(a.strip()) for a in answers.split(separator) if a.strip()]
+        if any(a["register"] not in (None, *REGISTERS) for a in marked):
+            raise ContentError(f"{where}: registro desconocido: {answers}")
+        target, *alts = [a["text"] for a in marked]
         word = Word(topic, cefr, pos, m["source"], m["hint"], target, alts, where=where)
+        if pos == "conjunction":
+            word.registers = [a["register"] or "neutral" for a in marked]
         word.needs_article = pos == "noun" and not bare
         word.key = f"{slugify(target)}.{pos}" + (f".{m['suffix']}" if m["suffix"] else "")
         if m["example"]:
@@ -279,7 +291,7 @@ def to_sql(words, cmudict, overrides):
         row = {
             "key": w.key, "topic": w.topic, "cefr": w.cefr, "pos": w.pos, "rank": w.rank,
             "source": w.source, "hint": w.hint, "target": w.target,
-            "ipa": ipa_for(w.target, w.key, cmudict, overrides), "alts": w.alts,
+            "ipa": ipa_for(w.target, w.key, cmudict, overrides), "alts": w.alts, "registers": w.registers,
             "example_source": w.example_source, "example_target": w.example_target,
         }
         rows.append({k: v for k, v in row.items() if v not in (None, [])})

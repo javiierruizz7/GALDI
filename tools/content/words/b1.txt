@@ -354,9 +354,9 @@ a menos que = unless : No iré a menos que vengas. / I won't go unless you come.
 siempre que (cada vez) = whenever : Ven siempre que quieras. / Come whenever you want.
 si (o no) = whether : No sé si vendrá. / I don't know whether he'll come.
 tan pronto como = as soon as : Te llamaré tan pronto como llegue. / I'll call you as soon as I arrive.
-con tal de que = as long as, provided, provided that, providing
-para que = so that, so : Habla alto para que te oigan. / Speak up so that they can hear you.
-ya que = since, as, given that
+con tal de que = as long as, provided [formal], provided that [formal], providing [formal]
+para que = so that, so [informal] : Habla alto para que te oigan. / Speak up so that they can hear you.
+ya que = since, as [formal], given that [formal]
 dondequiera que = wherever
 aun así = even so, still #evenso
 
@@ -1845,11 +1845,11 @@ socialmente = socially
 violentamente = violently
 
 [basics B1 conjunction]
-ni... ni = neither... nor : No bebe ni té ni café. / He drinks neither tea nor coffee.
+ni... ni = neither... nor [formal] : No bebe ni té ni café. / He drinks neither tea nor coffee.
 no solo... sino también = not only... but also : No solo canta, sino también baila. / She not only sings but also dances.
 aunque (incluso si) = even if : Iré aunque llueva. / I'll go even if it rains.
 una vez que = once : Una vez que empiezas, no puedes parar. / Once you start, you can't stop.
-como si = as if, as though, like : Habla como si lo supiera todo. / He talks as if he knew everything.
+como si = as if, as though, like [informal] : Habla como si lo supiera todo. / He talks as if he knew everything.
 por si = in case : Lleva un paraguas por si llueve. / Take an umbrella in case it rains.
 tan... que = so... that #degree : Estaba tan cansada que me dormí. / I was so tired that I fell asleep.
 excepto que = except that : Es igual, excepto que es más caro. / It's the same, except that it's more expensive.

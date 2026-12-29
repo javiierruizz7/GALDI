@@ -59,6 +59,16 @@ class ParseTest(unittest.TestCase):
         [w] = parse("[idioms B1 phrase]\nquien no arriesga, no gana = nothing ventured, nothing gained;")
         self.assertEqual([w.target, *w.alts], ["nothing ventured, nothing gained"])
 
+    def test_register(self):
+        [until, dog] = parse("[home A1 conjunction]\nhasta que = until, till [informal] #x : Hola. / Hi.\n"
+                             "[home A1 noun]\nel perro = dog")
+        self.assertEqual([until.target, *until.alts], ["until", "till"])
+        self.assertEqual(until.registers, ["neutral", "informal"])
+        self.assertEqual(until.key, "until.conjunction.x")
+        self.assertIsNone(dog.registers)
+        with self.assertRaisesRegex(build.ContentError, "registro"):
+            parse("[home A1 conjunction]\nhasta que = until [formla]")
+
     def test_bad_lines_name_file_and_line(self):
         for text in ("el perro = dog", "[home A1 noun]\nel perro", "[home A1 noun]\nel perro = dog : Hola",
                      "[home Z1 noun]", "[nada A1 noun]", "[home A1 cosa]"):
@@ -154,6 +164,13 @@ class ValidateTest(unittest.TestCase):
 
 
 class SqlTest(unittest.TestCase):
+    def test_registers_are_exported(self):
+        words = parse("[home A1 conjunction]\nel perro = dog [formal], baby\n[home A1 noun]\nla madre = mother")
+        build.assign_ranks(words)
+        sql = build.to_sql(words, CMU, {})
+        self.assertEqual(sql.count('"registers": ["formal", "neutral"]'), 1)
+        self.assertEqual(sql.count('"registers"'), 1)
+
     def test_quotes_are_safe(self):
         words = parse("[home A1 noun]\nel perro = dog : ¿Qué tal? / It's a dog. $json$")
         build.assign_ranks(words)
