@@ -34,4 +34,5 @@ Con el vocabulario cargado en local, `npx supabase test db` falla, porque los te
 ## Fuentes
 
 Niveles orientados por la CEFR-J Wordlist 1.5 (con excepciones: objetos cotidianos que allí son B1 están en A2).
+La lista acaba en B2: el nivel C1 es selección propia.
 Fonética de CMUdict (`cmudict.txt` es un extracto). Traducciones, pistas y ejemplos escritos con IA.

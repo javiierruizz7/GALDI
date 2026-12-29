@@ -37,4 +37,5 @@ Desarrolla el apartado «Contenido» de `2026-12-09-app-idiomas-design.md`. El a
 
 1. Generador, carga y créditos, con **A1, A2 e idioms**.
 2. **B1** (2026-12-29), con el mismo formato.
-3. B2 y C1 en entregas posteriores.
+3. **B2 y C1** (2026-12-29), más idioms en A2–C1 y conjunciones en los cinco niveles. C1 es selección propia:
+   la CEFR-J no llega a C1.
