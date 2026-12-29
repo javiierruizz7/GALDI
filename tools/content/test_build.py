@@ -143,6 +143,8 @@ class ValidateTest(unittest.TestCase):
         self.assertProblem("[home A1 verb]\nladrar = to dog", "empieza por")
         # El artículo forma parte de la expresión.
         self.assertEqual(problems("[home A1 phrase]\nun perro = a dog", {"a": "AH0"}), [])
+        # El corrector también compara la respuesta entera: «to date» vale.
+        self.assertEqual(problems("[time A1 adverb]\nhasta la fecha = to dog", {"to": "T UW1"}), [])
 
     def test_repeated_answer(self):
         self.assertProblem("[home A1 noun]\nel perro = dog, Dog", "respuesta repetida")

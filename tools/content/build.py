@@ -249,9 +249,9 @@ def validate(words, cmudict, overrides):
         if len({a.casefold() for a in answers}) < len(answers):
             report(f"respuesta repetida: {', '.join(answers)}")
         for answer in answers:
-            # El artículo solo se admite donde es parte de la expresión («a lot of»).
-            leading = r"(a|an|the|to) " if w.pos in ("noun", "adjective") else r"to "
-            if re.match(leading, answer, re.I):
+            # Solo se admiten donde son parte de la expresión («a lot of», «to date»).
+            leading = {"noun": "(a|an|the|to) ", "adjective": "(a|an|the|to) ", "verb": "to "}.get(w.pos)
+            if leading and re.match(leading, answer, re.I):
                 report(f"«{answer}» empieza por artículo o «to»; el corrector los quita")
             if w.hint and re.search(rf"\b{re.escape(answer)}\b", w.hint, re.I):
                 report(f"la pista «{w.hint}» contiene la respuesta")
