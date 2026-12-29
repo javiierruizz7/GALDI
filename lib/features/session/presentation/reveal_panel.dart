@@ -40,7 +40,13 @@ class RevealPanel extends StatelessWidget {
         answerMode == AnswerMode.voice ? 'Has dicho “$h”' : 'Has escrito “$h”',
       _ => 'No pasa nada',
     };
-    final others = card.accepted.skip(1).toList();
+    final others = [
+      for (final (i, text) in card.accepted.indexed.skip(1))
+        if (card.registerOf(i) case final r? when r != card.register)
+          '$text (${r.label})'
+        else
+          text,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -77,6 +83,16 @@ class RevealPanel extends StatelessWidget {
             card.ipa!,
             textAlign: TextAlign.center,
             style: const TextStyle(color: Palette.muted),
+          ),
+        if (card.register case final r?)
+          Text(
+            'Registro: ${r.label}',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Palette.ocean,
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+            ),
           ),
         if (others.isNotEmpty)
           Text(

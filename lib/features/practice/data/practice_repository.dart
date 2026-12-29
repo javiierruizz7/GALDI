@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:galdi/core/supabase_providers.dart';
+import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -47,6 +48,7 @@ class VocabEntry {
     this.ipa,
     this.exampleSource,
     this.exampleTarget,
+    this.register,
   });
 
   final int conceptId;
@@ -58,6 +60,7 @@ class VocabEntry {
   final String? ipa;
   final String? exampleSource;
   final String? exampleTarget;
+  final WordRegister? register;
 }
 
 class VocabPage {
@@ -137,6 +140,7 @@ class SupabasePracticeRepository implements PracticeRepository {
             ipa: r['ipa'] as String?,
             exampleSource: r['example_source'] as String?,
             exampleTarget: r['example_target'] as String?,
+            register: WordRegister.fromDb(r['register'] as String?),
           ),
       ],
     );

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/card_progress.dart';
+import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/game/data/game_repository.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
@@ -174,6 +175,7 @@ SessionCard card(
   String cefr = 'A1',
   String kind = 'new',
   int? lessonId,
+  List<WordRegister?>? registers,
 }) => SessionCard(
   conceptId: id,
   prompt: prompt,
@@ -181,6 +183,7 @@ SessionCard card(
   cefr: cefr,
   kind: kind,
   lessonId: lessonId,
+  registers: registers,
   ipa: '/wɜːd/',
   exampleSource: 'Una frase.',
   exampleTarget: 'A sentence.',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/practice/data/practice_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 import 'package:galdi/features/practice/presentation/practice_screen.dart';
@@ -182,6 +183,25 @@ void main() {
       await tester.tap(find.text('Escuchar'));
       await tester.pumpAndSettle();
       expect(speaker.spoken, ['house']);
+    });
+
+    testWidgets('la ficha de una conjunción dice su registro', (tester) async {
+      repo.words = [
+        const VocabEntry(
+          conceptId: 1,
+          prompt: 'no sea que',
+          answer: 'lest',
+          cefr: 'C1',
+          pos: 'conjunction',
+          status: WordStatus.isNew,
+          register: WordRegister.formal,
+        ),
+      ];
+      await pump(tester);
+      await open(tester);
+      await tester.tap(find.text('no sea que'));
+      await tester.pumpAndSettle();
+      expect(find.text('Registro: formal'), findsOneWidget);
     });
 
     testWidgets('«Cargar más» pide el siguiente bloque', (tester) async {

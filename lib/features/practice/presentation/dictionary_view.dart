@@ -190,6 +190,7 @@ class _DictionaryViewState extends ConsumerState<DictionaryView> {
               ),
             ),
             if (w.ipa != null) Text(w.ipa!),
+            if (w.register case final r?) Text('Registro: ${r.label}'),
             if (w.exampleTarget != null) ...[
               const SizedBox(height: 10),
               Text(

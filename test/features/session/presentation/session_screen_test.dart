@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/core/prefs.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/game/data/game_sounds.dart';
 import 'package:galdi/features/map/data/map_repository.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
@@ -86,6 +87,34 @@ void main() {
     expect(find.text('/wɜːd/'), findsOneWidget);
     expect(find.text('A sentence.'), findsOneWidget);
     expect(find.text('Siguiente'), findsOneWidget);
+  });
+
+  testWidgets('conjunción: registro de la respuesta y de las que difieren', (
+    tester,
+  ) async {
+    repo.cards = [
+      card(
+        1,
+        prompt: 'hasta que',
+        accepted: ['until', 'up until', 'till'],
+        registers: [
+          WordRegister.neutral,
+          WordRegister.neutral,
+          WordRegister.informal,
+        ],
+      ),
+    ];
+    await pump(tester);
+    expect(find.textContaining('Registro'), findsNothing);
+    await type(tester, 'until');
+    expect(find.text('Registro: indiferente'), findsOneWidget);
+    expect(find.text('También: up until, till (informal)'), findsOneWidget);
+  });
+
+  testWidgets('sin registro no se menciona', (tester) async {
+    await pump(tester);
+    await type(tester, 'apple');
+    expect(find.textContaining('Registro'), findsNothing);
   });
 
   testWidgets('fallo por voz: «Has dicho» y «Me ha entendido mal»', (

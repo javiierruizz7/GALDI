@@ -2,6 +2,7 @@
 library;
 
 import 'package:galdi/features/flashcards/domain/grading.dart';
+import 'package:galdi/features/flashcards/domain/word_register.dart';
 import 'package:galdi/features/map/domain/island.dart';
 import 'package:galdi/features/practice/domain/practice_filter.dart';
 
@@ -17,6 +18,7 @@ class SessionCard {
     this.exampleTarget,
     this.ipa,
     this.lessonId,
+    this.registers,
   });
 
   /// Fila de `build_session` / `build_lesson_session`.
@@ -31,6 +33,10 @@ class SessionCard {
     kind: r['kind'] as String,
     ipa: r['ipa'] as String?,
     lessonId: (r['lesson_id'] as num?)?.toInt(),
+    registers: [
+      for (final v in r['registers'] as List<dynamic>? ?? const [])
+        WordRegister.fromDb(v as String?),
+    ],
   );
 
   final int conceptId;
@@ -48,7 +54,15 @@ class SessionCard {
   final String? ipa;
   final int? lessonId;
 
+  /// Registro de cada respuesta de [accepted], si se conoce.
+  final List<WordRegister?>? registers;
+
   String get answer => accepted.first;
+
+  /// Registro de la respuesta principal.
+  WordRegister? get register => registerOf(0);
+
+  WordRegister? registerOf(int i) => registers?.elementAtOrNull(i);
 }
 
 /// Qué sesión abrir (se pasa como `extra` de la ruta `/session`).
