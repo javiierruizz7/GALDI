@@ -1,0 +1,150 @@
+<h2>Nuevo estilo: «El viaje» — primera propuesta</h2>
+<p class="subtitle">Plano geométrico · azul océano + amarillo sol · sin mascota: tú eres un barquito. Cuatro pantallas para reaccionar (no hace falta elegir una; dime qué cambiarías).</p>
+
+<style>
+  .ph{width:270px;height:560px;border-radius:32px;border:9px solid #0a1f33;margin:0 auto;overflow:hidden;position:relative;font-family:system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#0f4c81}
+  .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:10px 10px;z-index:3}
+  .chip{background:rgba(255,255,255,.95);color:#0a2c4a;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:4px}
+  .nav{position:absolute;bottom:0;left:0;right:0;height:48px;background:#fff;display:flex;justify-content:space-around;align-items:center;font-size:9px;font-weight:700;color:#7d93a8;z-index:3}
+  .nav div{text-align:center}.nav .on{color:#0f4c81}
+  .nav i{display:block;width:16px;height:16px;border-radius:5px;background:currentColor;margin:0 auto 2px;opacity:.85}
+  .fab{position:absolute;left:24px;right:24px;bottom:62px;background:#ffc93c;color:#0a2c4a;border-radius:16px;padding:11px;text-align:center;font-weight:900;font-size:15px;box-shadow:0 5px 0 #d99a12;z-index:3}
+  .fab small{display:block;font-weight:700;font-size:10px;opacity:.75}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fffaf0;border-radius:22px 22px 0 0;padding:14px 16px 16px;z-index:4;color:#0a2c4a}
+  .btnY{background:#ffc93c;color:#0a2c4a;border-radius:14px;padding:11px;text-align:center;font-weight:900;box-shadow:0 4px 0 #d99a12}
+  .bo{border:2.5px solid #0f4c81;color:#0f4c81;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:13px;box-shadow:0 3px 0 #b9cde0}
+  .bg{border:2.5px solid #c3ced8;color:#4e6275;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:13px;box-shadow:0 3px 0 #dde4ea}
+</style>
+
+<div class="cards">
+
+<!-- 1 · MAPA -->
+<div class="card" data-choice="mapa" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph">
+  <div class="top">
+    <span class="chip"><svg width="14" height="12" viewBox="0 0 28 24"><path d="M2 15h24l-4 7H6z" fill="#ff8a3d"/><path d="M13 2v12H5z" fill="#ffc93c"/><path d="M15 4v10h7z" fill="#fff" stroke="#0a2c4a" stroke-width="1"/></svg>@marinera</span>
+    <span style="flex:1"></span>
+    <span class="chip" style="color:#e8590c">▲ 12</span>
+    <span class="chip">Nv 7</span>
+  </div>
+  <svg viewBox="0 0 270 560" width="270" height="560" style="position:absolute;inset:0">
+    <rect width="270" height="560" fill="#0f4c81"/>
+    <g transform="translate(0 -70)">
+    <g stroke="#2a6fa8" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M20 90q8-6 16 0t16 0"/><path d="M200 160q8-6 16 0t16 0"/><path d="M30 300q8-6 16 0t16 0"/><path d="M210 380q8-6 16 0t16 0"/><path d="M190 60q8-6 16 0t16 0"/>
+    </g>
+    <!-- ruta -->
+    <path d="M70 450 C 150 420, 200 380, 190 320 S 80 250, 95 190 S 190 120, 200 80" stroke="#ffc93c" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+    <!-- isla C1 (lejos, gris) -->
+    <g opacity=".55"><ellipse cx="205" cy="78" rx="40" ry="18" fill="#cfd8e0"/><ellipse cx="205" cy="72" rx="30" ry="12" fill="#e8edf2"/><text x="205" y="77" font-size="10" font-weight="800" text-anchor="middle" fill="#56697c">C1</text></g>
+    <!-- isla B2 -->
+    <g opacity=".7"><ellipse cx="90" cy="190" rx="48" ry="22" fill="#d9c79a"/><ellipse cx="90" cy="183" rx="38" ry="15" fill="#f3e3b5"/><polygon points="78,180 86,166 94,180" fill="#2bb3a3"/><text x="110" y="187" font-size="10" font-weight="800" fill="#7a6a3e">B2</text></g>
+    <!-- isla B1: siguiente destino -->
+    <g><ellipse cx="190" cy="318" rx="56" ry="26" fill="#d9c79a"/><ellipse cx="190" cy="310" rx="45" ry="18" fill="#f6e7c1"/>
+      <polygon points="170,306 180,288 190,306" fill="#2bb3a3"/><polygon points="184,306 192,292 200,306" fill="#1f9486"/>
+      <rect x="205" y="296" width="2.5" height="16" fill="#0a2c4a"/><polygon points="207.5,296 222,301 207.5,306" fill="#ff8a3d"/>
+      <text x="150" y="318" font-size="11" font-weight="900" fill="#7a6a3e">B1</text></g>
+    <rect x="128" y="346" width="122" height="20" rx="10" fill="#ffc93c"/><text x="189" y="360" font-size="10" font-weight="800" text-anchor="middle" fill="#0a2c4a">Tu siguiente destino</text>
+    <!-- isla A2: actual, colorida -->
+    <g><ellipse cx="75" cy="452" rx="62" ry="30" fill="#e0c98d"/><ellipse cx="75" cy="443" rx="52" ry="22" fill="#ffe9a8"/>
+      <rect x="40" y="428" width="18" height="14" fill="#ff8a3d"/><polygon points="37,429 49,419 61,429" fill="#e8590c"/>
+      <rect x="66" y="430" width="22" height="12" fill="#2bb3c0"/><polygon points="64,431 77,422 90,431" fill="#ffc93c"/>
+      <polygon points="96,442 104,424 112,442" fill="#2bb3a3"/>
+      <text x="22" y="470" font-size="11" font-weight="900" fill="#7a5c1a">A2 · 64 %</text></g>
+    <!-- barco -->
+    <g transform="translate(118 412)"><path d="M0 14h28l-5 8H5z" fill="#ff8a3d"/><path d="M13 0v13H4z" fill="#ffc93c"/><path d="M15 2v11h8z" fill="#fff"/></g>
+    <!-- isla A1 completa -->
+    <g><circle cx="225" cy="470" r="20" fill="#e0c98d"/><circle cx="225" cy="465" r="15" fill="#ffe9a8"/><text x="225" y="469" font-size="9" font-weight="900" text-anchor="middle" fill="#7a5c1a">A1 ✓</text></g>
+    </g>
+  </svg>
+  <div class="fab" style="padding:8px">Practicar <small>repaso del día · 20 · voz</small></div>
+  <div class="nav"><div class="on"><i></i>Mapa</div><div><i></i>Ranking</div><div><i></i>Logros</div><div><i></i>Progreso</div><div><i></i>Perfil</div></div>
+</div></div>
+<div class="card-body"><h3>1 · Inicio = mapa</h3><p>Una isla por nivel; tu barco donde estás; la ruta punteada amarilla y la bandera marcan el siguiente destino. Arriba: @nick, racha y nivel. Botón amarillo flotante para el repaso del día.</p></div>
+</div>
+
+<!-- 2 · FICHA DEL LUGAR -->
+<div class="card" data-choice="ficha" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph">
+  <svg viewBox="0 0 270 560" width="270" height="560" style="position:absolute;inset:0">
+    <rect width="270" height="560" fill="#0f4c81"/>
+    <ellipse cx="135" cy="150" rx="110" ry="55" fill="#e0c98d"/><ellipse cx="135" cy="135" rx="96" ry="42" fill="#ffe9a8"/>
+    <rect x="60" y="110" width="34" height="26" fill="#ff8a3d"/><polygon points="55,112 77,94 99,112" fill="#e8590c"/>
+    <rect x="115" y="108" width="40" height="28" fill="#2bb3c0" stroke="#fff" stroke-width="3"/><polygon points="110,110 135,90 160,110" fill="#ffc93c"/>
+    <rect x="175" y="114" width="28" height="22" fill="#f6e7c1" stroke="#c9a84d" stroke-width="2"/>
+    <circle cx="135" cy="122" r="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/>
+    <rect width="270" height="560" fill="#0a2c4a" opacity=".35"/>
+  </svg>
+  <div class="sheet" style="height:330px">
+    <div style="width:40px;height:4px;border-radius:4px;background:#d9cfb8;margin:0 auto 10px"></div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2bb3c0"/><rect x="12" y="30" width="40" height="22" fill="#fff"/><polygon points="8,32 32,14 56,32" fill="#ffc93c"/><circle cx="24" cy="42" r="5" fill="#e8590c"/><circle cx="36" cy="42" r="5" fill="#ff8a3d"/><circle cx="46" cy="44" r="4" fill="#2bb3a3"/></svg>
+      <div><div style="font-size:10px;font-weight:800;color:#c27a00;letter-spacing:.6px">ISLA A2</div><div style="font-size:22px;font-weight:900">El Mercado</div><div style="font-size:12px;color:#5c7185">Comida y compras</div></div>
+    </div>
+    <div style="margin:14px 0 4px;display:flex;justify-content:space-between;font-size:12px;font-weight:800"><span>38 de 84 palabras</span><span>45 %</span></div>
+    <div style="height:12px;border-radius:999px;background:#efe3c4;overflow:hidden"><div style="width:45%;height:100%;background:#ffc93c"></div></div>
+    <div style="display:flex;gap:8px;margin:14px 0">
+      <div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:900;color:#e8590c">6</div><div style="font-size:10px;color:#5c7185">por repasar</div></div>
+      <div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:900;color:#0f4c81">46</div><div style="font-size:10px;color:#5c7185">por descubrir</div></div>
+      <div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:900;color:#1f9486">3</div><div style="font-size:10px;color:#5c7185">sellos</div></div>
+    </div>
+    <div class="btnY">Practicar aquí</div>
+    <div style="text-align:center;font-size:11px;color:#5c7185;margin-top:8px;font-weight:700">Personalizar (nº de tarjetas, tipo de palabra, modo)</div>
+  </div>
+</div></div>
+<div class="card-body"><h3>2 · Ficha del lugar</h3><p>Al tocar «El Mercado» sube una hoja: progreso del tema, cuántas tocan repasar y cuántas quedan por descubrir, y «Practicar aquí» (sesión de ese tema y nivel).</p></div>
+</div>
+
+<!-- 3 · POSTAL PREGUNTA -->
+<div class="card" data-choice="postal" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph" style="background:#eaf3fa">
+  <div style="display:flex;align-items:center;gap:8px;padding:12px 12px 4px;font-size:12px;font-weight:800;color:#0a2c4a">
+    <span>✕</span><div style="flex:1;height:10px;border-radius:999px;background:#cfe0ee;overflow:hidden"><div style="width:35%;height:100%;background:#0f4c81"></div></div>
+    <span style="background:#ffe8b0;color:#c25e00;border-radius:999px;padding:3px 8px">x3</span>
+  </div>
+  <div style="text-align:right;padding:0 14px;font-size:11px;color:#5c7185;font-weight:700">7 / 20 · 140 XP</div>
+  <div style="margin:12px 16px 0;background:#fffaf0;border-radius:6px;box-shadow:0 4px 14px rgba(10,44,74,.18);transform:rotate(-1.5deg);overflow:hidden;border:6px solid #fff">
+    <svg viewBox="0 0 220 80" width="100%" style="display:block"><rect width="220" height="80" fill="#2bb3c0"/><circle cx="185" cy="22" r="12" fill="#ffc93c"/><rect x="0" y="58" width="220" height="22" fill="#ffe9a8"/><rect x="30" y="34" width="40" height="26" fill="#fff"/><polygon points="26,36 50,20 74,36" fill="#ff8a3d"/><rect x="95" y="38" width="34" height="22" fill="#0f4c81"/><polygon points="91,40 112,26 133,40" fill="#ffc93c"/></svg>
+    <div style="display:flex;padding:12px 12px 14px;color:#0a2c4a">
+      <div style="flex:1"><div style="font-size:9px;font-weight:800;color:#c27a00;letter-spacing:.6px">A2 · EL MERCADO · SUSTANTIVO</div><div style="font-size:23px;font-weight:900;margin:6px 0 2px;white-space:nowrap">la manzana</div><div style="font-size:11px;color:#5c7185">Dilo en inglés</div></div>
+      <div style="width:32px;height:40px;flex:none;border:2px dashed #c3ced8;border-radius:4px;font-size:8px;color:#9aabba;display:flex;align-items:center;justify-content:center;text-align:center">sello</div>
+    </div>
+  </div>
+  <div style="width:84px;height:84px;border-radius:50%;background:#0f4c81;box-shadow:0 6px 0 #082f52;margin:24px auto 6px;display:flex;align-items:center;justify-content:center">
+    <svg width="30" height="40" viewBox="0 0 30 40"><rect x="8" y="2" width="14" height="24" rx="7" fill="#ffc93c"/><path d="M3 18a12 12 0 0 0 24 0" stroke="#fff" stroke-width="3" fill="none"/><rect x="13.5" y="30" width="3" height="7" fill="#fff"/></svg>
+  </div>
+  <div style="text-align:center;font-size:15px;font-weight:900;color:#0f4c81">Pulsa y habla</div>
+  <div style="text-align:center;font-size:11px;color:#5c7185">Te escucho en inglés</div>
+  <div style="display:flex;gap:10px;margin:16px 16px 0"><div class="bo" style="flex:1">Escribir</div><div class="bg" style="flex:1">No lo sé</div></div>
+</div></div>
+<div class="card-body"><h3>3 · Pregunta en postal</h3><p>La palabra va en una postal con la ilustración del lugar y un hueco para el sello. Micrófono azul grande y los dos botones claros debajo (como elegiste antes).</p></div>
+</div>
+
+<!-- 4 · ACIERTO CON SELLO -->
+<div class="card" data-choice="acierto" onclick="toggleSelect(this)">
+<div class="card-image" style="padding:14px;background:#e6eef5">
+<div class="ph" style="background:#eaf3fa">
+  <div style="display:flex;align-items:center;gap:8px;padding:12px 12px 4px;font-size:12px;font-weight:800;color:#0a2c4a">
+    <span>✕</span><div style="flex:1;height:10px;border-radius:999px;background:#cfe0ee;overflow:hidden"><div style="width:40%;height:100%;background:#0f4c81"></div></div>
+    <span style="background:#ffc93c;color:#0a2c4a;border-radius:999px;padding:3px 8px">x4</span>
+  </div>
+  <div style="text-align:right;padding:0 14px;font-size:11px;color:#1f9486;font-weight:900">+15 XP</div>
+  <div style="margin:12px 16px 0;background:#fffaf0;border-radius:6px;box-shadow:0 4px 14px rgba(10,44,74,.18);transform:rotate(-1.5deg);overflow:hidden;border:6px solid #fff;position:relative">
+    <svg viewBox="0 0 220 80" width="100%" style="display:block"><rect width="220" height="80" fill="#2bb3c0"/><circle cx="185" cy="22" r="12" fill="#ffc93c"/><rect x="0" y="58" width="220" height="22" fill="#ffe9a8"/><rect x="30" y="34" width="40" height="26" fill="#fff"/><polygon points="26,36 50,20 74,36" fill="#ff8a3d"/><rect x="95" y="38" width="34" height="22" fill="#0f4c81"/><polygon points="91,40 112,26 133,40" fill="#ffc93c"/></svg>
+    <div style="padding:12px 12px 14px;color:#0a2c4a">
+      <div style="font-size:11px;color:#5c7185">la manzana</div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="font-size:28px;font-weight:900">apple</span><span style="width:26px;height:26px;border-radius:50%;background:#0f4c81;display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12"><polygon points="1,4 4,4 8,1 8,11 4,8 1,8" fill="#fff"/></svg></span></div>
+      <div style="font-size:12px;color:#5c7185;font-family:serif">/ˈæp.əl/</div>
+      <div style="font-size:11px;margin-top:8px;border-top:1px dashed #d9cfb8;padding-top:6px"><b>An apple a day…</b><br><span style="color:#5c7185">Una manzana al día…</span></div>
+    </div>
+    <svg width="70" height="70" viewBox="0 0 70 70" style="position:absolute;right:6px;top:66px;transform:rotate(14deg)"><circle cx="35" cy="35" r="30" fill="none" stroke="#1f9486" stroke-width="4"/><circle cx="35" cy="35" r="23" fill="none" stroke="#1f9486" stroke-width="1.5" stroke-dasharray="3 3"/><text x="35" y="33" font-size="10" font-weight="900" text-anchor="middle" fill="#1f9486">¡BIEN!</text><text x="35" y="45" font-size="7" font-weight="800" text-anchor="middle" fill="#1f9486">A2 · MERCADO</text></svg>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:18px" class="btnY">SIGUIENTE</div>
+</div></div>
+<div class="card-body"><h3>4 · Acierto: ¡sello!</h3><p>Se estampa un sello verde sobre la postal (con sonido), suena la palabra, fonética y ejemplo. El combo sube. En un fallo, la postal se queda sin sello y aparece la respuesta en naranja.</p></div>
+</div>
+
+</div>

@@ -130,6 +130,43 @@ void main() {
     });
   });
 
+  group('contracciones y «be» inicial', () {
+    test('la contracción y la forma completa son equivalentes', () {
+      for (final (input, option) in [
+        ('do not worry', "don't worry"),
+        ("don't worry", 'do not worry'),
+        ('dont worry', "don't worry"),
+        ('it is a deal', "it's a deal"),
+        ('you are welcome', "you're welcome"),
+        ('I have no idea', "I've no idea"),
+        ('I am sorry', 'I’m sorry'),
+        ('we will see', "we'll see"),
+        ('cannot', "can't"),
+        ('will not', "won't"),
+      ]) {
+        expect(
+          matchTyped(input, [option]).kind,
+          MatchKind.exact,
+          reason: '$input / $option',
+        );
+        expect(matchSpoken([input], [option]).kind, MatchKind.exact);
+      }
+    });
+
+    test('un posesivo no se confunde con «is»', () {
+      expect(matchTyped("butcher's", ["butcher's"]).kind, MatchKind.exact);
+      expect(matchTyped('its', ['it']).kind, MatchKind.none);
+    });
+
+    test('«be» inicial es opcional en una expresión', () {
+      expect(matchTyped('fed up', ['be fed up']).kind, MatchKind.exact);
+      expect(matchTyped('be fed up', ['be fed up']).kind, MatchKind.exact);
+      expect(matchTyped('to be fed up', ['be fed up']).kind, MatchKind.exact);
+      expect(matchTyped('be', ['be']).kind, MatchKind.exact);
+      expect(matchTyped('', ['be']).kind, MatchKind.none);
+    });
+  });
+
   group('matchSpoken', () {
     test('acierta si cualquier alternativa del reconocedor coincide', () {
       expect(

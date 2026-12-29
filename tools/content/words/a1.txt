@@ -1,0 +1,1035 @@
+# Nivel A1. Formato en tools/content/README.md
+
+[family A1 noun]
+la madre = mother, mom, mum : Mi madre es profesora. / My mother is a teacher.
+el padre = father, dad : Mi padre cocina muy bien. / My father cooks very well.
+el hermano = brother : Tengo un hermano mayor. / I have an older brother.
+la hermana = sister : Mi hermana se llama Lucía. / My sister is called Lucía.
+el hijo = son : Su hijo tiene tres años. / Her son is three years old.
+la hija = daughter : Tienen dos hijas. / They have two daughters.
+el abuelo = grandfather, grandpa, granddad : Mi abuelo tiene ochenta años. / My grandfather is eighty years old.
+la abuela = grandmother, grandma, granny : Mi abuela vive en el pueblo. / My grandmother lives in the village.
+el tío (hermano de tu padre) = uncle : Mi tío trabaja en un banco. / My uncle works in a bank.
+la tía = aunt, auntie : Mi tía vive en Londres. / My aunt lives in London.
+el primo = cousin : Juego con mi primo. / I play with my cousin.
+el bebé = baby : El bebé está durmiendo. / The baby is sleeping.
+la familia = family : Tengo una familia grande. / I have a big family.
+el marido = husband : Su marido es médico. / Her husband is a doctor.
+la mujer (esposa) = wife : Mi mujer se llama Carmen. / My wife is called Carmen.
+el niño (en general) = child, kid : Hay un niño en el parque. / There is a child in the park.
+los padres (madre y padre) = parents : Mis padres viven en Sevilla. / My parents live in Seville.
+el amigo = friend : Ana es mi mejor amiga. / Ana is my best friend.
+el nombre = name, first name : ¿Cuál es tu nombre? / What is your name?
+el hombre = man : Ese hombre es mi jefe. / That man is my boss.
+la mujer (persona) = woman : La mujer del vestido rojo es mi tía. / The woman in the red dress is my aunt.
+el niño (varón) = boy : El niño tiene seis años. / The boy is six years old.
+la niña = girl : La niña está jugando. / The girl is playing.
+el novio (pareja) = boyfriend : Mi novio es italiano. / My boyfriend is Italian.
+la novia (pareja) = girlfriend : Su novia estudia medicina. / His girlfriend studies medicine.
+la gente = people : Hay mucha gente aquí. / There are a lot of people here.
+la persona = person : Es una persona muy amable. / She is a very kind person.
+el apellido = last name, surname, family name : ¿Cómo se escribe tu apellido? / How do you spell your last name?
+la señora (persona) = lady : Una señora me ayudó. / A lady helped me.
+el tipo (coloquial, hombre) = guy : Tu hermano es un buen tipo. / Your brother is a good guy.
+el vecino = neighbor, neighbour : Mi vecino tiene un perro. / My neighbor has a dog.
+el invitado = guest : Esta noche tenemos invitados. / We have guests tonight.
+los abuelos = grandparents : Visito a mis abuelos los domingos. / I visit my grandparents on Sundays.
+la mascota = pet : ¿Tienes alguna mascota? / Do you have any pets?
+
+[family A1 adjective]
+casado = married : Están casados. / They are married.
+joven = young : Eres muy joven. / You are very young.
+viejo = old : Mi coche es viejo. / My car is old.
+
+[family A1 verb]
+querer (amar) = love : Te quiero mucho. / I love you very much.
+vivir = live : Vivo en Madrid. / I live in Madrid.
+
+[food A1 noun]
+la manzana (fruta) = apple : Una manzana al día. / An apple a day.
+el pan = bread : Compro pan cada mañana. / I buy bread every morning.
+el agua = water : ¿Me das un vaso de agua? / Can I have a glass of water?
+la leche = milk : No queda leche. / There is no milk left.
+el huevo = egg : Desayuno dos huevos. / I have two eggs for breakfast.
+el queso = cheese : Me encanta el queso. / I love cheese.
+la carne = meat : No como carne. / I don't eat meat.
+el pescado (para comer) = fish : Comemos pescado los viernes. / We eat fish on Fridays.
+el pollo (para comer) = chicken : Quiero pollo con arroz. / I want chicken with rice.
+el arroz = rice : Comemos arroz con pollo. / We eat rice with chicken.
+la fruta = fruit : Come más fruta. / Eat more fruit.
+el plátano = banana : El mono come un plátano. / The monkey is eating a banana.
+la naranja (fruta) = orange : Esta naranja está muy dulce. / This orange is very sweet.
+el café = coffee : Tomo café con leche. / I drink coffee with milk.
+el té = tea : ¿Quieres una taza de té? / Do you want a cup of tea?
+el zumo = juice : Bebo zumo todas las mañanas. / I drink juice every morning.
+el azúcar = sugar : Sin azúcar, por favor. / No sugar, please.
+la sal = salt : La sopa necesita sal. / The soup needs salt.
+el desayuno = breakfast : El desayuno es a las ocho. / Breakfast is at eight.
+la comida (del mediodía) = lunch : Como a las dos. / I have lunch at two.
+la cena = dinner, supper : ¿Qué hay de cena? / What's for dinner?
+la patata = potato : Quiero una patata con mi filete. / I want a potato with my steak.
+el tomate = tomato : Corta el tomate, por favor. / Cut the tomato, please.
+la sopa = soup : La sopa está caliente. / The soup is hot.
+la tarta = cake : Hay tarta de chocolate. / There is chocolate cake.
+el helado = ice cream : Quiero un helado de fresa. / I want a strawberry ice cream.
+la galleta = cookie, biscuit : ¿Quieres una galleta con la leche? / Do you want a cookie with your milk?
+la ensalada = salad : Ceno una ensalada. / I have a salad for dinner.
+la comida (en general) = food : Me gusta la comida mexicana. / I like Mexican food.
+la comida (cada una de las del día) = meal : Hago tres comidas al día. / I have three meals a day.
+la verdura = vegetable, vegetables, veggies : Come verdura todos los días. / Eat vegetables every day.
+el bocadillo = sandwich : Un bocadillo de queso, por favor. / A cheese sandwich, please.
+la hamburguesa = hamburger, burger : Una hamburguesa con queso, por favor. / A hamburger with cheese, please.
+el chocolate = chocolate : A mi hija le encanta el chocolate. / My daughter loves chocolate.
+el caramelo (golosina) = candy, sweet : No comas caramelos antes de cenar. / Don't eat candy before dinner.
+el maíz = corn, sweetcorn : Las gallinas comen maíz. / The chickens eat corn.
+el restaurante = restaurant : Cenamos en un restaurante. / We had dinner at a restaurant.
+la botella = bottle : Una botella de agua. / A bottle of water.
+la taza = cup, mug : Esta taza es para el café. / This cup is for coffee.
+el cuenco = bowl : Pon la sopa en el cuenco. / Put the soup in the bowl.
+el plato (de un menú) = dish : La paella es mi plato favorito. / Paella is my favorite dish.
+el yogur = yogurt, yoghurt : Desayuno yogur con fruta. / I have yogurt with fruit for breakfast.
+la pizza = pizza : ¿Pedimos una pizza? / Shall we order a pizza?
+la nata = cream : Quiero fresas con nata. / I want strawberries with cream.
+la camarera = waitress : La camarera es muy simpática. / The waitress is very nice.
+el pícnic = picnic : Hoy hacemos un pícnic en el parque. / Today we're having a picnic in the park.
+la uva = grape : Esta uva no tiene semillas. / This grape has no seeds.
+la mantequilla = butter : Pan con mantequilla. / Bread and butter.
+la ternera (carne) = beef : No como ternera, solo pollo. / I don't eat beef, only chicken.
+el cuchillo = knife : Este cuchillo no corta. / This knife doesn't cut.
+el vaso (para beber) = glass : Un vaso de leche. / A glass of milk.
+el camarero (de mesa) = waiter, server : El camarero trae la carta. / The waiter brings the menu.
+
+[food A1 verb]
+comer = eat : ¿Qué quieres comer? / What do you want to eat?
+beber = drink : Bebo mucha agua. / I drink a lot of water.
+cocinar = cook : No sé cocinar. / I can't cook.
+cortar = cut : Corta el pan, por favor. / Cut the bread, please.
+
+[food A1 adjective]
+delicioso = delicious, tasty : ¡Está delicioso! / It's delicious!
+dulce = sweet : Este té es muy dulce. / This tea is very sweet.
+hambriento (que tiene hambre) = hungry : Tengo hambre. / I'm hungry.
+
+[clothes A1 noun]
+la ropa = clothes, clothing : Necesito ropa nueva. / I need new clothes.
+el bolso = bag, handbag, purse : Las llaves están en mi bolso. / The keys are in my bag.
+los vaqueros = jeans : Lleva unos vaqueros azules. / He is wearing blue jeans.
+la camiseta = T-shirt, tee shirt, tee : Lleva una camiseta blanca. / He's wearing a white T-shirt.
+las gafas = glasses : Llevo gafas para leer. / I wear glasses to read.
+el paraguas = umbrella : Está lloviendo, coge el paraguas. / It's raining, take your umbrella.
+el botón = button : A mi camisa le falta un botón. / My shirt is missing a button.
+las joyas = jewelry, jewellery : Mi abuela tiene joyas antiguas. / My grandmother has old jewelry.
+el bolsillo = pocket : Lo tengo en el bolsillo. / I have it in my pocket.
+el corte de pelo = haircut : Me gusta tu nuevo corte de pelo. / I like your new haircut.
+la tela = cloth, fabric : Limpia la mesa con una tela suave. / Clean the table with a soft cloth.
+la camisa = shirt : Lleva una camisa blanca. / He is wearing a white shirt.
+los pantalones = trousers, pants : Estos pantalones son largos. / These trousers are long.
+el zapato = shoe : ¿Dónde están mis zapatos? / Where are my shoes?
+el vestido = dress : ¡Qué vestido tan bonito! / What a beautiful dress!
+la falda = skirt : Ella lleva una falda roja. / She's wearing a red skirt.
+el abrigo = coat : Ponte el abrigo. / Put your coat on.
+la chaqueta = jacket : Ponte la chaqueta, hace frío. / Put on your jacket, it's cold.
+el sombrero = hat : Mi abuelo siempre lleva sombrero. / My grandfather always wears a hat.
+
+[clothes A1 verb]
+llevar (ropa puesta) = wear : Llevo una camiseta negra. / I'm wearing a black T-shirt.
+
+[home A1 noun]
+la casa = house, home : Vivimos en una casa pequeña. / We live in a small house.
+la puerta (de una habitación) = door : Cierra la puerta, por favor. / Close the door, please.
+la ventana = window : Abre la ventana. / Open the window.
+la mesa = table : El libro está en la mesa. / The book is on the table.
+la silla = chair : Necesitamos otra silla. / We need another chair.
+la cama = bed : El gato está en la cama. / The cat is on the bed.
+la cocina (habitación) = kitchen : Papá está en la cocina. / Dad is in the kitchen.
+el baño = bathroom, toilet, restroom : ¿Dónde está el baño? / Where is the bathroom?
+el dormitorio = bedroom : La casa tiene tres dormitorios. / The house has three bedrooms.
+la habitación = room : Mi habitación es muy grande. / My room is very big.
+el jardín = garden, yard : Hay flores en el jardín. / There are flowers in the garden.
+el salón = living room, sitting room, lounge : La tele está en el salón. / The TV is in the living room.
+el comedor = dining room : Comemos en el comedor los domingos. / We eat in the dining room on Sundays.
+el sofá = sofa, couch : El perro duerme en el sofá. / The dog sleeps on the sofa.
+la pared = wall : Hay un cuadro en la pared. / There is a picture on the wall.
+el suelo (dentro de casa) = floor : El suelo está mojado. / The floor is wet.
+la llave = key : No encuentro mis llaves. / I can't find my keys.
+la televisión = television, TV : Vemos la televisión por la noche. / We watch television at night.
+el reloj (de pared) = clock : El reloj de la cocina está parado. / The kitchen clock has stopped.
+el teléfono = phone, telephone : Suena el teléfono. / The phone is ringing.
+la caja (de cartón) = box : ¿Qué hay en la caja? / What's in the box?
+la ducha = shower : Me doy una ducha por la mañana. / I have a shower in the morning.
+la toalla = towel : Necesito una toalla limpia. / I need a clean towel.
+el estante = shelf : El libro está en el estante de arriba. / The book is on the top shelf.
+la basura = garbage, trash, rubbish : Saca la basura. / Take out the garbage.
+el cepillo = brush : Limpia los zapatos con este cepillo. / Clean your shoes with this brush.
+la herramienta = tool : El martillo es una herramienta útil. / The hammer is a useful tool.
+el piso (planta de un edificio) = floor, story, storey #story : Vivo en el segundo piso. / I live on the second floor.
+el jarrón = vase : Las flores están en el jarrón. / The flowers are in the vase.
+la bañera = bathtub, bath : El bebé está en la bañera. / The baby is in the bathtub.
+el pasillo (de una casa) = hall, hallway, corridor : El baño está al final del pasillo. / The bathroom is at the end of the hall.
+el cubo (de agua) = bucket : Llena el cubo de agua. / Fill the bucket with water.
+
+[home A1 verb]
+dormir = sleep : Duermo ocho horas. / I sleep eight hours.
+limpiar = clean : Limpio la casa los sábados. / I clean the house on Saturdays.
+lavar = wash : Lávate las manos. / Wash your hands.
+abrir = open : ¿Puedes abrir la puerta? / Can you open the door?
+cerrar = close, shut : Cierra los ojos. / Close your eyes.
+
+[school A1 noun]
+la clase (grupo de alumnos) = class : Hay veinte niños en mi clase. / There are twenty children in my class.
+el aula = classroom : Hay veinte alumnos en el aula. / There are twenty students in the classroom.
+el compañero de clase = classmate : Ana es mi compañera de clase. / Ana is my classmate.
+el diccionario = dictionary : Busca la palabra en el diccionario. / Look up the word in the dictionary.
+la palabra = word : ¿Qué significa esta palabra? / What does this word mean?
+la frase = sentence : Escribe una frase corta. / Write a short sentence.
+la página = page : Abrid el libro por la página diez. / Open your books at page ten.
+el papel = paper : Escribe tu nombre en el papel. / Write your name on the paper.
+el escritorio = desk : El ordenador está en el escritorio. / The computer is on the desk.
+la letra (del alfabeto) = letter : La primera letra de mi nombre es la M. / The first letter of my name is M.
+el ejemplo = example : ¿Me das un ejemplo? / Can you give me an example?
+la historia (del pasado) = history : La historia es mi asignatura favorita. / History is my favorite subject.
+la ciencia = science : La ciencia es mi asignatura favorita. / Science is my favorite subject.
+la gramática = grammar : La gramática inglesa no es difícil. / English grammar is not difficult.
+el error = mistake, error : He cometido un error. / I made a mistake.
+la prueba (examen corto) = test, quiz : Mañana tenemos una prueba de inglés. / We have an English test tomorrow.
+el dibujo = drawing : Este dibujo es de mi hijo. / This drawing is by my son.
+la biblioteca = library : Estudio en la biblioteca. / I study in the library.
+el idioma = language : Hablo tres idiomas. / I speak three languages.
+el colegio universitario (en EE. UU.) = college : Estudia en un colegio universitario de Texas. / She studies at a college in Texas.
+la escuela = school : La escuela está cerca. / The school is near.
+el profesor = teacher : El profesor de inglés es muy bueno. / The English teacher is very good.
+el estudiante = student, pupil : Soy estudiante. / I'm a student.
+el libro = book : Leo un libro cada mes. / I read a book every month.
+el lápiz = pencil : ¿Me dejas un lápiz? / Can I borrow a pencil?
+el bolígrafo = pen : ¿Me dejas un bolígrafo? / Can I borrow a pen?
+el cuaderno = notebook : Escribo las palabras nuevas en mi cuaderno. / I write new words in my notebook.
+los deberes = homework : Haz los deberes. / Do your homework.
+la clase (lección) = lesson, class : Tengo clase de piano. / I have a piano lesson.
+la asignatura = subject : ¿Cuál es tu asignatura favorita? / What is your favorite subject?
+la pregunta = question : Tengo una pregunta. / I have a question.
+la respuesta (a una pregunta) = answer : No sé la respuesta. / I don't know the answer.
+la nota (de un examen) = grade, mark : Saqué buena nota. / I got a good grade.
+las matemáticas = math, maths, mathematics : Se me dan bien las matemáticas. / I'm good at math.
+
+[school A1 verb]
+deletrear = spell : ¿Puedes deletrearlo? / Can you spell it?
+practicar = practice, practise : Practico inglés cada día. / I practice English every day.
+repetir = repeat : ¿Puede repetir, por favor? / Can you repeat that, please?
+dibujar = draw : Me gusta dibujar animales. / I like drawing animals.
+contar (números) = count : Cuenta hasta diez. / Count to ten.
+preguntar = ask : Pregunta al profesor. / Ask the teacher.
+responder = answer, reply, respond : Responde a la pregunta. / Answer the question.
+corregir (un error) = correct : El profesor corrige mis errores. / The teacher corrects my mistakes.
+aprender = learn : Quiero aprender inglés. / I want to learn English.
+enseñar = teach : Enseña matemáticas. / She teaches math.
+leer = read : Leo antes de dormir. / I read before going to sleep.
+escribir = write : Escribe tu nombre aquí. / Write your name here.
+estudiar = study : Estudio por las tardes. / I study in the afternoons.
+
+[travel A1 noun]
+el tren = train : El tren llega a las nueve. / The train arrives at nine.
+el autobús = bus : Voy al trabajo en autobús. / I go to work by bus.
+el coche = car : Mi coche es rojo. / My car is red.
+el avión = plane, airplane, aeroplane : El avión sale a las seis. / The plane leaves at six.
+el barco = boat, ship : Vamos en barco a la isla. / We go to the island by boat.
+el taxi = taxi, cab : Vamos en taxi al aeropuerto. / We're going to the airport by taxi.
+la bicicleta = bicycle, bike : Voy al colegio en bicicleta. / I go to school by bicycle.
+el metro (transporte) = subway, underground, metro, tube : ¿Hay una estación de metro cerca? / Is there a subway station near here?
+el camión = truck, lorry : El camión lleva fruta al mercado. / The truck takes fruit to the market.
+el conductor = driver : El conductor del autobús es amable. / The bus driver is kind.
+el viaje = trip, journey : ¡Buen viaje! / Have a good trip!
+las vacaciones = vacation, holiday, holidays : Estamos de vacaciones. / We are on vacation.
+la isla = island : Viven en una isla pequeña. / They live on a small island.
+la cámara = camera : Mi cámara hace buenas fotos. / My camera takes good photos.
+el extranjero (persona) = foreigner : Es extranjero, pero habla español. / He's a foreigner, but he speaks Spanish.
+el aeropuerto = airport : El aeropuerto está lejos. / The airport is far away.
+el hotel = hotel : El hotel está en el centro. / The hotel is in the center.
+la playa = beach : Vamos a la playa en verano. / We go to the beach in summer.
+el mapa = map : Busca la calle en el mapa. / Look for the street on the map.
+la estación (de tren o autobús) = station : La estación está cerca. / The station is near.
+
+[travel A1 verb]
+ir = go : Voy a la playa. / I go to the beach.
+venir = come : Ven aquí. / Come here.
+llegar = arrive : Llegamos tarde. / We arrived late.
+conducir = drive : No sé conducir. / I can't drive.
+volar = fly : Los pájaros vuelan. / Birds fly.
+visitar = visit : Quiero visitar Roma. / I want to visit Rome.
+montar (en bici o a caballo) = ride : ¿Sabes montar en bici? / Can you ride a bike?
+caminar = walk : Camino al trabajo. / I walk to work.
+quedarse = stay : Me quedo en casa. / I'm staying at home.
+viajar = travel : Me gusta viajar. / I like to travel.
+
+[basics A1 pronoun]
+yo = I : Yo soy de España. / I am from Spain.
+tú = you : ¿Tú hablas inglés? / Do you speak English?
+él = he : Él es mi hermano. / He is my brother.
+ella = she : Ella es mi amiga. / She is my friend.
+nosotros = we : Nosotros vivimos aquí. / We live here.
+ellos = they : Ellos no vienen. / They aren't coming.
+eso (cosa ya mencionada) = it : ¿Mi coche? Eso es lo que más uso. / My car? I use it a lot.
+me (a mí) = me : Ayúdame. / Help me.
+lo (a él) = him : Lo conozco. / I know him.
+la (a ella) = her : La veo cada día. / I see her every day.
+nos (a nosotros) = us : Nos esperan. / They are waiting for us.
+los (a ellos) = them : Los compré ayer. / I bought them yesterday.
+esto = this : ¿Qué es esto? / What is this?
+el mío = mine : Este libro es mío. / This book is mine.
+el tuyo = yours : ¿Es tuyo este abrigo? / Is this coat yours?
+algo (en frases afirmativas) = something : Quiero comer algo. / I want to eat something.
+alguien = someone, somebody : Alguien llama a la puerta. / Someone is at the door.
+nada (ninguna cosa) = nothing : No hay nada en la caja. / There is nothing in the box.
+todo (todas las cosas) = everything : Todo está listo. / Everything is ready.
+todos (todas las personas) = everyone, everybody : Todos están aquí. / Everyone is here.
+quién = who : ¿Quién es ella? / Who is she?
+qué = what : ¿Qué haces? / What are you doing?
+cuál = which, which one : ¿Cuál prefieres? / Which do you prefer?
+el uno al otro = each other, one another : Se quieren el uno al otro. / They love each other.
+el suyo (de ella) = hers : Este abrigo es el suyo. / This coat is hers.
+algo (en preguntas) = anything : ¿Quieres algo de la tienda? / Do you want anything from the store?
+cualquiera (persona) = anyone, anybody : Cualquiera puede hacerlo. / Anyone can do it.
+
+[basics A1 determiner]
+mi = my : Mi casa es pequeña. / My house is small.
+tu = your : ¿Dónde está tu abrigo? / Where is your coat?
+su (de él) = his : Su coche es nuevo. / His car is new.
+su (de ella) = her : Su madre es rusa. / Her mother is Russian.
+nuestro = our : Nuestro hijo tiene dos años. / Our son is two years old.
+su (de ellos) = their : Su casa tiene jardín. / Their house has a garden.
+este (aquí) = this : Este café está frío. / This coffee is cold.
+ese (ahí) = that : Ese chico es mi primo. / That boy is my cousin.
+estos = these : Estos zapatos son caros. / These shoes are expensive.
+esos = those : ¿Quiénes son esos niños? / Who are those children?
+cada = each, every : Cada niño tiene un libro. / Each child has a book.
+otro = another : ¿Otro café? / Another coffee?
+ambos = both : Ambos hermanos juegan al tenis. / Both brothers play tennis.
+mucho (con incontables) = much, a lot of, lots of : No tengo mucho tiempo. / I don't have much time.
+muchos = many, a lot of, lots of : Tengo muchos amigos. / I have many friends.
+algunos = some : Tengo algunos libros en inglés. / I have some books in English.
+un = a, an : Tengo un perro. / I have a dog.
+el (artículo) = the : El sol. / The sun.
+su (de una cosa o animal) = its : El perro mueve su cola. / The dog wags its tail.
+alguno (en preguntas) = any : ¿Tienes alguna pregunta? / Do you have any questions?
+de quién = whose : ¿De quién es este abrigo? / Whose coat is this?
+más (cantidad) = more : ¿Quieres más pan? / Do you want more bread?
+
+[basics A1 preposition]
+en (dentro de) = in : Las llaves están en el bolso. / The keys are in the bag.
+en (encima, tocando) = on : El libro está en la mesa. / The book is on the table.
+de (procedencia) = from : Soy de Valencia. / I'm from Valencia.
+de (pertenencia) = of : La puerta de la casa. / The door of the house.
+con = with : Ven conmigo. / Come with me.
+para = for : Esto es para ti. / This is for you.
+debajo de = under, below, underneath, beneath : El gato está debajo de la mesa. / The cat is under the table.
+entre (dos cosas) = between : El banco está entre el hotel y la iglesia. / The bank is between the hotel and the church.
+detrás de = behind : El perro está detrás de la puerta. / The dog is behind the door.
+delante de = in front of : Te espero delante del cine. / I'll wait for you in front of the cinema.
+cerca de = near, close to : Vivo cerca del centro. / I live near the center.
+al lado de = next to, beside : Siéntate a mi lado. / Sit next to me.
+antes de = before : Lávate las manos antes de comer. / Wash your hands before eating.
+después de = after : Te llamo después de la cena. / I'll call you after dinner.
+hasta (un momento) = until, till : Trabajo hasta las seis. / I work until six.
+sobre (acerca de) = about : Es un libro sobre España. / It's a book about Spain.
+como (igual que) = like : Corre como el viento. / He runs like the wind.
+a través de = through : Caminamos a través del bosque. / We walk through the forest.
+alrededor de = around : Hay árboles alrededor de la casa. / There are trees around the house.
+a (hacia un lugar) = to : Voy a Madrid. / I'm going to Madrid.
+a (las tres, las cuatro...) = at : La clase empieza a las tres. / The class starts at three.
+por (tren, correo...) = by : Me lo mandó por correo. / She sent it to me by mail.
+al interior de = into : Entró al interior de la casa. / He went into the house.
+por encima de = above, over : El avión vuela por encima de las nubes. / The plane flies above the clouds.
+
+[basics A1 conjunction]
+y = and : Pan y agua. / Bread and water.
+pero = but : Es pequeño pero bonito. / It's small but nice.
+o = or : ¿Té o café? / Tea or coffee?
+porque = because : Estoy en casa porque llueve. / I'm at home because it's raining.
+si (condición) = if : Si quieres, vamos. / If you want, we can go.
+cuando = when : Cuando llueve, me quedo en casa. / When it rains, I stay at home.
+así que = so : Estoy cansado, así que me voy. / I'm tired, so I'm leaving.
+que (en comparaciones) = than : Es más alto que yo. / He's taller than me.
+
+[basics A1 adverb]
+sí = yes, yeah : Sí, hablo un poco de inglés. / Yes, I speak a little English.
+no (respuesta) = no : No, gracias, no tengo hambre. / No, thank you, I'm not hungry.
+aquí = here : Vivo aquí. / I live here.
+allí = there : Mi hotel está allí. / My hotel is there.
+muy = very : Hace mucho frío. / It's very cold.
+demasiado (con adjetivos) = too : Es demasiado caro. / It's too expensive.
+también = also, too, as well : Yo también hablo francés. / I also speak French.
+solo (únicamente) = only, just : Solo tengo cinco euros. / I only have five euros.
+juntos = together : Comemos juntos. / We eat together.
+quizás = maybe, perhaps : Quizás mañana. / Maybe tomorrow.
+dónde = where : ¿Dónde vives? / Where do you live?
+cuándo = when : ¿Cuándo es la fiesta? / When is the party?
+por qué = why : ¿Por qué lloras? / Why are you crying?
+cómo = how : ¿Cómo estás? / How are you?
+bien = well : Habla muy bien inglés. / She speaks English very well.
+fuera = outside, out : Los niños juegan fuera. / The children are playing outside.
+arriba (hacia arriba) = up : Mira arriba, hay un pájaro. / Look up, there's a bird.
+abajo (hacia abajo) = down : No mires abajo. / Don't look down.
+lejos = far, far away, a long way : Vivo muy lejos. / I live very far away.
+en todas partes = everywhere : Hay flores en todas partes. / There are flowers everywhere.
+de verdad = really : ¿De verdad? / Really?
+todo recto = straight ahead, straight on, straight : Sigue todo recto hasta el banco. / Go straight ahead to the bank.
+de vuelta (al sitio anterior) = back : Estoy de vuelta. / I'm back.
+casi = almost, nearly : Son casi las tres. / It's almost three.
+
+[basics A1 interjection]
+hola = hello, hi : ¡Hola! ¿Qué tal? / Hello! How are you?
+adiós = goodbye, bye, bye-bye : Adiós, hasta mañana. / Goodbye, see you tomorrow.
+por favor = please : Un café, por favor. / A coffee, please.
+gracias = thank you, thanks : Muchas gracias. / Thank you very much.
+lo siento = sorry, I'm sorry : Lo siento, llego tarde. / Sorry, I'm late.
+perdone (para llamar la atención) = excuse me : Perdone, ¿dónde está el banco? / Excuse me, where is the bank?
+buenos días = good morning : Buenos días, ¿cómo estás? / Good morning, how are you?
+buenas tardes (al saludar, tras comer) = good afternoon : Buenas tardes, señor López. / Good afternoon, Mr. López.
+buenas noches (al irse a dormir) = good night : Buenas noches, hasta mañana. / Good night, see you tomorrow.
+bienvenido = welcome : ¡Bienvenido a Madrid! / Welcome to Madrid!
+de acuerdo = OK, okay, all right, alright : De acuerdo, vamos. / OK, let's go.
+de nada = you're welcome : —Gracias. —De nada. / "Thank you." "You're welcome."
+
+[basics A1 verb]
+ser (o estar) = be : Quiero ser médico. / I want to be a doctor.
+tener = have : Tengo dos gatos. / I have two cats.
+hacer (una actividad) = do : ¿Qué vas a hacer hoy? / What are you going to do today?
+hacer (fabricar, preparar) = make : Voy a hacer una tarta. / I'm going to make a cake.
+poder (ser capaz) = can, be able to : ¿Puedes ayudarme? / Can you help me?
+deber (obligación) = must, have to : Debes parar aquí. / You must stop here.
+querer (desear) = want : ¿Quieres agua? / Do you want some water?
+necesitar = need : Necesito ayuda. / I need help.
+gustar = like : Me gusta la música. / I like music.
+saber = know : No lo sé. / I don't know.
+
+[time A1 number]
+uno = one : Solo tengo un hermano. / I only have one brother.
+dos = two : Tenemos dos gatos. / We have two cats.
+tres = three : El café cuesta tres euros. / The coffee costs three euros.
+cuatro = four : La mesa tiene cuatro patas. / The table has four legs.
+cinco = five : Mi hija tiene cinco años. / My daughter is five years old.
+seis = six : Me levanto a las seis. / I get up at six.
+siete = seven : La semana tiene siete días. / A week has seven days.
+ocho = eight : Trabajo ocho horas al día. / I work eight hours a day.
+nueve = nine : La clase empieza a las nueve. / The class starts at nine.
+diez = ten : Cuenta hasta diez. / Count to ten.
+once = eleven : Hay once jugadores en el equipo. / There are eleven players on the team.
+doce = twelve : El año tiene doce meses. / A year has twelve months.
+trece = thirteen : Mi primo tiene trece años. / My cousin is thirteen.
+catorce = fourteen : Faltan catorce días para mi cumpleaños. / There are fourteen days until my birthday.
+quince = fifteen : El tren sale en quince minutos. / The train leaves in fifteen minutes.
+dieciséis = sixteen : Mi hermana tiene dieciséis años. / My sister is sixteen.
+diecisiete = seventeen : El libro cuesta diecisiete euros. / The book costs seventeen euros.
+dieciocho = eighteen : Con dieciocho años puedes votar. / You can vote when you're eighteen.
+diecinueve = nineteen : Hay diecinueve sillas en la sala. / There are nineteen chairs in the room.
+veinte = twenty : Tardo veinte minutos en llegar al trabajo. / It takes me twenty minutes to get to work.
+treinta = thirty : Abril tiene treinta días. / April has thirty days.
+cuarenta = forty : Mi padre tiene cuarenta años. / My father is forty.
+cincuenta = fifty : El billete cuesta cincuenta euros. / The ticket costs fifty euros.
+sesenta = sixty : Una hora tiene sesenta minutos. / An hour has sixty minutes.
+setenta = seventy : Mi abuela tiene setenta años. / My grandmother is seventy.
+ochenta = eighty : El hotel tiene ochenta habitaciones. / The hotel has eighty rooms.
+noventa = ninety : La película dura noventa minutos. / The movie is ninety minutes long.
+
+[time A1 noun]
+el lunes = Monday : El lunes empiezo a trabajar. / I start work on Monday.
+el martes = Tuesday : El martes tengo clase de inglés. / I have an English class on Tuesday.
+el miércoles = Wednesday : Nos vemos el miércoles. / See you on Wednesday.
+el jueves = Thursday : El jueves voy al médico. / I'm going to the doctor on Thursday.
+el viernes = Friday : El viernes salimos a cenar. / On Friday we go out for dinner.
+el sábado = Saturday : El sábado no trabajo. / I don't work on Saturday.
+el domingo = Sunday : Los domingos no trabajo. / I don't work on Sundays.
+la primavera = spring : En primavera hay muchas flores. / There are a lot of flowers in spring.
+el verano = summer : En verano hace calor. / It's hot in summer.
+el otoño = fall, autumn : En otoño caen las hojas. / The leaves fall in the fall.
+el invierno = winter : En invierno nieva. / It snows in winter.
+el día = day : Hace un día precioso. / It's a beautiful day.
+la semana = week : Hay siete días en una semana. / There are seven days in a week.
+el mes = month : Febrero es el mes más corto. / February is the shortest month.
+el año = year : Tengo veinte años. / I am twenty years old.
+la hora (sesenta minutos) = hour : El viaje dura dos horas. / The trip takes two hours.
+el minuto = minute : Espera un minuto. / Wait a minute.
+el momento = moment : Un momento, por favor. / One moment, please.
+la mañana = morning : Trabajo por la mañana. / I work in the morning.
+la tarde (después de comer) = afternoon : Nos vemos esta tarde. / See you this afternoon.
+la tarde (al anochecer) = evening : Por la tarde vemos la tele. / We watch TV in the evening.
+la noche = night : No duermo bien por la noche. / I don't sleep well at night.
+el fin de semana = weekend : ¡Buen fin de semana! / Have a nice weekend!
+el tiempo (las horas) = time : No tengo tiempo. / I don't have time.
+la fecha = date : ¿Qué fecha es hoy? / What's the date today?
+el cumpleaños = birthday : ¡Feliz cumpleaños! / Happy birthday!
+el futuro = future : Pienso mucho en el futuro. / I think about the future a lot.
+la edad = age : Tenemos la misma edad. / We are the same age.
+la mitad = half : Quiero la mitad. / I want half.
+el número = number : ¿Cuál es tu número de teléfono? / What is your phone number?
+el fin (de algo) = end : Es el fin de la película. / It's the end of the film.
+el cuarto (quince minutos) = quarter : Son las tres y cuarto. / It's a quarter past three.
+el nacimiento = birth : Escribe tu fecha de nacimiento. / Write your date of birth.
+el par (dos cosas iguales) = pair : Necesito un par de zapatos nuevos. / I need a new pair of shoes.
+
+[time A1 noun*]
+enero = January : En enero hace mucho frío. / It's very cold in January.
+febrero = February : Febrero es el mes más corto. / February is the shortest month.
+marzo = March : Mi cumpleaños es en marzo. / My birthday is in March.
+abril = April : En abril llueve mucho. / It rains a lot in April.
+mayo = May : Se casan en mayo. / They're getting married in May.
+junio = June : Las clases terminan en junio. / Classes end in June.
+julio = July : En julio vamos a la playa. / We go to the beach in July.
+agosto = August : En agosto hace mucho calor. / It's very hot in August.
+septiembre = September : El colegio empieza en septiembre. / School starts in September.
+octubre = October : Viajamos a Londres en octubre. / We're traveling to London in October.
+noviembre = November : Noviembre tiene treinta días. / November has thirty days.
+diciembre = December : La Navidad es en diciembre. / Christmas is in December.
+
+[time A1 adverb]
+hoy = today : Hoy es martes. / Today is Tuesday.
+mañana = tomorrow : Mañana no trabajo. / I'm not working tomorrow.
+ayer = yesterday : Ayer fui al cine. / Yesterday I went to the cinema.
+esta noche = tonight : ¿Qué haces esta noche? / What are you doing tonight?
+ahora = now : ¿Dónde estás ahora? / Where are you now?
+siempre = always : Siempre desayuno café. / I always have coffee for breakfast.
+nunca = never : Nunca como carne. / I never eat meat.
+normalmente = usually, normally : Normalmente ceno a las nueve. / I usually have dinner at nine.
+a veces = sometimes : A veces voy andando. / Sometimes I walk.
+a menudo = often : Voy a menudo al cine. / I often go to the cinema.
+otra vez = again, once again, once more : Inténtalo otra vez. / Try again.
+pronto = soon : Nos vemos pronto. / See you soon.
+temprano = early : Me levanto temprano. / I get up early.
+tarde = late : Es muy tarde. / It's very late.
+luego = later, then : Hasta luego. / See you later.
+ya (antes de ahora) = already : Ya he comido. / I have already eaten.
+todavía no = not yet : —¿Estás listo? —Todavía no. / "Are you ready?" "Not yet."
+una vez = once : Voy al gimnasio una vez por semana. / I go to the gym once a week.
+hace (dos días, un año...) = ago : Llegué hace dos días. / I arrived two days ago.
+
+[time A1 adjective]
+primero = first : Es mi primer día. / It's my first day.
+segundo = second : Vivo en el segundo piso. / I live on the second floor.
+último (final) = last : Es el último tren. / It's the last train.
+próximo = next : La próxima semana. / Next week.
+
+[body A1 noun]
+la cabeza = head : Me duele la cabeza. / My head hurts.
+la cara = face : Lávate la cara. / Wash your face.
+el ojo = eye : Tiene los ojos verdes. / She has green eyes.
+la nariz = nose : Tengo la nariz fría. / My nose is cold.
+la boca = mouth : Abre la boca. / Open your mouth.
+la oreja = ear : Me duele la oreja izquierda. / My left ear hurts.
+el diente = tooth : Me cepillo los dientes. / I brush my teeth.
+el pelo = hair : Tiene el pelo largo. / She has long hair.
+el cuello (del cuerpo) = neck : La jirafa tiene el cuello largo. / The giraffe has a long neck.
+el hombro = shoulder : Me duele el hombro derecho. / My right shoulder hurts.
+el brazo = arm : Me he roto el brazo. / I've broken my arm.
+la mano = hand : Dame la mano. / Give me your hand.
+el dedo (de la mano) = finger : Lleva un anillo en el dedo. / She has a ring on her finger.
+la pierna = leg : Se rompió la pierna. / He broke his leg.
+la rodilla = knee : Me duele la rodilla cuando corro. / My knee hurts when I run.
+el pie = foot : Voy a pie. / I go on foot.
+el cuerpo = body : El agua es buena para el cuerpo. / Water is good for the body.
+la espalda = back : Me duele la espalda. / My back hurts.
+el corazón = heart : Su corazón late muy rápido. / His heart is beating very fast.
+el hueso (del esqueleto) = bone : El perro tiene un hueso. / The dog has a bone.
+el cerebro = brain : El cerebro necesita descanso. / The brain needs rest.
+el médico = doctor : Necesito un médico. / I need a doctor.
+el enfermero = nurse : El enfermero me toma la temperatura. / The nurse takes my temperature.
+el hospital = hospital : Está en el hospital. / He is in the hospital.
+la medicina = medicine : Toma la medicina después de comer. / Take the medicine after you eat.
+el dolor de cabeza = headache : Tengo dolor de cabeza. / I have a headache.
+la fiebre = fever, temperature : El niño tiene fiebre. / The child has a fever.
+la salud = health : Caminar es bueno para la salud. / Walking is good for your health.
+el resfriado = cold : Tengo un resfriado. / I have a cold.
+la voz = voice : Tienes una voz muy bonita. / You have a beautiful voice.
+
+[body A1 adjective]
+enfermo = sick, ill : Hoy estoy enfermo. / I'm sick today.
+cansado = tired : Estoy muy cansado. / I'm very tired.
+sano = healthy : La fruta es comida sana. / Fruit is healthy food.
+alto (persona) = tall : Mi hermano es muy alto. / My brother is very tall.
+bajo (persona) = short : Mi hermano es bajo, pero yo soy alto. / My brother is short, but I'm tall.
+gordo = fat : Nuestro gato está muy gordo. / Our cat is very fat.
+guapo (hombre) = handsome, good-looking : Tu novio es muy guapo. / Your boyfriend is very handsome.
+despierto = awake : ¿Estás despierto? / Are you awake?
+
+[body A1 verb]
+doler (la cabeza, un golpe) = hurt : Me duele el pie. / My foot hurts.
+respirar = breathe : Respira despacio. / Breathe slowly.
+despertarse = wake up : Me despierto a las siete. / I wake up at seven.
+levantarse (de la cama) = get up : Me levanto a las ocho. / I get up at eight.
+descansar = rest, relax, have a rest : Necesito descansar un poco. / I need to rest a little.
+
+[city A1 noun]
+la ciudad = city, town : Barcelona es una ciudad grande. / Barcelona is a big city.
+el pueblo (localidad) = town, village : Vivo en un pueblo pequeño. / I live in a small town.
+la calle = street : Vivo en esta calle. / I live on this street.
+la carretera = road : Esta carretera va a la playa. / This road goes to the beach.
+el parque = park : Vamos al parque. / Let's go to the park.
+la tienda = store, shop : La tienda abre a las diez. / The store opens at ten.
+el supermercado = supermarket : Voy al supermercado. / I'm going to the supermarket.
+la librería (tienda) = bookstore, bookshop : Compré esta novela en la librería. / I bought this novel at the bookstore.
+el banco (dinero) = bank : El banco cierra a las dos. / The bank closes at two.
+el cine = cinema, movie theater, movies : Vamos al cine esta noche. / We're going to the cinema tonight.
+el teatro = theater, theatre : Esta noche vamos al teatro. / We're going to the theater tonight.
+la iglesia = church : Hay una iglesia en la plaza. / There's a church in the square.
+el templo = temple : Visitamos un templo en Japón. / We visited a temple in Japan.
+el edificio = building : Es un edificio muy alto. / It's a very tall building.
+la torre = tower : La torre es muy alta. / The tower is very tall.
+el puente = bridge : Cruza el puente. / Cross the bridge.
+la fábrica = factory : Mi padre trabaja en una fábrica. / My father works in a factory.
+la granja = farm : En la granja hay vacas y caballos. / There are cows and horses on the farm.
+la esquina = corner : La farmacia está en la esquina. / The pharmacy is on the corner.
+la parada (de autobús) = stop : Bájate en la próxima parada. / Get off at the next stop.
+el sitio (lugar) = place : Es un sitio muy bonito. / It's a very nice place.
+el aparcamiento = parking lot, car park : El aparcamiento está lleno. / The parking lot is full.
+el palacio = palace : El rey vive en un palacio. / The king lives in a palace.
+la policía (cuerpo) = police : Llama a la policía. / Call the police.
+el bombero = firefighter, fireman : El bombero salvó al niño. / The firefighter saved the boy.
+el país = country : ¿De qué país eres? / What country are you from?
+el mundo = world : Quiero viajar por el mundo. / I want to travel around the world.
+el mercado = market : Compro la fruta en el mercado. / I buy fruit at the market.
+el museo = museum : El museo es gratis los domingos. / The museum is free on Sundays.
+la farmacia = pharmacy, drugstore, chemist's : Compra aspirinas en la farmacia. / Buy some aspirin at the pharmacy.
+el camino = way, path, road : ¿Sabes el camino? / Do you know the way?
+la manzana (de casas) = block : El hotel está a una manzana de aquí. / The hotel is one block from here.
+el asiento = seat : ¿Está libre este asiento? / Is this seat free?
+
+[nature A1 noun]
+el animal = animal : ¿Cuál es tu animal favorito? / What is your favorite animal?
+el perro = dog : Mi perro es muy bueno. / My dog is very good.
+el gato = cat : El gato duerme todo el día. / The cat sleeps all day.
+el pájaro = bird : Hay un pájaro en el árbol. / There is a bird in the tree.
+el pez = fish #animal : Hay un pez rojo en el agua. / There's a red fish in the water.
+el caballo = horse : Sabe montar a caballo. / She can ride a horse.
+la vaca = cow : La vaca da leche. / The cow gives milk.
+el cerdo (animal) = pig : El cerdo está en el barro. / The pig is in the mud.
+la oveja = sheep : La oveja es blanca. / The sheep is white.
+el conejo = rabbit : El conejo come zanahorias. / The rabbit eats carrots.
+el ratón (animal) = mouse : El gato corre detrás del ratón. / The cat is running after the mouse.
+la rata = rat : Vi una rata en la calle. / I saw a rat in the street.
+el león = lion : El león duerme bajo un árbol. / The lion sleeps under a tree.
+el tigre = tiger : El tigre es un animal peligroso. / The tiger is a dangerous animal.
+el oso = bear : Hay un oso en el bosque. / There's a bear in the forest.
+el mono (animal) = monkey : El mono sube al árbol. / The monkey climbs the tree.
+la rana = frog : Una rana salta al agua. / A frog jumps into the water.
+la serpiente = snake : Me dan miedo las serpientes. / I'm afraid of snakes.
+la abeja = bee : Hay una abeja en la flor. / There's a bee on the flower.
+la mariposa = butterfly : Una mariposa azul entra por la ventana. / A blue butterfly comes in through the window.
+el árbol = tree : Hay un árbol en el jardín. / There is a tree in the garden.
+la flor = flower : Las flores son para mi madre. / The flowers are for my mother.
+la hierba (césped) = grass : Los niños juegan en la hierba. / The children play on the grass.
+la hoja (de árbol) = leaf : Una hoja cae del árbol. / A leaf falls from the tree.
+el sol = sun : El sol sale temprano. / The sun rises early.
+la luna = moon : La luna está preciosa esta noche. / The moon is beautiful tonight.
+la estrella = star : Se ven muchas estrellas. / You can see a lot of stars.
+el cielo (azul, con nubes) = sky : El cielo está azul. / The sky is blue.
+la nube = cloud : No hay ni una nube en el cielo. / There isn't a cloud in the sky.
+la lluvia = rain : No me gusta la lluvia. / I don't like the rain.
+la nieve = snow : A los niños les encanta la nieve. / The children love the snow.
+el viento = wind : Hoy hace mucho viento. / There's a lot of wind today.
+el tiempo (lluvia, sol...) = weather : ¿Qué tiempo hace? / What's the weather like?
+el mar = sea : Me baño en el mar. / I swim in the sea.
+el río = river : El río pasa por la ciudad. / The river runs through the city.
+la montaña = mountain : Vamos a la montaña. / We're going to the mountains.
+la colina = hill : La casa está en una colina. / The house is on a hill.
+el campo (de cultivo) = field : El agricultor trabaja en el campo. / The farmer works in the field.
+la piedra = stone, rock : Hay una piedra en mi zapato. / There's a stone in my shoe.
+el fuego = fire : El fuego está muy caliente. / The fire is very hot.
+el hielo = ice : Un vaso de agua con hielo, por favor. / A glass of water with ice, please.
+el aire = air : Necesito aire fresco. / I need some fresh air.
+el zoo = zoo : Los niños quieren ir al zoo. / The children want to go to the zoo.
+la rosa (flor) = rose : Me regaló una rosa roja. / He gave me a red rose.
+el suelo (en la calle o el campo) = ground : Se sentó en el suelo del parque. / She sat on the ground in the park.
+el murciélago = bat : El murciélago vuela de noche. / The bat flies at night.
+
+[nature A1 adjective]
+soleado = sunny : Es un día soleado. / It's a sunny day.
+nublado = cloudy : Hoy el cielo está nublado. / The sky is cloudy today.
+lluvioso = rainy : Es un día lluvioso. / It's a rainy day.
+caluroso = hot : Hoy hace mucho calor. / It's very hot today.
+frío (con poca temperatura) = cold : El agua está fría. / The water is cold.
+cálido = warm : El agua está cálida. / The water is warm.
+con niebla = foggy : Fue una mañana fría y con niebla. / It was a cold, foggy morning.
+con nieve = snowy : Me gustan las montañas con nieve. / I like snowy mountains.
+
+[nature A1 verb]
+llover = rain : Está lloviendo. / It's raining.
+
+[leisure A1 noun]
+la música = music : Escucho música en el tren. / I listen to music on the train.
+la canción = song : Me encanta esta canción. / I love this song.
+la película = movie, film : Vemos una película cada viernes. / We watch a movie every Friday.
+el juego = game : Es un juego muy divertido. / It's a very fun game.
+el deporte = sport, sports : Hago deporte tres veces por semana. / I do sport three times a week.
+el fútbol = soccer, football : Juego al fútbol los sábados. / I play soccer on Saturdays.
+el baloncesto = basketball : Jugamos al baloncesto los lunes. / We play basketball on Mondays.
+el tenis = tennis : ¿Juegas al tenis? / Do you play tennis?
+el voleibol = volleyball : Juegan al voleibol en la playa. / They play volleyball on the beach.
+el béisbol = baseball : El béisbol es popular en Estados Unidos. / Baseball is popular in the United States.
+la natación = swimming : La natación es un buen deporte. / Swimming is a good sport.
+la piscina = swimming pool, pool : El hotel tiene piscina. / The hotel has a swimming pool.
+el balón = ball : Pásame el balón. / Pass me the ball.
+el equipo (de personas) = team : Mi equipo ha ganado. / My team has won.
+el jugador = player : Es el mejor jugador del equipo. / He's the best player on the team.
+la fiesta (con amigos) = party : El sábado hay una fiesta. / There is a party on Saturday.
+el regalo = gift, present : Tengo un regalo para ti. / I have a gift for you.
+la guitarra = guitar : Toca la guitarra. / She plays the guitar.
+el piano = piano : Mi hermana toca el piano. / My sister plays the piano.
+el cantante = singer : Es mi cantante favorita. / She's my favorite singer.
+el actor = actor : El actor es muy famoso. / The actor is very famous.
+la foto = photo, picture, photograph : ¿Me haces una foto? / Can you take a photo of me?
+el cuadro = painting, picture : Hay un cuadro en la pared. / There's a painting on the wall.
+el arte = art : Me interesa el arte moderno. / I'm interested in modern art.
+el concierto = concert : El concierto empieza a las ocho. / The concert starts at eight.
+el juguete = toy : El niño quiere un juguete nuevo. / The boy wants a new toy.
+la muñeca (juguete) = doll : La niña duerme con su muñeca. / The girl sleeps with her doll.
+la cometa = kite : Volamos una cometa en la playa. / We fly a kite on the beach.
+la revista = magazine : Leo una revista en el tren. / I read a magazine on the train.
+el poema = poem : Escribió un poema de amor. / He wrote a love poem.
+el cuento = story : Cuéntame un cuento. / Tell me a story.
+la afición = hobby : ¿Qué aficiones tienes? / What hobbies do you have?
+el sueño (al dormir) = dream : Anoche tuve un sueño extraño. / I had a strange dream last night.
+el club = club : Soy miembro de un club de ajedrez. / I'm a member of a chess club.
+el vídeo = video : Mira este vídeo. / Watch this video.
+el festival = festival : El festival de música es en verano. / The music festival is in the summer.
+la ópera = opera : A mi madre le gusta la ópera. / My mother likes opera.
+el tambor = drum : El niño toca el tambor. / The boy plays the drum.
+el fantasma = ghost : ¿Crees que hay un fantasma en la casa? / Do you think there's a ghost in the house?
+el concurso = contest, competition : Ganó un concurso de baile. / She won a dance contest.
+la colección = collection : Tiene una colección de sellos. / He has a stamp collection.
+la actividad = activity : Nadar es una actividad divertida. / Swimming is a fun activity.
+el programa (de televisión) = program, programme, show : Mi programa favorito es a las nueve. / My favorite program is on at nine.
+el bate = bat #sport : Golpea la pelota con el bate. / Hit the ball with the bat.
+el partido (deporte) = match, game : El partido empieza a las ocho. / The match starts at eight.
+la pesca = fishing : A mi abuelo le gusta la pesca. / My grandfather likes fishing.
+el músico = musician : Mi tío es músico. / My uncle is a musician.
+
+[leisure A1 verb]
+jugar = play : Los niños juegan en el parque. / The children play in the park.
+nadar = swim : No sé nadar. / I can't swim.
+correr = run : Corro por las mañanas. / I run in the mornings.
+cantar = sing : Canta muy bien. / She sings very well.
+bailar = dance : ¿Quieres bailar? / Do you want to dance?
+saltar = jump : El gato salta a la cama. / The cat jumps onto the bed.
+pintar = paint : Vamos a pintar la pared de azul. / We're going to paint the wall blue.
+ganar (un partido) = win : Queremos ganar el partido. / We want to win the match.
+disfrutar = enjoy : ¡Disfruta de la cena! / Enjoy your dinner!
+celebrar = celebrate : Celebramos su cumpleaños en casa. / We celebrate her birthday at home.
+
+[feelings A1 adjective]
+feliz = happy : Soy muy feliz. / I'm very happy.
+triste = sad, unhappy : ¿Por qué estás triste? / Why are you sad?
+enfadado = angry, mad : Mi madre está enfadada. / My mother is angry.
+aburrido (que aburre) = boring : La película es aburrida. / The film is boring.
+divertido = fun, funny : El juego es muy divertido. / The game is a lot of fun.
+emocionado (con ilusión) = excited : Los niños están emocionados con el viaje. / The children are excited about the trip.
+asustado = afraid, scared, frightened : El perro está asustado por el ruido. / The dog is afraid of the noise.
+amable = kind, nice : Eres muy amable. / You are very kind.
+simpático = nice, friendly : Tu hermano es muy simpático. / Your brother is very nice.
+tímido = shy : Es tímido y habla poco. / He's shy and doesn't talk much.
+listo (inteligente) = clever, smart, intelligent : Es una niña muy lista. / She's a very clever girl.
+fuerte = strong : Es un hombre muy fuerte. / He's a very strong man.
+solitario = lonely : Se siente solitario en la ciudad. / He feels lonely in the city.
+maleducado = rude, impolite : No seas maleducado con tu abuela. / Don't be rude to your grandmother.
+famoso = famous : Es una actriz famosa. / She is a famous actress.
+rico (con dinero) = rich, wealthy : Es rica y tiene tres casas. / She's rich and has three houses.
+pobre = poor : Su familia era muy pobre. / His family was very poor.
+importante = important : Es una reunión importante. / It's an important meeting.
+interesado = interested : Estoy interesado en el arte. / I'm interested in art.
+cuidadoso = careful : Es un conductor muy cuidadoso. / He's a very careful driver.
+afortunado = lucky, fortunate : Soy afortunado de tener buenos amigos. / I'm lucky to have good friends.
+contento = glad, happy, pleased : Estoy contento de verte. / I'm glad to see you.
+exitoso = successful : Es una escritora exitosa. / She's a successful writer.
+tranquilo (lugar sin ruido) = quiet, peaceful : Vivimos en una calle tranquila. / We live on a quiet street.
+seguro (convencido) = sure, certain : ¿Estás seguro? / Are you sure?
+perezoso = lazy : No seas perezoso y levántate. / Don't be lazy, get up.
+gracioso (que hace reír) = funny : Cuenta chistes muy graciosos. / He tells very funny jokes.
+
+[feelings A1 noun]
+el amor = love : Es una historia de amor. / It's a love story.
+la suerte = luck : ¡Buena suerte! / Good luck!
+el beso = kiss : Dame un beso. / Give me a kiss.
+la sonrisa = smile : Tienes una sonrisa bonita. / You have a nice smile.
+la esperanza = hope : Nunca pierdas la esperanza. / Never lose hope.
+la sorpresa = surprise : ¡Qué sorpresa! / What a surprise!
+la verdad = truth : Dime la verdad. / Tell me the truth.
+
+[feelings A1 verb]
+sentir = feel : Me siento bien. / I feel good.
+llorar = cry : No llores. / Don't cry.
+reír = laugh : Siempre me haces reír. / You always make me laugh.
+sonreír = smile : Sonríe para la foto. / Smile for the photo.
+preocuparse = worry : No te preocupes. / Don't worry.
+esperar (tener esperanza) = hope : Espero verte pronto. / I hope to see you soon.
+
+[describing A1 adjective]
+grande = big, large : Tienen una casa grande. / They have a big house.
+pequeño = small, little : Es un coche pequeño. / It's a small car.
+nuevo = new : Tengo un móvil nuevo. / I have a new phone.
+bueno = good : Es un buen restaurante. / It's a good restaurant.
+malo = bad : Hoy es un mal día. / Today is a bad day.
+mejor = better : Hoy me siento mejor. / I feel better today.
+el mejor = best : Es el mejor jugador del equipo. / He's the best player on the team.
+bonito = pretty, nice, beautiful, lovely : ¡Qué bonito! / How pretty!
+feo = ugly : Es un edificio feo. / It's an ugly building.
+largo = long : Es una historia larga. / It's a long story.
+corto = short #length : Tiene el pelo corto. / She has short hair.
+alto (edificio, precio) = high : El precio es demasiado alto. / The price is too high.
+rápido (que va deprisa) = fast, quick : Es un coche muy rápido. / It's a very fast car.
+lento = slow : El ordenador va lento. / The computer is slow.
+fácil = easy : El examen es fácil. / The exam is easy.
+difícil = difficult, hard : Es una pregunta difícil. / It's a difficult question.
+caro = expensive : Este hotel es caro. / This hotel is expensive.
+barato = cheap, inexpensive : Busco algo más barato. / I'm looking for something cheaper.
+gratis = free : La entrada es gratis. / Admission is free.
+caliente = hot #object : Cuidado, está caliente. / Careful, it's hot.
+limpio = clean : La habitación está limpia. / The room is clean.
+sucio = dirty : Tienes las manos sucias. / Your hands are dirty.
+seco = dry : Mi ropa ya está seca. / My clothes are dry now.
+abierto = open : La tienda está abierta. / The store is open.
+cerrado = closed, shut : El museo está cerrado. / The museum is closed.
+lleno = full : El autobús está lleno. / The bus is full.
+pesado (que pesa) = heavy : La maleta es muy pesada. / The suitcase is very heavy.
+ligero = light : Mi maleta es ligera. / My suitcase is light.
+oscuro = dark : La habitación está oscura. / The room is dark.
+brillante (con mucha luz) = bright : La luz es muy brillante. / The light is very bright.
+grueso = thick : Es un libro muy grueso. / It's a very thick book.
+delgado = thin, slim : El gato está muy delgado. / The cat is very thin.
+suave = soft, smooth : Esta almohada es muy suave. / This pillow is very soft.
+duro = hard : La silla es dura. / The chair is hard.
+roto = broken : El reloj está roto. / The clock is broken.
+ocupado = busy : Hoy estoy ocupado. / I'm busy today.
+listo (preparado) = ready : La cena está lista. / Dinner is ready.
+mismo = same : Tenemos el mismo nombre. / We have the same name.
+diferente = different : Somos muy diferentes. / We are very different.
+correcto = correct, right : La respuesta es correcta. / The answer is correct.
+equivocado = wrong, mistaken, incorrect : Tu respuesta está equivocada. / Your answer is wrong.
+verdadero = true, real : Es una historia verdadera. / It's a true story.
+falso = false, fake : ¿Verdadero o falso? / True or false?
+especial = special : Hoy es un día especial. / Today is a special day.
+favorito = favorite, favourite : Es mi color favorito. / It's my favorite color.
+interesante (en general) = interesting : Es un libro interesante. / It's an interesting book.
+terrible = terrible, awful, horrible : Hace un tiempo terrible. / The weather is terrible.
+maravilloso = wonderful, marvelous, marvellous : Pasamos un día maravilloso. / We had a wonderful day.
+extraño = strange, weird, odd : Oigo un ruido extraño. / I hear a strange noise.
+izquierdo = left : Me duele el pie izquierdo. / My left foot hurts.
+derecho = right : Levanta la mano derecha. / Raise your right hand.
+rojo = red : Llevo un vestido rojo. / I'm wearing a red dress.
+azul = blue : El cielo está azul. / The sky is blue.
+verde = green : Me gusta el té verde. / I like green tea.
+amarillo = yellow : Los plátanos son amarillos. / Bananas are yellow.
+negro = black : El gato es negro. / The cat is black.
+blanco = white : La nieve es blanca. / Snow is white.
+marrón = brown : Tiene los ojos marrones. / He has brown eyes.
+gris = gray, grey : El cielo está gris hoy. / The sky is gray today.
+rosa (color) = pink : Lleva un vestido rosa. / She's wearing a pink dress.
+morado = purple : Mi color favorito es el morado. / My favorite color is purple.
+naranja (color) = orange : Llevo un jersey naranja. / I'm wearing an orange sweater.
+genial = great, cool, awesome : ¡Es una idea genial! / That's a great idea!
+excelente = excellent : La comida aquí es excelente. / The food here is excellent.
+emocionante = exciting : Fue un partido emocionante. / It was an exciting game.
+mono (bonito) = cute : ¡Qué perrito tan mono! / What a cute little dog!
+estricto = strict : Mi profesora es estricta. / My teacher is strict.
+personal = personal : Es una pregunta personal. / That's a personal question.
+social = social : Tiene mucha vida social. / She has a busy social life.
+apretado = tight : Estos pantalones me quedan apretados. / These pants are too tight on me.
+cotidiano = everyday : Es ropa cotidiana. / These are everyday clothes.
+propio = own : Tengo mi propia habitación. / I have my own room.
+delantero = front : Cierra la puerta delantera. / Close the front door.
+hermoso = beautiful, gorgeous, lovely : Es una playa hermosa. / It's a beautiful beach.
+antiguo (de hace siglos) = ancient, old : Es un castillo antiguo. / It's an ancient castle.
+extranjero = foreign : Habla dos idiomas extranjeros. / She speaks two foreign languages.
+
+[describing A1 noun]
+el color = color, colour : ¿De qué color es? / What color is it?
+el tamaño = size : ¿Qué tamaño tiene la habitación? / What size is the room?
+la forma = shape, form : La galleta tiene forma de estrella. / The cookie has the shape of a star.
+la diferencia = difference : ¿Cuál es la diferencia? / What's the difference?
+el lado = side : Vive al otro lado de la calle. / He lives on the other side of the street.
+la parte = part : Esta es la mejor parte de la película. / This is the best part of the movie.
+el trozo = piece : Quiero un trozo de tarta. / I want a piece of cake.
+la cosa = thing : Tengo muchas cosas. / I have a lot of things.
+el tipo (clase) = kind, type, sort : ¿Qué tipo de música te gusta? / What kind of music do you like?
+la línea = line : Dibuja una línea recta. / Draw a straight line.
+el círculo = circle : Los niños se sientan en círculo. / The children sit in a circle.
+el agujero = hole : Tengo un agujero en el calcetín. / I have a hole in my sock.
+
+[describing A1 adverb]
+rápidamente = quickly, fast : Comió rápidamente y se fue. / He ate quickly and left.
+con cuidado = carefully : Conduce con cuidado, por favor. / Drive carefully, please.
+solo (sin compañía) = alone, by myself, on my own : Vivo solo. / I live alone.
+
+[actions A1 verb]
+dar = give : Dame el libro. / Give me the book.
+tomar (coger) = take : Toma un trozo. / Take a piece.
+traer = bring : ¿Me traes un vaso? / Can you bring me a glass?
+poner = put : Pon los platos en la mesa. / Put the plates on the table.
+conseguir (obtener) = get, obtain : ¿Dónde puedo conseguir un mapa? / Where can I get a map?
+encontrar = find : No encuentro mi móvil. / I can't find my phone.
+buscar (algo perdido) = look for, search for : Busco un hotel barato. / I'm looking for a cheap hotel.
+usar = use : ¿Puedo usar tu teléfono? / Can I use your phone?
+trabajar = work : Trabajo en una oficina. / I work in an office.
+empezar = start, begin : La clase empieza a las nueve. / The class starts at nine.
+terminar = finish, end : Termino a las cinco. / I finish at five.
+parar = stop : El autobús para aquí. / The bus stops here.
+esperar (a alguien) = wait : Espérame aquí. / Wait for me here.
+mirar = look, look at : Mira esta foto. / Look at this photo.
+ver (con los ojos) = see : No veo nada. / I can't see anything.
+ver (la tele, un partido) = watch : ¿Quieres ver la tele? / Do you want to watch TV?
+oír = hear : ¿Me oyes? / Can you hear me?
+escuchar = listen : Escucha esta canción. / Listen to this song.
+sentarse = sit, sit down : Siéntate, por favor. / Sit down, please.
+estar de pie = stand : Estoy de pie junto a la puerta. / I'm standing by the door.
+ayudar = help : ¿Te ayudo? / Can I help you?
+pensar = think : Pienso en ti. / I think about you.
+creer = believe : No te creo. / I don't believe you.
+entender = understand : No entiendo. / I don't understand.
+recordar (no olvidar) = remember : No recuerdo su nombre. / I don't remember his name.
+olvidar = forget : No olvides las llaves. / Don't forget the keys.
+elegir (entre varias cosas) = choose, pick : Elige un color. / Choose a color.
+cambiar = change : Quiero cambiar de trabajo. / I want to change jobs.
+intentar = try : Voy a intentarlo. / I'm going to try.
+conocer (por primera vez) = meet : Encantado de conocerte. / Nice to meet you.
+irse = leave : Me voy a las diez. / I leave at ten.
+dejar (permitir) = let, allow : Mis padres no me dejan salir. / My parents don't let me go out.
+mover = move : Ayúdame a mover la mesa. / Help me move the table.
+girar (a la derecha) = turn : Gira a la derecha. / Turn right.
+lanzar (una pelota) = throw : Lánzame la pelota. / Throw me the ball.
+coger (al vuelo) = catch : ¡Coge la pelota! / Catch the ball!
+sostener (en la mano) = hold : ¿Puedes sostener mi bolso? / Can you hold my bag?
+tocar (con la mano) = touch : No lo toques. / Don't touch it.
+tocar (un instrumento) = play #instrument : Toco el piano. / I play the piano.
+romper (un objeto) = break : No lo rompas. / Don't break it.
+construir (una casa) = build : Van a construir una casa nueva. / They're going to build a new house.
+crecer = grow, grow up : Las plantas necesitan agua para crecer. / Plants need water to grow.
+compartir = share : Comparto piso con dos amigos. / I share a flat with two friends.
+enviar = send : Te envío un correo. / I'll send you an email.
+mostrar = show : Muéstrame la foto. / Show me the photo.
+seguir (ir detrás) = follow : Sígame, por favor. / Follow me, please.
+guardar (conservar) = keep : Puedes guardar el libro, es para ti. / You can keep the book, it's for you.
+llenar = fill, fill in : Llena el vaso de agua. / Fill the glass with water.
+esconder = hide : Los niños se esconden detrás del árbol. / The children hide behind the tree.
+matar = kill : El gato mató un ratón. / The cat killed a mouse.
+rezar = pray : Mi abuela reza todas las noches. / My grandmother prays every night.
+coleccionar = collect : Colecciono monedas antiguas. / I collect old coins.
+resolver = solve : No puedo resolver este problema. / I can't solve this problem.
+hablar de (tratar un tema) = discuss, talk about : Tenemos que hablar del plan. / We have to discuss the plan.
+soplar = blow : Sopla las velas y pide un deseo. / Blow out the candles and make a wish.
+dar de comer = feed : Doy de comer al gato. / I feed the cat.
+juzgar (a alguien) = judge : No me juzgues por mi ropa. / Don't judge me by my clothes.
+concentrarse = focus, concentrate : Necesito concentrarme en mi trabajo. / I need to focus on my work.
+agitar (una botella) = shake : Agita la botella antes de abrirla. / Shake the bottle before you open it.
+llevar (a otro sitio) = take, carry #carry : Te llevo a casa. / I'll take you home.
+añadir = add : Añade sal. / Add salt.
+empujar = push : Empuja la puerta. / Push the door.
+dejar caer = drop : ¡No dejes caer los platos! / Don't drop the plates!
+patear = kick : El niño patea la pelota. / The boy kicks the ball.
+pedir prestado = borrow : ¿Puedo pedirte prestado un boli? / Can I borrow a pen?
+seguir (haciendo algo) = keep, continue, go on, carry on #continue : Sigue andando. / Keep walking.
+pasar (ocurrir) = happen : ¿Qué ha pasado? / What happened?
+convertirse en = become, turn into : Quiere convertirse en médica. / She wants to become a doctor.
+unirse = join : ¿Quieres unirte a nuestro equipo? / Do you want to join our team?
+imaginar = imagine : Imagina una playa. / Imagine a beach.
+adivinar = guess : ¡Adivina qué! / Guess what!
+
+[work A1 noun]
+el trabajo (empleo) = job, work : Busco trabajo. / I'm looking for a job.
+la oficina = office : La oficina está en el centro. / The office is in the center.
+el dinero = money : No tengo dinero. / I don't have any money.
+el dólar = dollar : El café cuesta un dólar. / The coffee costs one dollar.
+el precio = price : ¿Cuál es el precio? / What is the price?
+la reunión (de trabajo) = meeting : Tengo una reunión a las diez. / I have a meeting at ten.
+la entrevista = interview : Mañana tengo una entrevista de trabajo. / I have a job interview tomorrow.
+la tarjeta de crédito = credit card : ¿Puedo pagar con tarjeta de crédito? / Can I pay by credit card?
+el agricultor = farmer : El agricultor tiene diez vacas. / The farmer has ten cows.
+el ingeniero = engineer : Mi hermana es ingeniera. / My sister is an engineer.
+el científico = scientist : La científica estudia las estrellas. / The scientist studies the stars.
+el dueño = owner : El dueño del perro vive aquí. / The dog's owner lives here.
+el escritor = writer : Es mi escritora favorita. / She's my favorite writer.
+el trabajador = worker : La fábrica tiene cien trabajadores. / The factory has a hundred workers.
+
+[work A1 verb]
+comprar = buy : Quiero comprar un coche. / I want to buy a car.
+vender = sell : Venden fruta. / They sell fruit.
+pagar = pay : ¿Puedo pagar en efectivo? / Can I pay in cash?
+gastar = spend : Gasto mucho dinero en libros. / I spend a lot of money on books.
+ahorrar = save : Estoy ahorrando dinero para un coche. / I'm saving money for a car.
+
+[communication A1 noun]
+el mensaje = message : Te he dejado un mensaje. / I left you a message.
+la carta (escrita) = letter #mail : Recibí una carta de mi abuela. / I got a letter from my grandmother.
+el correo electrónico = email, e-mail : ¿Cuál es tu correo electrónico? / What is your email?
+el periódico = newspaper, paper : Leo el periódico. / I read the newspaper.
+las noticias = news : ¿Has visto las noticias? / Have you seen the news?
+la conversación = conversation : Tuvimos una conversación interesante. / We had an interesting conversation.
+la dirección (donde vives) = address : ¿Cuál es tu dirección? / What is your address?
+la idea = idea : ¡Buena idea! / Good idea!
+el problema = problem : No hay problema. / No problem.
+la razón (motivo) = reason : ¿Cuál es la razón del cambio? / What's the reason for the change?
+la información = information : Necesito más información. / I need more information.
+el móvil = cell phone, mobile phone, mobile, cellphone, phone : No tengo batería en el móvil. / My cell phone has no battery.
+la radio = radio : Escucho la radio en el coche. / I listen to the radio in the car.
+el cartel (para la pared) = poster : Tiene un cartel de su grupo favorito. / He has a poster of his favorite band.
+la campana = bell : Suena la campana y salimos de clase. / The bell rings and we leave class.
+la nacionalidad = nationality : ¿Cuál es tu nacionalidad? / What's your nationality?
+el voto = vote : Cada voto es importante. / Every vote is important.
+el ruido = noise : ¿Qué es ese ruido? / What's that noise?
+la reseña = review : La película tiene buenas reseñas. / The movie has good reviews.
+
+[communication A1 verb]
+hablar = speak, talk : ¿Hablas inglés? / Do you speak English?
+decir = say : ¿Qué has dicho? / What did you say?
+contar (una historia) = tell : Cuéntame qué pasó. / Tell me what happened.
+llamar (por teléfono) = call, phone, ring : Llámame mañana. / Call me tomorrow.
+significar = mean : ¿Qué significa? / What does it mean?
+describir = describe : Describe a tu mejor amigo. / Describe your best friend.
+presentar (a alguien) = introduce : Te voy a presentar a mi hermana. / I'm going to introduce you to my sister.
+estar de acuerdo = agree : Estoy de acuerdo contigo. / I agree with you.
+dar las gracias = thank : Quiero darte las gracias por tu ayuda. / I want to thank you for your help.
+
+[science A1 noun]
+el ordenador = computer : Mi ordenador es viejo. / My computer is old.
+la máquina = machine : Esta máquina hace café. / This machine makes coffee.
+la luz = light : Enciende la luz. / Turn on the light.
+la tecnología = technology : La tecnología cambia muy rápido. / Technology changes very fast.
+el robot = robot : El robot limpia el suelo. / The robot cleans the floor.
+la rueda = wheel : La bici necesita una rueda nueva. / The bike needs a new wheel.
+el resultado = result : El resultado del partido fue 2-1. / The result of the game was 2-1.
+
+[science A1 noun*]
+internet = Internet : Lo he visto en internet. / I saw it on the Internet.
+
+[society A1 noun]
+el rey = king : El rey tiene tres hijos. / The king has three children.
+la reina = queen : La reina vive en Londres. / The queen lives in London.
+el príncipe = prince : El príncipe se casa este verano. / The prince is getting married this summer.
+la princesa = princess : La princesa vive en un castillo. / The princess lives in a castle.
+la guerra = war : Mi abuelo luchó en la guerra. / My grandfather fought in the war.
+la paz = peace : Todos queremos la paz. / We all want peace.
+la vida = life : La vida es bella. / Life is beautiful.
+la cultura = culture : Me interesa la cultura japonesa. / I'm interested in Japanese culture.
+la regla (norma) = rule : La primera regla es escuchar. / The first rule is to listen.
+el grupo = group : Somos un grupo de seis. / We are a group of six.
+el policía (agente) = police officer, policeman, cop : El policía me pidió el carné. / The police officer asked for my license.
+la bandera = flag : La bandera de Japón es blanca y roja. / The flag of Japan is white and red.
+la contaminación = pollution : Hay mucha contaminación en la ciudad. / There's a lot of pollution in the city.
+
+[ideas A1 noun]
+la costumbre (hábito) = habit : Es una mala costumbre. / It's a bad habit.
+el punto (al marcar o puntuar) = point : Nuestro equipo ganó por un punto. / Our team won by one point.
+el diseño = design : Me gusta el diseño de esta silla. / I like the design of this chair.
+la copia = copy : Necesito una copia de este documento. / I need a copy of this document.
+el código = code : Escribe el código para abrir la puerta. / Enter the code to open the door.
+la sugerencia = suggestion : Tengo una sugerencia para la cena. / I have a suggestion for dinner.
+el deseo (que pides) = wish : Pide un deseo. / Make a wish.
+el líder = leader : Es la líder del grupo. / She's the leader of the group.
+el plan = plan : ¿Tienes planes para hoy? / Do you have plans for today?
+el cambio (algo que cambia) = change : Necesito un cambio en mi vida. / I need a change in my life.
+el tema = topic, subject #topic : El tema de hoy es la comida. / Today's topic is food.
+la lista = list : La leche está en la lista. / Milk is on the list.
+la prisa = hurry, rush : Tengo prisa. / I'm in a hurry.
+la fila (de asientos) = row : Nos sentamos en la primera fila. / We sat in the front row.
+
+[basics A1 conjunction]
+antes de que = before : Llámame antes de que salgas. / Call me before you leave.
+después de que = after : Cenamos después de que llegaras. / We had dinner after you arrived.
+y luego = and then : Desayuno y luego trabajo. / I have breakfast and then I work.
+pero no = but not : Me gusta el té, pero no el café. / I like tea but not coffee.
+y también = and also : Habla inglés y también francés. / She speaks English and also French.

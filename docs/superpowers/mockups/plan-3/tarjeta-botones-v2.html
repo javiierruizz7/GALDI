@@ -1,0 +1,64 @@
+<h2>Pregunta en modo voz: botones más claros</h2>
+<p class="subtitle">Dos formas de que «Escribir» y «No lo sé» se vean como botones de verdad. El micrófono dice qué hacer y cambia de aspecto mientras escucha.</p>
+
+<style>
+  .phone{width:270px;height:560px;border-radius:32px;border:9px solid #1d1424;background:#faf6fb;margin:0 auto;overflow:hidden;position:relative;font-family:system-ui,sans-serif;color:#2a1730;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .bar{display:flex;align-items:center;gap:8px;padding:12px 12px 4px;font-size:12px;font-weight:700}
+  .prog{flex:1;height:10px;border-radius:999px;background:#eadcf0;overflow:hidden}
+  .prog > div{height:100%;width:35%;background:#2f9e44}
+  .combo{background:#ffe7c2;color:#b35c00;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800}
+  .q{margin:16px 14px 0;background:#fff;border-radius:20px;padding:16px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .q .lv{font-size:10px;color:#7a5f85;font-weight:700;letter-spacing:.6px}
+  .q .w{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .q .h{font-size:12px;color:#7a5f85}
+  .mic{width:96px;height:96px;border-radius:50%;background:linear-gradient(180deg,#b23a7e,#8a2361);box-shadow:0 6px 0 #5e1340;margin:22px auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px}
+  .miclbl{text-align:center;font-size:15px;font-weight:800;color:#8a2361}
+  .sub{text-align:center;font-size:11px;color:#7a5f85;margin-top:2px}
+  .b{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:11px 10px;font-weight:800;font-size:14px}
+  .b-out{border:2.5px solid #8a2361;color:#8a2361;background:#fff;box-shadow:0 3px 0 #d9b8cc}
+  .b-grey{border:2.5px solid #c9bfd0;color:#5f5068;background:#fff;box-shadow:0 3px 0 #e2dbe6}
+</style>
+
+<div class="cards">
+  <div class="card" data-choice="dos-botones" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#efe6f2">
+      <div class="phone">
+        <div class="bar"><span>✕</span><div class="prog"><div></div></div><span class="combo">🔥 x3</span></div>
+        <div style="text-align:right;padding:0 14px;font-size:11px;color:#7a5f85">7 / 20 · 140 XP</div>
+        <div class="q"><div class="lv">A2 · COMIDA · SUSTANTIVO</div><div class="w">la manzana</div><div class="h">Dilo en inglés</div></div>
+        <div class="mic">🎤</div>
+        <div class="miclbl">Pulsa y habla</div>
+        <div class="sub">Te escucho en inglés</div>
+        <div style="display:flex;gap:10px;margin:18px 14px 0">
+          <div class="b b-out" style="flex:1">⌨️ Escribir</div>
+          <div class="b b-grey" style="flex:1">🤷 No lo sé</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Dos botones bajo el micro</h3>
+      <p>«Escribir» (morado, con borde) y «No lo sé» (gris) del mismo tamaño, uno al lado del otro, justo debajo del micrófono.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="abajo-ancho" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#efe6f2">
+      <div class="phone">
+        <div class="bar"><span>✕</span><div class="prog"><div></div></div><span class="combo">🔥 x3</span></div>
+        <div style="text-align:right;padding:0 14px;font-size:11px;color:#7a5f85">7 / 20 · 140 XP</div>
+        <div class="q"><div class="lv">A2 · COMIDA · SUSTANTIVO</div><div class="w">la manzana</div><div class="h">Dilo en inglés</div></div>
+        <div class="mic">🎤</div>
+        <div class="miclbl">Pulsa y habla</div>
+        <div class="sub">Te escucho en inglés</div>
+        <div style="position:absolute;left:14px;right:14px;bottom:16px;display:flex;flex-direction:column;gap:9px">
+          <div class="b b-out">⌨️ Prefiero escribir la respuesta</div>
+          <div class="b b-grey">🤷 No lo sé · ver respuesta</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Botones anchos abajo</h3>
+      <p>Dos botones a todo lo ancho, pegados abajo (donde llega el pulgar), con texto que explica qué hace cada uno.</p>
+    </div>
+  </div>
+</div>

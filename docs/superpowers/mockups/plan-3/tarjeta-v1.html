@@ -1,0 +1,129 @@
+<h2>La tarjeta: pregunta, acierto y fallo</h2>
+<p class="subtitle">Tres momentos de la misma sesión. Fíjate en el combo, los puntos, dónde está el micrófono y cómo se corrige el fallo. Dime qué cambiarías.</p>
+
+<style>
+  .phone{width:270px;height:560px;border-radius:32px;border:9px solid #1d1424;background:#faf6fb;margin:0 auto;overflow:hidden;position:relative;font-family:system-ui,sans-serif;color:#2a1730;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .bar{display:flex;align-items:center;gap:8px;padding:12px 12px 4px;font-size:12px;font-weight:700}
+  .prog{flex:1;height:10px;border-radius:999px;background:#eadcf0;overflow:hidden}
+  .prog > div{height:100%;background:#2f9e44}
+  .combo{background:#ffe7c2;color:#b35c00;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800}
+  .q{margin:18px 14px 0;background:#fff;border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .q .lv{font-size:10px;color:#7a5f85;font-weight:700;letter-spacing:.6px}
+  .q .w{font-size:32px;font-weight:800;margin:6px 0 2px}
+  .q .h{font-size:12px;color:#7a5f85}
+  .mic{width:92px;height:92px;border-radius:50%;background:linear-gradient(180deg,#b23a7e,#8a2361);box-shadow:0 6px 0 #5e1340;margin:26px auto 8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px}
+  .sub{text-align:center;font-size:12px;color:#7a5f85}
+  .btnrow{display:flex;justify-content:center;gap:10px;margin-top:14px;font-size:12px;font-weight:700;color:#8a2361}
+  .sheet{position:absolute;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:14px 14px 16px}
+  .ok{background:#dff5e1}
+  .ko{background:#fde4e4}
+  .next{display:block;border-radius:14px;padding:11px;text-align:center;font-weight:800;color:#fff;margin-top:10px;font-size:15px}
+  .ok .next{background:#2f9e44;box-shadow:0 4px 0 #1f6e2f}
+  .ko .next{background:#d6336c;box-shadow:0 4px 0 #9c1f4c}
+  .xp{position:absolute;top:120px;right:18px;background:#2f9e44;color:#fff;font-weight:800;border-radius:999px;padding:4px 10px;font-size:13px;transform:rotate(8deg)}
+  .spk{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;color:#2a1730;margin-left:6px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="tF" cx="38%" cy="38%" r="75%"><stop offset="0%" stop-color="#d14a91"/><stop offset="55%" stop-color="#a02a6b"/><stop offset="100%" stop-color="#5e1340"/></radialGradient>
+    <g id="tBase">
+      <path d="M118 96 C 110 60, 96 40, 78 22" stroke="#4aa83e" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M121 96 C 122 56, 132 30, 150 8" stroke="#5cc049" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M124 98 C 136 70, 158 52, 186 50" stroke="#4aa83e" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M116 98 C 100 80, 72 70, 52 76" stroke="#5cc049" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M120 88 C 112 104, 104 110, 86 118 C 50 134, 30 160, 32 196 C 34 240, 74 264, 120 264 C 166 264, 206 240, 208 196 C 210 160, 190 134, 154 118 C 136 110, 128 104, 120 88 Z" fill="url(#tF)" stroke="#3a0b26" stroke-width="5"/>
+    </g>
+    <g id="tHappy">
+      <use href="#tBase"/>
+      <path d="M76 170 Q 94 148 112 170" stroke="#3a0b26" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M134 170 Q 152 150 170 170" stroke="#3a0b26" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M84 196 Q 124 190 164 196 Q 160 256 124 258 Q 88 256 84 196 Z" fill="#5b0a1f" stroke="#3a0b26" stroke-width="4"/>
+      <path d="M88 198 Q 124 193 160 198 L 158 210 Q 124 206 90 210 Z" fill="#fff"/>
+    </g>
+    <g id="tSad">
+      <use href="#tBase"/>
+      <path d="M74 148 Q 92 140 112 130" stroke="#3a0b26" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M132 130 Q 152 140 170 148" stroke="#3a0b26" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="94" cy="172" rx="17" ry="18" fill="#fff" stroke="#3a0b26" stroke-width="4"/>
+      <ellipse cx="150" cy="172" rx="17" ry="18" fill="#fff" stroke="#3a0b26" stroke-width="4"/>
+      <circle cx="94" cy="178" r="7" fill="#1b0711"/><circle cx="150" cy="178" r="7" fill="#1b0711"/>
+      <path d="M168 188 C 162 200, 162 208, 168 210 C 174 208, 174 200, 168 188 Z" fill="#7cc8ff"/>
+      <path d="M96 228 Q 106 218 116 228 Q 126 238 136 228 Q 146 218 152 226" stroke="#3a0b26" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="cards">
+  <div class="card" data-choice="pregunta" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#efe6f2">
+      <div class="phone">
+        <div class="bar"><span>✕</span><div class="prog"><div style="width:35%"></div></div><span class="combo">🔥 x3</span></div>
+        <div style="text-align:right;padding:0 14px;font-size:11px;color:#7a5f85">7 / 20 · 140 XP</div>
+        <div class="q">
+          <div class="lv">A2 · COMIDA · SUSTANTIVO</div>
+          <div class="w">la manzana</div>
+          <div class="h">Dilo en inglés</div>
+        </div>
+        <div class="mic">🎤</div>
+        <div class="sub">Toca y habla · escuchando en inglés</div>
+        <div class="btnrow"><span>⌨ Escribir</span><span>·</span><span>🤷 No lo sé</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>1 · Pregunta (modo voz)</h3>
+      <p>Arriba: progreso de la sesión, combo actual y puntos. La palabra en español con nivel y tema; micrófono gigante. Siempre puedes pasar a escribir o rendirte («No lo sé» cuenta como fallo y te enseña la respuesta).</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="acierto" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#efe6f2">
+      <div class="phone">
+        <div class="bar"><span>✕</span><div class="prog"><div style="width:40%"></div></div><span class="combo">🔥 x4</span></div>
+        <div style="text-align:right;padding:0 14px;font-size:11px;color:#7a5f85">8 / 20 · 175 XP</div>
+        <div class="q">
+          <div class="lv">A2 · COMIDA · SUSTANTIVO</div>
+          <div class="w">la manzana</div>
+        </div>
+        <div class="xp">+35 XP</div>
+        <div style="display:flex;justify-content:center;margin-top:10px"><svg viewBox="0 0 240 290" width="110" height="133"><use href="#tHappy"/></svg></div>
+        <div class="sheet ok">
+          <div style="font-weight:800;color:#1f6e2f;font-size:16px">¡Correcto! 🎉 Combo x4</div>
+          <div style="margin-top:6px;font-size:20px;font-weight:800">apple <span class="spk">🔊 /ˈæp.əl/</span></div>
+          <div style="font-size:12px;margin-top:6px;color:#2a1730"><i>I eat an apple every day.</i><br><span style="color:#5d7a63">Como una manzana cada día.</span></div>
+          <span class="next">SIGUIENTE</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>2 · Acierto</h3>
+      <p>Sonido de acierto, la cebolla celebra, «+35 XP» salta y el combo sube. Suena «apple» (botón para repetir), con la frase de ejemplo. Pasas con «Siguiente».</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="fallo" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#efe6f2">
+      <div class="phone">
+        <div class="bar"><span>✕</span><div class="prog"><div style="width:45%"></div></div><span class="combo" style="background:#eee;color:#888">x1</span></div>
+        <div style="text-align:right;padding:0 14px;font-size:11px;color:#7a5f85">9 / 20 · 180 XP</div>
+        <div class="q">
+          <div class="lv">B1 · CASA · SUSTANTIVO</div>
+          <div class="w">el banco</div>
+          <div class="h">(de sentarse)</div>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:10px"><svg viewBox="0 0 240 290" width="100" height="121"><use href="#tSad"/></svg></div>
+        <div class="sheet ko">
+          <div style="font-weight:800;color:#9c1f4c;font-size:16px">Casi… Has dicho «bank»</div>
+          <div style="margin-top:6px;font-size:20px;font-weight:800">bench <span class="spk">🔊 /bentʃ/</span></div>
+          <div style="font-size:12px;margin-top:6px"><i>Let's sit on the bench.</i><br><span style="color:#8a5d6b">Sentémonos en el banco.</span></div>
+          <div style="font-size:12px;margin-top:6px;font-weight:700;color:#8a2361;text-decoration:underline">Me ha entendido mal (era correcto)</div>
+          <span class="next">SIGUIENTE</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>3 · Fallo</h3>
+      <p>Sonido suave, la cebolla con su lagrimita, el combo se rompe. Muestra lo que entendió, la respuesta correcta con audio y ejemplo. En modo voz aparece «Me ha entendido mal». La tarjeta volverá pronto.</p>
+    </div>
+  </div>
+</div>

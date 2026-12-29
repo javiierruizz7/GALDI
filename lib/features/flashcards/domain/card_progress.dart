@@ -36,4 +36,7 @@ class CardProgress {
   final int reps;
   final int lapses;
   final DateTime? lastReview;
+
+  /// Dominada: en repaso y con estabilidad de 21 días o más (sello de oro).
+  bool get isMastered => phase == CardPhase.review && (stability ?? 0) >= 21;
 }

@@ -2,79 +2,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:galdi/features/flashcards/domain/answer_matcher.dart';
 import 'package:galdi/features/flashcards/domain/grading.dart';
 
+// Solo se califica el primer intento (Plan 3a): el reintento dentro de la
+// sesión no llega a FSRS.
 void main() {
   group('gradeAnswer', () {
     test('texto exacto -> good', () {
-      expect(
-        gradeAnswer(match: MatchKind.exact, mode: AnswerMode.text, attempt: 1),
-        ReviewRating.good,
-      );
+      expect(gradeAnswer(match: MatchKind.exact), ReviewRating.good);
     });
 
     test('texto con errata -> hard', () {
-      expect(
-        gradeAnswer(match: MatchKind.typo, mode: AnswerMode.text, attempt: 1),
-        ReviewRating.hard,
-      );
+      expect(gradeAnswer(match: MatchKind.typo), ReviewRating.hard);
     });
 
-    test('voz acierto al primer intento -> good', () {
+    test('fallo -> again', () {
+      expect(gradeAnswer(match: MatchKind.none), ReviewRating.again);
+    });
+
+    test('"Me ha entendido mal" -> good', () {
       expect(
-        gradeAnswer(match: MatchKind.exact, mode: AnswerMode.voice, attempt: 1),
+        gradeAnswer(match: MatchKind.none, userOverride: true),
         ReviewRating.good,
       );
     });
 
-    test('voz acierto al segundo intento -> hard', () {
+    test('override con errata -> good', () {
       expect(
-        gradeAnswer(match: MatchKind.exact, mode: AnswerMode.voice, attempt: 2),
-        ReviewRating.hard,
-      );
-    });
-
-    test('fallo -> again (texto y voz)', () {
-      expect(
-        gradeAnswer(match: MatchKind.none, mode: AnswerMode.text, attempt: 1),
-        ReviewRating.again,
-      );
-      expect(
-        gradeAnswer(match: MatchKind.none, mode: AnswerMode.voice, attempt: 2),
-        ReviewRating.again,
-      );
-    });
-
-    test('"Me ha entendido mal" en el 1er intento -> good', () {
-      expect(
-        gradeAnswer(
-          match: MatchKind.none,
-          mode: AnswerMode.voice,
-          attempt: 1,
-          userOverride: true,
-        ),
+        gradeAnswer(match: MatchKind.typo, userOverride: true),
         ReviewRating.good,
-      );
-    });
-
-    test('"Me ha entendido mal" en el 2º intento -> hard', () {
-      expect(
-        gradeAnswer(
-          match: MatchKind.none,
-          mode: AnswerMode.voice,
-          attempt: 2,
-          userOverride: true,
-        ),
-        ReviewRating.hard,
-      );
-    });
-
-    test('attempt debe ser al menos 1', () {
-      expect(
-        () => gradeAnswer(
-          match: MatchKind.exact,
-          mode: AnswerMode.text,
-          attempt: 0,
-        ),
-        throwsArgumentError,
       );
     });
   });

@@ -14,10 +14,10 @@ select tests.create_user('bbbbbbbb-0000-0000-0000-000000000002');
 
 -- Perfil creado automáticamente con valores por defecto
 select results_eq(
-  $$select base_lang, daily_goal, tz from public.profiles
+  $$select base_lang, tz from public.profiles
     where user_id = 'aaaaaaaa-0000-0000-0000-000000000001'$$,
-  $$values ('es'::text, 20, 'Europe/Madrid'::text)$$,
-  'al crear usuario se crea su perfil con es / 20 / Europe/Madrid'
+  $$values ('es'::text, 'Europe/Madrid'::text)$$,
+  'al crear usuario se crea su perfil con es / Europe/Madrid'
 );
 
 -- Progreso de A (lo escribe record_review; aquí se prepara como postgres)
@@ -77,11 +77,11 @@ select throws_ok(
 );
 
 select tests.as_user('bbbbbbbb-0000-0000-0000-000000000002');
-update public.profiles set daily_goal = 99 where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
+update public.profiles set tz = 'America/Lima' where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
 select tests.as_postgres();
 select results_eq(
-  $$select daily_goal from public.profiles where user_id = 'aaaaaaaa-0000-0000-0000-000000000001'$$,
-  array[20],
+  $$select tz from public.profiles where user_id = 'aaaaaaaa-0000-0000-0000-000000000001'$$,
+  array['Europe/Madrid'::text],
   'B no puede modificar el perfil de A'
 );
 

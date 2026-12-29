@@ -1,0 +1,157 @@
+# Tiempos verbales
+## Presente perfecto con for / since
+= have / has + participio + for (duración) / since (inicio)
+Para algo que empezó en el pasado y sigue. En español se usa el presente: «llevo», «desde hace».
+- I've known her for ten years. | La conozco desde hace diez años.
+- He has lived here since 2015. | Vive aquí desde 2015.
+! «I live here for ten years» es incorrecto; se dice «I've lived here for ten years».
+## Presente perfecto continuo
+= have / has been + verbo-ing
+Destaca la duración o que la actividad es reciente y aún se nota.
+- I've been waiting for an hour. | Llevo una hora esperando.
+- Your eyes are red: have you been crying? | Tienes los ojos rojos: ¿has estado llorando?
+## Presente perfecto o pasado simple
+= perfecto: sin fecha o aún vigente · pasado: momento terminado
+Yesterday, last week, ago e in 2010 exigen el pasado simple.
+- I've lost my keys. | He perdido las llaves (y sigo sin ellas).
+- I lost my keys last night. | Anoche perdí las llaves.
+## Pasado perfecto
+= had + participio
+Para una acción anterior a otra del pasado.
+- The train had left when I arrived. | El tren había salido cuando llegué.
+- She was nervous because she had never flown before. | Estaba nerviosa porque nunca había volado.
+## Futuro tras when, as soon as, until
+= when / as soon as / until / before + presente
+En estas frases de tiempo no se usa «will», aunque se hable del futuro.
+- I'll tell him when he comes. | Se lo diré cuando venga.
+- Wait until I finish. | Espera a que termine.
+! «When I will arrive» es incorrecto; se dice «When I arrive».
+
+# Condicionales y deseos
+## Condicional cero
+= If + presente, presente
+Para lo que siempre se cumple.
+- If you heat ice, it melts. | Si calientas hielo, se derrite.
+- If I drink coffee at night, I don't sleep. | Si tomo café por la noche, no duermo.
+## Segundo condicional
+= If + pasado simple, would + verbo
+Para situaciones imaginarias o poco probables. Con «to be» se prefiere «were».
+- If I had more time, I'd learn Japanese. | Si tuviera más tiempo, aprendería japonés.
+- What would you do if you won the lottery? | ¿Qué harías si te tocara la lotería?
+- If I were you, I'd accept. | Yo en tu lugar aceptaría.
+! «Would» va en la otra parte de la frase, no detrás de «if».
+## Wish + pasado
+= I wish + sujeto + pasado simple
+Para lamentar una situación presente que querrías distinta.
+- I wish I had a bigger apartment. | Ojalá tuviera un piso más grande.
+- I wish you were here. | Ojalá estuvieras aquí.
+## Unless
+= unless + presente
+Significa «a no ser que». El verbo que sigue va en afirmativo.
+- We'll be late unless we hurry. | Llegaremos tarde a no ser que nos demos prisa.
+- Don't call me unless it's urgent. | No me llames salvo que sea urgente.
+
+# Pasiva y estilo indirecto
+## Voz pasiva
+= be + participio (+ by + quién)
+Se usa cuando importa más lo que ocurre que quién lo hace. El tiempo lo marca «be». A menudo equivale a «se».
+- English is spoken here. | Aquí se habla inglés.
+- The bridge was built in 1900. | El puente se construyó en 1900.
+- The book was written by a teacher. | El libro lo escribió un profesor.
+## Estilo indirecto: afirmaciones
+= said (that) / told me (that) + un tiempo atrás
+Al contar lo que alguien dijo, el verbo suele retroceder: presente a pasado, will a would.
+- She said she was tired. | Dijo que estaba cansada.
+- He told me he would come. | Me dijo que vendría.
+! «Tell» necesita la persona («told me») y «say» no: «said me» es incorrecto.
+## Estilo indirecto: preguntas y órdenes
+= asked if / where… + sujeto + verbo · told + persona + to + verbo
+La pregunta indirecta lleva el orden normal, sin «do» ni inversión.
+- He asked if I was hungry. | Me preguntó si tenía hambre.
+- She asked me where I lived. | Me preguntó dónde vivía.
+- They told us to wait. | Nos dijeron que esperáramos.
+
+# Relativos y preguntas
+## Relativos: who, which, that, where
+= nombre + who (persona) / which (cosa) / that (ambos) / where (lugar)
+Unen dos ideas sobre un mismo nombre.
+- The woman who lives next door is a nurse. | La mujer que vive al lado es enfermera.
+- This is the restaurant where we met. | Este es el restaurante donde nos conocimos.
+## Omitir el relativo
+= nombre + sujeto + verbo
+Si detrás hay otro sujeto, «that», «who» y «which» se pueden quitar.
+- The film we saw was great. | La película que vimos era buenísima.
+- The people I work with are nice. | La gente con la que trabajo es maja.
+## Preguntas indirectas y corteses
+= Could you tell me / Do you know + interrogativa + sujeto + verbo?
+Son más educadas. Tras la fórmula, el orden es el de una afirmación.
+- Could you tell me where the station is? | ¿Podría decirme dónde está la estación?
+- Do you know what time it opens? | ¿Sabes a qué hora abre?
+## Coletillas: question tags
+= frase afirmativa + negativa? · frase negativa + afirmativa?
+Equivalen a «¿no?» o «¿verdad?». Repiten el auxiliar de la frase.
+- It's cold, isn't it? | Hace frío, ¿no?
+- You don't smoke, do you? | No fumas, ¿verdad?
+
+# Verbos modales
+## Deducir: must, might, can't
+= must / might / can't + verbo
+«Must» indica que estás casi seguro; «might», que es posible; «can't», que lo ves imposible.
+- She must be at work. | Debe de estar en el trabajo.
+- It might snow tonight. | Puede que nieve esta noche.
+- That can't be true. | Eso no puede ser verdad.
+! Lo contrario de «must be» al deducir es «can't be», no «mustn't be».
+## Could / was able to
+= could + capacidad general · was able to + logro concreto
+Para lo que se sabía hacer se usa «could»; para lo que se consiguió una vez, «was able to» o «managed to».
+- I could read when I was four. | Sabía leer con cuatro años.
+- We were able to escape. | Conseguimos escapar.
+## Be allowed to
+= be allowed to + verbo
+Para hablar de permisos en cualquier tiempo.
+- We're not allowed to use our phones. | No nos dejan usar el móvil.
+- Were you allowed to go out? | ¿Te dejaban salir?
+
+# Verbos y sus complementos
+## Verbo + -ing o + to
+= enjoy, avoid, finish + -ing · want, decide, hope + to
+Cada verbo pide una forma; conviene aprenderlos juntos.
+- I enjoy cooking. | Disfruto cocinando.
+- They decided to leave. | Decidieron irse.
+- Avoid eating late. | Evita comer tarde.
+## Preposición + -ing
+= preposición + verbo-ing
+Detrás de una preposición, el verbo siempre va en -ing.
+- She's good at drawing. | Se le da bien dibujar.
+- He left without saying goodbye. | Se fue sin despedirse.
+! También con «to» si es preposición: «I look forward to seeing you».
+## Querer que alguien haga algo
+= want / ask / tell + persona + to + verbo
+No se usa «that», aunque en español digamos «que».
+- I want you to listen. | Quiero que escuches.
+- My boss asked me to stay. | Mi jefe me pidió que me quedara.
+! «I want that you come» es incorrecto; se dice «I want you to come».
+## Make / let
+= make / let + persona + verbo
+«Make» es obligar o causar; «let», permitir. El verbo va sin «to».
+- You make me laugh. | Me haces reír.
+- Let me explain. | Déjame explicarlo.
+## Phrasal verbs separables
+= verbo + objeto + partícula · verbo + partícula + objeto
+Con un nombre valen los dos órdenes. Con un pronombre, este va siempre en medio.
+- Turn off the light. / Turn the light off. | Apaga la luz.
+- Turn it off. | Apágala.
+! «Turn off it» es incorrecto.
+
+# Conectar ideas
+## Although, however, despite
+= although + frase · However, + frase · despite + nombre / -ing
+Las tres expresan contraste, pero se construyen de forma distinta.
+- Although it was raining, we went out. | Aunque llovía, salimos.
+- It's expensive. However, it's worth it. | Es caro. Sin embargo, merece la pena.
+- We went out despite the rain. | Salimos a pesar de la lluvia.
+## So / such
+= so + adjetivo · such (a) + adjetivo + nombre
+Sirven para enfatizar: «tan», «tanto». Con «that» se añade la consecuencia.
+- The film was so boring that I left. | La película era tan aburrida que me fui.
+- It was such a good idea. | Fue una idea tan buena.

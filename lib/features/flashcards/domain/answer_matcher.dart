@@ -93,11 +93,58 @@ String _clean(String input) {
       .trim();
 }
 
+final _leadingBe = RegExp('^be (?=.)');
+
+const _irregularContractions = {
+  "can't": 'can not',
+  'cannot': 'can not',
+  "won't": 'will not',
+  "shan't": 'shall not',
+  "let's": 'let us',
+};
+
+/// Contracciones regulares. «'s» solo se expande tras estas palabras: en las
+/// demás suele ser posesivo.
+final _contractions = [
+  (RegExp(r"n't\b"), ' not'),
+  (RegExp(r"'m\b"), ' am'),
+  (RegExp(r"'re\b"), ' are'),
+  (RegExp(r"'ve\b"), ' have'),
+  (RegExp(r"'ll\b"), ' will'),
+  (RegExp(r"(?<=\b(it|that|there|he|she|what|who|where|how|here))'s\b"), ' is'),
+];
+final _irregular = RegExp(r"\b(can't|cannot|won't|shan't|let's)\b");
+
+String _expandContractions(String input) {
+  var text = input
+      .toLowerCase()
+      .replaceAll(_apostrophes, "'")
+      .replaceAllMapped(_irregular, (m) => _irregularContractions[m[0]]!);
+  for (final (pattern, full) in _contractions) {
+    text = text.replaceAll(pattern, full);
+  }
+  return text;
+}
+
 /// Formas aceptables de lo que dice o escribe el usuario: tal cual y sin
-/// artículo/"to" inicial. La respuesta correcta se compara siempre completa,
-/// así "little" no vale por "a little", pero "the dog" sí vale por "dog".
-Set<String> _answerForms(String input) =>
-    {_clean(input), normalizeAnswer(input)}..remove('');
+/// artículo/"to" inicial, con y sin contracciones. La respuesta correcta se
+/// compara siempre completa, así "little" no vale por "a little", pero
+/// "the dog" sí vale por "dog".
+Set<String> _answerForms(String input) => {
+  for (final text in [input, _expandContractions(input)]) ...[
+    _clean(text),
+    normalizeAnswer(text),
+  ],
+}..remove('');
+
+/// Formas de una respuesta aceptada. El "be" inicial de una expresión
+/// ("be fed up") es opcional.
+Set<String> _optionForms(String option) => {
+  for (final text in [option, _expandContractions(option)]) ...[
+    _clean(text),
+    _clean(text).replaceFirst(_leadingBe, ''),
+  ],
+};
 
 /// Compara una respuesta escrita: exacta, con una errata o nada.
 MatchResult matchTyped(String input, List<String> accepted) {
@@ -105,7 +152,7 @@ MatchResult matchTyped(String input, List<String> accepted) {
   if (forms.isEmpty) return const MatchResult(MatchKind.none);
 
   for (final option in accepted) {
-    if (forms.contains(_clean(option))) {
+    if (_optionForms(option).any(forms.contains)) {
       return MatchResult(MatchKind.exact, option);
     }
   }
@@ -125,7 +172,7 @@ MatchResult matchSpoken(List<String> alternatives, List<String> accepted) {
     for (final alternative in alternatives) ..._answerForms(alternative),
   };
   for (final option in accepted) {
-    if (heard.contains(_clean(option))) {
+    if (_optionForms(option).any(heard.contains)) {
       return MatchResult(MatchKind.exact, option);
     }
   }
