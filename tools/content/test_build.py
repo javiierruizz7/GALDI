@@ -97,6 +97,13 @@ class IpaTest(unittest.TestCase):
         self.assertEqual(build.arpabet_to_ipa("K AH1 M P AH0 N IY2"), "ˈkʌmpəni")
         self.assertEqual(build.arpabet_to_ipa("IH2 N F ER0 M EY1 SH AH0 N"), "ˌɪnfərˈmeɪʃən")
 
+    def test_r_opens_the_next_syllable(self):
+        self.assertEqual(build.arpabet_to_ipa("G ER0 IH1 L AH0"), "ɡəˈrɪlə")
+        self.assertEqual(build.arpabet_to_ipa("M EH1 M ER0 AY2 Z"), "ˈmɛməˌraɪz")
+
+    def test_accented_word_is_one_token(self):
+        self.assertEqual(build.tokens("Résumé, it's"), ["résumé", "it's"])
+
     def test_no_stress_mark_on_one_syllable(self):
         self.assertEqual(self.ipa("bank"), "/bæŋk/")
 

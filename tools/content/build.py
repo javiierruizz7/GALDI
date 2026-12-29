@@ -151,7 +151,7 @@ _ONSETS = {
     for o in (
         "P R,P L,P Y,B R,B L,B Y,T R,T W,D R,D W,K R,K L,K W,K Y,G R,G L,G W,F R,F L,F Y,"
         "TH R,SH R,HH Y,M Y,V Y,S P,S T,S K,S M,S N,S L,S W,S F,"
-        "S P R,S P L,S P Y,S T R,S K R,S K W,S K Y"
+        "S P R,S P L,S P Y,S T R,S K R,S K L,S K W,S K Y"
     ).split(",")
 }
 
@@ -182,6 +182,7 @@ def arpabet_to_ipa(phones):
     # CMUdict marca acentos secundarios que no se oyen ni salen en los diccionarios.
     phones = re.sub(r"(1(?: [A-Z]+)* OW)2$", r"\g<1>0", phones)
     phones = re.sub(r"IY2$", "IY0", phones)
+    phones = re.sub(r"ER0(?= [A-Z]{2}\d)", "AH0 R", phones)
     phones = re.sub(r"IH2(?=(?: [A-Z]+)+[12])", "IH0", phones).split()
     breaks = {i - n for n, i in enumerate(i for i, p in enumerate(phones) if p == ".")}
     phones = [p for p in phones if p != "."]
@@ -207,7 +208,7 @@ def arpabet_to_ipa(phones):
 
 
 def tokens(text):
-    return [t.strip("'") for t in re.findall(r"[a-z']+", text.lower().replace("’", "'")) if t.strip("'")]
+    return [t.strip("'") for t in re.findall(r"(?:[^\W\d_]|')+", text.lower().replace("’", "'")) if t.strip("'")]
 
 
 def ipa_for(text, key, cmudict, overrides):
