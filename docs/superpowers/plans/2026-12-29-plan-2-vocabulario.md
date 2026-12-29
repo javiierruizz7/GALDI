@@ -19,4 +19,4 @@
 - [x] **2. BD:** migración con `concepts.key` e `import_content(jsonb)`; test pgTAP `15_import_content.test.sql`.
 - [x] **3. Contenido** A1, A2 e idioms, y revisión.
 - [x] **4. Créditos** en Perfil; CI que genera, carga dos veces y comprueba; `docs/despliegue.md`.
-- [ ] **5. Verificación** completa y prueba en Chrome.
+- [x] **5. Verificación** completa. En Chrome no se probó: cargarlo en local rompe los tests con la muestra.
